@@ -343,7 +343,7 @@ main:focus{outline:none}
 /* Ikon berputar lewat transform, bukan properti rotate: animasi rotate pada elemen SVG tidak bisa dijalankan compositor,
    sehingga selama musik diputar thread utama menyusun ulang seluruh layer (layerize) di setiap frame, juga saat digulir. */
 @keyframes spin{to{transform:rotate(360deg)}}
-/* musik masih dirender: ikon berdenyut, belum berputar */
+/* musik masih diunduh: ikon berdenyut, belum berputar */
 .music.loading svg{animation:busy .9s ease-in-out infinite alternate}
 @keyframes busy{from{opacity:.3}to{opacity:1}}
 .lb{position:fixed;inset:0;z-index:60;background:var(--veil);display:none;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -633,6 +633,7 @@ main:focus{outline:none}
 </div>
 
 <button class="music" id="music" type="button" aria-label="Putar/jeda musik" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+<audio id="musik" src="musik.mp3" preload="none" loop></audio>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto">
   <img alt="">
   <button class="x" type="button" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -1098,62 +1099,28 @@ const Lightbox = (() => {
 })();
 $$(".frame").forEach((b) => b.addEventListener("click", () => Lightbox.open(+b.dataset.i)));
 
-/* ---------- musik: piano lembut 6/8, dirender di browser ---------- */
+/* ---------- musik: piano lembut 6/8, berkas musik.mp3 ---------- */
+// Dulu dirender di browser setiap halaman dibuka, yang membebani HP tepat saat sampul tampil; sekarang direkam sekali
+// menjadi berkas (lihat docs/REFERENSI-PESAING.md). Diputar lewat <audio id="musik" loop>: Web Audio dibisukan iPhone
+// saat tombol senyap aktif, elemen <audio> tidak.
 const Music = (() => {
-  const BEAT = 60 / 66 / 2, RATE = 22050;
-  const CHORDS = [[51, 58, 63, 67], [48, 55, 60, 63], [44, 51, 56, 60], [46, 53, 58, 62]]; // Eb, Cm, Ab, Bb
-  const MEL = [[79, null, 77, 75, null, 74], [75, null, null, 72, null, null], [72, null, 75, 77, null, 79], [77, null, null, null, 74, null],
-               [79, null, 82, 80, null, 79], [77, null, 75, 72, null, null], [72, null, 74, 75, null, 77], [74, null, null, null, null, null]];
-  const BARS = 8, STEPS = 6, LOOP = BARS * STEPS * BEAT;
-  const hz = (m) => 440 * 2 ** ((m - 69) / 12);
-  const audio = new Audio(); audio.loop = true; audio.preload = "auto"; audio.setAttribute("playsinline", "");
-  let url = null, wanted = false, unlocked = false;
-  function wav(chs) {
-    const n = chs[0].length, c = chs.length, v = new DataView(new ArrayBuffer(44 + n * c * 2));
-    const w = (o, s) => [...s].forEach((ch, i) => v.setUint8(o + i, ch.charCodeAt(0)));
-    w(0, "RIFF"); v.setUint32(4, 36 + n * c * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, c, true);
-    v.setUint32(24, RATE, true); v.setUint32(28, RATE * c * 2, true); v.setUint16(32, c * 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * c * 2, true);
-    let o = 44; for (let i = 0; i < n; i++) for (let k = 0; k < c; k++) { const x = Math.max(-1, Math.min(1, chs[k][i])); v.setInt16(o, x < 0 ? x * 0x8000 : x * 0x7fff, true); o += 2; }
-    return URL.createObjectURL(new Blob([v], { type: "audio/wav" }));
-  }
-  const SILENT = wav([new Float32Array(2205)]);
-  async function render() {
-    const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!Off) return null;
-    const ctx = new Off(2, Math.ceil(RATE * LOOP * 2), RATE);
-    const tone = ctx.createBiquadFilter(); tone.type = "lowpass"; tone.frequency.value = 2800;
-    const dry = ctx.createGain(), wet = ctx.createGain(); wet.gain.value = 0.45;
-    const verb = ctx.createConvolver(), ir = ctx.createBuffer(2, RATE * 3.2, RATE);
-    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3; }
-    verb.buffer = ir; const out = ctx.createGain(); out.gain.value = 0.55;
-    dry.connect(tone); wet.connect(verb).connect(tone); tone.connect(out).connect(ctx.destination);
-    const note = (m, t, g, dec) => {
-      const env = ctx.createGain(); env.gain.setValueAtTime(0.0001, t); env.gain.exponentialRampToValueAtTime(g, t + 0.01); env.gain.exponentialRampToValueAtTime(0.0001, t + dec);
-      env.connect(dry); env.connect(wet);
-      [[1, 1, "sine"], [2, 0.3, "triangle"], [3, 0.08, "sine"]].forEach(([mul, a, type]) => { const o = ctx.createOscillator(), og = ctx.createGain(); o.type = type; o.frequency.value = hz(m) * mul; og.gain.value = a; o.connect(og).connect(env); o.start(t); o.stop(t + dec + 0.05); });
-    };
-    const ARP = [0, 1, 2, 3, 2, 1];
-    for (let loop = 0; loop < 2; loop++) for (let bar = 0; bar < BARS; bar++) for (let s = 0; s < STEPS; s++) {
-      const t = ((loop * BARS + bar) * STEPS + s) * BEAT, ch = CHORDS[bar % 4];
-      if (s === 0) note(ch[0] - 12, t, 0.15, 3.4);
-      note(ch[ARP[s]], t, 0.06, 1.8);
-      const m = MEL[bar][s]; if (m) note(m, t + 0.01, 0.12, 2.4);
-    }
-    // Render dipecah per detik audio. Tanpa ini browser menahan pemuatan ulang atau perpindahan halaman sampai render selesai.
-    if (typeof ctx.suspend === "function") for (let x = 1; x < ctx.length / ctx.sampleRate; x++) ctx.suspend(x).then(() => ctx.resume(), () => {});
-    const buf = await new Promise((res, rej) => { ctx.oncomplete = (e) => res(e.renderedBuffer); const p = ctx.startRendering(); if (p && p.catch) p.catch(rej); });
-    const st = Math.round(RATE * LOOP), len = st;
-    return wav([0, 1].map((c) => buf.getChannelData(c).slice(st, st + len)));
-  }
-  const ready = render().then((u) => { url = u; if (unlocked && u) { audio.src = u; if (wanted) audio.play().catch(() => {}); } }).catch(() => {});
-  return { ready, audio, get playing() { return wanted; }, get loaded() { return !!url; },
-    play() { wanted = true; if (!unlocked) { unlocked = true; audio.src = url || SILENT; } audio.play().catch(() => {}); },
+  const audio = $("#musik");
+  let wanted = false;
+  // Diunduh setelah halaman selesai dimuat, supaya langsung berbunyi saat undangan dibuka tanpa berebut jaringan
+  // dengan foto dan font sampul. Dengan hemat data, berkas baru diunduh saat diputar.
+  const unduh = () => { if (!navigator.connection?.saveData) audio.preload = "auto"; };
+  document.readyState === "complete" ? unduh() : addEventListener("load", unduh, { once: true });
+  return { audio, get playing() { return wanted; }, get loaded() { return audio.readyState >= 3; },
+    play() { wanted = true; audio.play().catch(() => {}); },
     pause() { wanted = false; audio.pause(); } };
 })();
 const musicBtn = $("#music");
-// Selama musik masih dirender, tombol berstatus "memuat" (aria-busy + ikon berdenyut).
+// Selama musik belum cukup terunduh, tombol berstatus "memuat" (aria-busy + ikon berdenyut) sampai bunyi keluar.
 const musicBusy = (on) => { musicBtn.classList.toggle("loading", on); on ? musicBtn.setAttribute("aria-busy", "true") : musicBtn.removeAttribute("aria-busy"); };
 function toggleMusic(on = !Music.playing) { on ? Music.play() : Music.pause(); musicBtn.classList.toggle("playing", on); musicBtn.setAttribute("aria-pressed", String(on)); musicBusy(on && !Music.loaded); }
-Music.ready.then(() => musicBusy(false));
+Music.audio.addEventListener("playing", () => musicBusy(false));
+Music.audio.addEventListener("waiting", () => musicBusy(Music.playing));
+Music.audio.addEventListener("error", () => musicBusy(false));
 musicBtn.addEventListener("click", () => toggleMusic());
 document.addEventListener("visibilitychange", () => { if (Music.playing) document.hidden ? Music.audio.pause() : Music.audio.play().catch(() => {}); });
 

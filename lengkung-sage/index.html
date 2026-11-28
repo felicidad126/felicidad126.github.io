@@ -132,7 +132,7 @@ svg.sprig{width:100%;height:100%;display:block}
 .music-btn.show{display:flex}
 .music-btn svg{width:20px;height:20px}
 .music-btn.playing:not(.loading) svg{animation:spin 4s linear infinite}
-/* Musik masih dirender (beberapa detik pertama setelah halaman dibuka): ikon berdenyut pelan sampai siap. */
+/* Musik masih diunduh: ikon berdenyut pelan sampai berbunyi. */
 .music-btn.loading svg{animation:musicWait 1.2s ease-in-out infinite alternate}
 @keyframes musicWait{from{opacity:1}to{opacity:.35}}
 .music-btn:not(.playing)::after{content:"";position:absolute;width:26px;height:2px;background:var(--gold);transform:rotate(-45deg)}
@@ -176,6 +176,7 @@ svg.sprig{width:100%;height:100%;display:block}
 </head>
 <body class="locked">
 <div class="inv-panel"><div class="inv-canvas" id="canvas"></div></div>
+<audio id="musik" src="musik.mp3" preload="none" loop></audio>
 <script>
 document.documentElement.classList.add("js-anim");
 // Mode halus: perangkat meminta kurangi gerak dan tidak ada ?motion=full (?motion=full memaksa animasi penuh untuk demo).
@@ -899,142 +900,28 @@ document.fonts?.ready.then(relayout);
 document.fonts?.addEventListener?.("loadingdone", relayout);
 
 /*
- * Musik latar. Aset `doc.music` belum ada, jadi preview memakai instrumental piano buatan sendiri:
- * progresi F–C–Dm–B♭, arpeggio + melodi lonceng, reverb. Nada dirender sekali lewat
- * OfflineAudioContext menjadi WAV, lalu diputar lewat <audio loop>. Web Audio langsung
- * dibisukan iPhone saat tombol senyap aktif, elemen <audio> tidak.
+ * Musik latar: instrumental piano buatan sendiri (progresi F–C–Dm–B♭, arpeggio + melodi lonceng, reverb), direkam
+ * sekali menjadi musik.mp3. Dulu nadanya dirender di browser setiap halaman dibuka, yang membebani HP tepat saat
+ * sampul tampil (lihat docs/REFERENSI-PESAING.md). Aset `doc.music` belum ada, jadi berkas ini dipakai sebagai preview.
+ * Diputar lewat elemen <audio id="musik" loop>: Web Audio dibisukan iPhone saat tombol senyap aktif, elemen <audio> tidak.
  */
 const Music = (() => {
-  const BEAT = 60 / 68 / 2; // seperdelapan pada 68 bpm
-  const CHORDS = [[53, 57, 60, 65], [48, 55, 60, 64], [50, 57, 62, 65], [46, 53, 58, 62]];
-  const MELODY = [
-    [[72, null, 69, 70], [72, null, 67, null], [69, 70, 72, 74], [77, null, 74, 72]],
-    [[77, 76, 74, 72], [76, null, 72, null], [74, 72, 69, 72], [70, null, 69, null]],
-  ];
-  const ARP = [0, 1, 2, 3, 2, 1, 2, 3];
-  const LOOP_STEPS = 64; // 2 variasi × 4 birama × 8 seperdelapan
-  const LOOP_SEC = LOOP_STEPS * BEAT;
-  const RATE = 22050;
-  const hz = (m) => 440 * 2 ** ((m - 69) / 12);
-
-  const audio = new Audio();
-  audio.loop = true;
-  audio.preload = "auto";
-  audio.setAttribute("playsinline", "");
-  let url = null, wanted = false, unlocked = false, rendered = null;
-
-  // WAV hening 0,1 detik untuk "membuka kunci" elemen audio di dalam gesture klik.
-  const SILENT = wavUrl([new Float32Array(2205)], RATE);
-
-  function wavUrl(channels, rate) {
-    const n = channels[0].length, ch = channels.length;
-    const view = new DataView(new ArrayBuffer(44 + n * ch * 2));
-    const str = (o, s) => [...s].forEach((c, i) => view.setUint8(o + i, c.charCodeAt(0)));
-    str(0, "RIFF"); view.setUint32(4, 36 + n * ch * 2, true); str(8, "WAVEfmt ");
-    view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, ch, true);
-    view.setUint32(24, rate, true); view.setUint32(28, rate * ch * 2, true);
-    view.setUint16(32, ch * 2, true); view.setUint16(34, 16, true);
-    str(36, "data"); view.setUint32(40, n * ch * 2, true);
-    let o = 44;
-    for (let i = 0; i < n; i++) for (let c = 0; c < ch; c++) {
-      const v = Math.max(-1, Math.min(1, channels[c][i]));
-      view.setInt16(o, v < 0 ? v * 0x8000 : v * 0x7fff, true);
-      o += 2;
-    }
-    return URL.createObjectURL(new Blob([view], { type: "audio/wav" }));
-  }
-
-  // Render dua putaran lalu ambil putaran kedua: ekor reverb putaran pertama ikut di awal,
-  // sehingga sambungan loop mulus.
-  async function render() {
-    const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-    const ctx = new Offline(2, Math.ceil(RATE * LOOP_SEC * 2), RATE);
-    const tone = ctx.createBiquadFilter();
-    tone.type = "lowpass";
-    tone.frequency.value = 3200;
-    const dry = ctx.createGain();
-    const wet = ctx.createGain();
-    wet.gain.value = 0.38;
-    const verb = ctx.createConvolver();
-    const ir = ctx.createBuffer(2, RATE * 2.8, RATE);
-    for (let c = 0; c < 2; c++) {
-      const d = ir.getChannelData(c);
-      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
-    }
-    verb.buffer = ir;
-    const out = ctx.createGain();
-    out.gain.value = 0.55;
-    dry.connect(tone);
-    wet.connect(verb).connect(tone);
-    tone.connect(out).connect(ctx.destination);
-
-    // Nada piano/lonceng: fundamental sine + harmonik, envelope peluruhan eksponensial.
-    const note = (midi, t, gain, decay, bright) => {
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(gain, t + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
-      g.connect(dry);
-      g.connect(wet);
-      [[1, 1, "sine"], [2, 0.35 * bright, "triangle"], [3, 0.12 * bright, "sine"]].forEach(([mul, amp, type]) => {
-        const o = ctx.createOscillator();
-        const og = ctx.createGain();
-        o.type = type;
-        o.frequency.value = hz(midi) * mul;
-        og.gain.value = amp;
-        o.connect(og).connect(g);
-        o.start(t);
-        o.stop(t + decay + 0.05);
-      });
-    };
-    for (let step = 0; step < LOOP_STEPS * 2; step++) {
-      const t = step * BEAT;
-      const bar = Math.floor(step / 8) % 4;
-      const pos = step % 8;
-      const chord = CHORDS[bar];
-      if (pos === 0) note(chord[0] - 12, t, 0.16, 3.2, 0.6);
-      note(chord[ARP[pos]], t, 0.07, 1.6, 0.8);
-      const m = pos % 2 === 0 && MELODY[Math.floor(step / 32) % 2][bar][pos / 2];
-      if (m) note(m, t + 0.01, 0.13, 2.2, 0.5);
-    }
-    // Render dipecah per detik audio. Tanpa ini browser menahan pemuatan ulang atau perpindahan halaman sampai render selesai.
-    if (typeof ctx.suspend === "function") for (let x = 1; x < ctx.length / ctx.sampleRate; x++) ctx.suspend(x).then(() => ctx.resume(), () => {});
-    const buf = await new Promise((resolve, reject) => {
-      ctx.oncomplete = (e) => resolve(e.renderedBuffer);
-      const p = ctx.startRendering();
-      if (p && p.catch) p.catch(reject);
-    });
-    const start = Math.round(RATE * LOOP_SEC);
-    const len = Math.round(RATE * LOOP_SEC);
-    const chans = [0, 1].map((c) => buf.getChannelData(c).slice(start, start + len));
-    let sum = 0, peak = 0;
-    for (const x of chans[0]) { sum += x * x; peak = Math.max(peak, Math.abs(x)); }
-    rendered = { seconds: LOOP_SEC, rms: Math.sqrt(sum / len), peak };
-    return wavUrl(chans, RATE);
-  }
-
-  const ready = render().then((u) => {
-    url = u;
-    if (unlocked) {
-      audio.src = url;
-      if (wanted) audio.play().catch(() => {});
-    }
-  });
+  const audio = document.getElementById("musik");
+  let wanted = false;
+  // Diunduh setelah halaman selesai dimuat, supaya musik langsung berbunyi saat undangan dibuka tanpa berebut
+  // jaringan dengan foto dan font sampul. Dengan hemat data, berkas baru diunduh saat diputar.
+  const unduh = () => { if (!navigator.connection?.saveData) audio.preload = "auto"; };
+  document.readyState === "complete" ? unduh() : addEventListener("load", unduh, { once: true });
 
   return {
-    ready,
     get playing() { return wanted; },
-    get loaded() { return !!url; },
+    // Sudah cukup terunduh untuk langsung berbunyi.
+    get loaded() { return audio.readyState >= 3; },
     get audio() { return audio; },
-    get rendered() { return rendered; },
     // Wajib dipanggil langsung dari handler klik supaya iOS mengizinkan pemutaran.
     play() {
       wanted = true;
-      if (!unlocked) {
-        unlocked = true;
-        audio.src = url || SILENT;
-      }
-      audio.play().catch(() => {});
+      return audio.play();
     },
     pause() {
       wanted = false;
@@ -1051,17 +938,23 @@ document.body.appendChild(musicBtn);
 let wantMusic = false;
 function toggleMusic(on = !Music.playing) {
   wantMusic = on;
-  on ? Music.play() : Music.pause();
+  // Ditolak browser karena bukan dari ketukan (mis. ?open menekan Buka lewat skrip): tombol kembali mati, jadi satu
+  // ketukan pada tombol musik langsung memutar. Batal karena dijeda saat masih memuat (AbortError) diabaikan.
+  if (on) Music.play().catch((e) => { if (e.name === "NotAllowedError") toggleMusic(false); });
+  else Music.pause();
   musicBtn.classList.toggle("playing", on);
   musicBtn.setAttribute("aria-pressed", String(on));
   setMusicBusy(on && !Music.loaded);
 }
-// Nada dirender beberapa detik setelah halaman dibuka; sampai siap, tombol menandai "memuat".
+// Musik belum cukup terunduh (jaringan lambat, atau diputar sebelum halaman selesai dimuat): tombol menandai "memuat"
+// sampai bunyi keluar.
 function setMusicBusy(busy) {
   musicBtn.classList.toggle("loading", busy);
   busy ? musicBtn.setAttribute("aria-busy", "true") : musicBtn.removeAttribute("aria-busy");
 }
-Music.ready.then(() => setMusicBusy(false), () => setMusicBusy(false));
+Music.audio.addEventListener("playing", () => setMusicBusy(false));
+Music.audio.addEventListener("waiting", () => setMusicBusy(Music.playing));
+Music.audio.addEventListener("error", () => setMusicBusy(false));
 musicBtn.onclick = () => toggleMusic();
 // Jeda saat tab disembunyikan, lanjut lagi saat kembali.
 document.addEventListener("visibilitychange", () => {

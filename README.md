@@ -58,7 +58,7 @@ acara.js            penghubung RSVP dan ucapan ke server untuk undangan klien (l
 demo/               bilah demo yang membungkus tema saat dibuka dari katalog
 brand/              halaman brand Helonoia
 HTML/               penerus alamat lama /HTML/ ke /brand/
-<nama-tema>/        satu folder per tema (lihat tabel di atas)
+<nama-tema>/        satu folder per tema (lihat tabel di atas), berisi index.html dan musik.mp3
 foto/               foto contoh yang dipakai semua tema
   hd/               versi besar untuk tampilan layar penuh dan lightbox
   webp/             versi WebP (dipakai Lengkung Sage dan Garis Editorial)
@@ -157,6 +157,13 @@ Portal admin membuat undangan klien dengan mengisi tema memakai data klien. Supa
 - Nama, tanggal, alamat, dan rekening di semua tema adalah data contoh. Foto contoh dibuat dengan AI (Gemini), bukan foto mempelai sebenarnya.
 - Setiap foto ada dalam tiga versi: `foto/` (biasa), `foto/hd/` (besar), dan `foto/webp/` (WebP, nama sama; sampul dan foto mempelai punya versi 480 px untuk HP). Bila foto diganti, buat ulang ketiga versinya.
 - Foto dan gambar katalog disimpan di cache selama 30 hari (lihat [`_headers`](_headers)), jadi foto yang diganti sebaiknya memakai nama berkas baru.
+
+### Musik
+- Setiap tema memutar `<tema>/musik.mp3` lewat `<audio id="musik" src="musik.mp3" preload="none" loop>` di HTML tema. Elemen `<audio>` tetap terdengar di iPhone yang sedang senyap, berbeda dengan Web Audio.
+- `src` ditulis relatif, jadi pengisi data portal menjadikannya `/<tema>/musik.mp3` di undangan klien. Jangan pindahkan alamat musik ke dalam string JavaScript, karena pengisi data hanya menyesuaikan atribut `src`, `href`, dan `poster`.
+- Berkas baru diunduh setelah halaman selesai dimuat (skrip menaikkan `preload` ke `auto`), supaya tidak berebut jaringan dengan foto dan font sampul. Dengan setelan hemat data di HP, berkas baru diunduh saat diputar. Selama musik belum cukup terunduh, tombol musik menampilkan keadaan memuat.
+- Musiknya instrumental buatan sendiri. Sampai 27 November 2026 nadanya disintesis di browser setiap halaman dibuka (OfflineAudioContext), yang membebani HP tepat saat sampul tampil (lihat [`docs/REFERENSI-PESAING.md`](docs/REFERENSI-PESAING.md)). Hasil sintesis itu direkam sekali menjadi MP3 22,05 kHz: 96 kbps untuk tema stereo, 64 kbps untuk tema mono. Kode sintesisnya masih ada di riwayat git bila lagu perlu dibuat ulang.
+- Membuat ulang atau mengganti lagu: pakai LAME, misalnya `ffmpeg -i lagu.wav -c:a libmp3lame -b:a 96k -map_metadata -1 musik.mp3`. LAME mencatat jeda awal dan akhir encoder di header, sehingga browser memangkasnya dan putaran ulang (`loop`) tidak mendapat celah tambahan. Untuk kesepuluh berkas sekarang, jumlah sampel yang didekode Chromium sama persis dengan WAV aslinya. Bila memakai encoder lain, cek hal yang sama.
 
 ### Brand Helonoia
 - Maskot dan tulisan HELONOIA di halaman brand dibuat dari [`helonoia/helonoia_monster.py`](helonoia/helonoia_monster.py), jadi bentuknya sama persis dengan logo. Bila logo berubah, jalankan `python3 helonoia_monster.py` dari folder `helonoia/`, lalu buat ulang potongan SVG di awal `<body>` halaman brand.

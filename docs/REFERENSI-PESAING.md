@@ -17,8 +17,8 @@ Pertanyaan yang dijawab: kenapa undangan pesaing terasa sangat mulus, tanpa fram
    - **Detik-detik awal**: kesepuluh tema menyintesis musik latar di browser saat halaman dibuka (OfflineAudioContext), tepat ketika sampul tampil dan tamu menekan "Buka Undangan". Semua pesaing cukup memutar berkas MP3.
 4. **Pesaing menyembunyikan bagian yang berat.** Viding dan Satumomen menampilkan layar loading selama halaman dimuat. Satumomen hanya merender satu halaman (slide) dalam satu waktu. Viding menjeda animasi berulang yang tidak terlihat dan baru memuat peta saat diminta.
 5. **Bukan karena ukuran halaman atau framework.** Halaman pesaing 1,2–22 MB, tema Helonoia 0,5–1 MB. Pesaing memakai React, Vue, atau jQuery, tema Helonoia memakai JavaScript biasa. Keduanya tidak menentukan kelancaran.
-6. **Ada satu masalah nyata yang mudah diperbaiki.** Di Biru Kabut, Riviera Kobalt, Kaca Patri, dan Kelopak Mimpi, bila tamu menekan Buka sebelum musik selesai dirender, tema memutar berulang WAV sunyi yang panjangnya nol. Main thread Kaca Patri terpakai 93% selama transisi buka, dan 24% bila WAV sunyinya diganti 0,1 detik.
-7. **Langkah paling berdampak:** ganti musik sintesis dengan berkas audio di semua tema (masalah di poin 6 ikut hilang), panggang blend Kaca Patri dan blur Biru Kabut serta Kelopak Mimpi ke gambar, dan jeda animasi berulang Parallax & Sway di luar layar. Daftar lengkapnya di [bagian 4](#4-kondisi-tema-helonoia-dan-yang-perlu-diubah), resep kodenya di [bagian 5](#5-panduan-kode-untuk-mengundang).
+6. **Ada satu masalah nyata yang mudah diperbaiki** *(sudah hilang sejak 28 November 2026, lihat poin 7)*. Di Biru Kabut, Riviera Kobalt, Kaca Patri, dan Kelopak Mimpi, bila tamu menekan Buka sebelum musik selesai dirender, tema memutar berulang WAV sunyi yang panjangnya nol. Main thread Kaca Patri terpakai 93% selama transisi buka, dan 24% bila WAV sunyinya diganti 0,1 detik.
+7. **Langkah paling berdampak:** ganti musik sintesis dengan berkas audio di semua tema (**sudah diterapkan 28 November 2026**; masalah di poin 6 ikut hilang), panggang blend Kaca Patri dan blur Biru Kabut serta Kelopak Mimpi ke gambar, dan jeda animasi berulang Parallax & Sway di luar layar. Daftar lengkapnya di [bagian 4](#4-kondisi-tema-helonoia-dan-yang-perlu-diubah), resep kodenya di [bagian 5](#5-panduan-kode-untuk-mengundang).
 
 ---
 
@@ -181,11 +181,13 @@ Main thread per 2 detik setelah Buka ditekan, 1,5 detik setelah halaman tampil (
 
 | | 0–2 dtk | 2–4 dtk | 4–6 dtk | 6–8 dtk |
 |---|---|---|---|---|
-| Kaca Patri, WAV sunyi 0 sampel (sekarang) | 93% | 88% | 47% | 12% |
+| Kaca Patri, WAV sunyi 0 sampel (27 November 2026) | 93% | 88% | 47% | 12% |
 | Kaca Patri, WAV sunyi diganti 0,1 detik | 24% | 73% | 38% | 13% |
-| Truntum Terakota, WAV sunyi 0,1 detik (sekarang) | 49% | 17% | 1% | 2% |
+| Truntum Terakota, WAV sunyi 0,1 detik | 49% | 17% | 1% | 2% |
+| Kaca Patri, musik berkas (28 November 2026) | 23% | 66% | 46% | 15% |
+| Truntum Terakota, musik berkas (28 November 2026) | 47% | 10% | 2% | 2% |
 
-Sisa beban di detik 2–6 adalah render musiknya sendiri. Pengukuran ini memakai skrip sekali pakai, bukan `alat/ukur-performa.cjs`, karena alat itu menekan Buka setelah 8 detik. Karena alasan yang sama, angka `--tanpa-musik` untuk keempat tema ini hanya sahih di fase Muat.
+Koreksi 28 November 2026: sisa beban Kaca Patri di detik 2–6 semula dikira berasal dari render musik. Setelah musik diganti berkas, angkanya hampir sama (66% dan 46%), jadi beban itu datang dari animasi pembuka Kaca Patri sendiri. Pengukuran ini memakai skrip sekali pakai, bukan `alat/ukur-performa.cjs`, karena alat itu menekan Buka setelah 8 detik. Karena alasan yang sama, angka `--tanpa-musik` untuk keempat tema ini hanya sahih di fase Muat.
 
 ### Mencari penyebab: "bagaimana kalau tanpa X"
 
@@ -201,14 +203,33 @@ Sisa beban di detik 2–6 adalah render musiknya sendiri. Pengukuran ini memakai
 
 Eksperimen ini kasar: mematikan semua blend atau semua blur sekaligus juga mengubah tampilan. Gunanya menunjuk efek mana yang perlu diganti, bukan untuk dipakai apa adanya.
 
+### Sesudah musik diganti berkas (28 November 2026)
+
+Fase Muat, 27 November → 28 November, satu kali ukur per tema:
+
+| Tema | Thread audio | Tersendat | Long task total |
+|---|---|---|---|
+| Lengkung Sage | 54% → 0% | 3 → 2 | 423 → 181 ms |
+| Parallax & Sway | 34% → 0% | 31 → 14 | 879 → 564 ms |
+| Garis Editorial | 39% → 0% | 4 → 4 | 542 → 286 ms |
+| Truntum Terakota | 61% → 0% | 28 → 21 | 1023 → 780 ms |
+| Edisi Monokrom | 15% → 0% | 5 → 5 | 429 → 576 ms |
+| Amplop Linen | 8% → 0% | 6 → 4 | 739 → 670 ms |
+| Biru Kabut | 15% → 0% | 10 → 8 | 552 → 577 ms |
+| Riviera Kobalt | 36% → 0% | 22 → 17 | 704 → 761 ms |
+| Kaca Patri | 68% → 0% | 13 → 17 | 965 → 855 ms |
+| Kelopak Mimpi | 14% → 0% | 20 → 10 | 909 → 793 ms |
+
+Thread audio hilang di semua tema, dan long task total turun di tujuh tema. Angka tersendat dan long task berubah-ubah antarpengukuran: diulang dua kali, Kaca Patri tersendat 8 dan 10 kali, Riviera Kobalt 12 dan 20 kali, Edisi Monokrom 6 dan 6 kali. Selisih kecil di tabel ini, termasuk yang naik, masih di dalam rentang itu. Fase Buka dan Gulir tidak berubah berarti, karena alat menekan Buka setelah 8 detik, saat musik sintesis dulu pun sudah selesai dirender.
+
 ---
 
 ## 4. Kondisi tema Helonoia dan yang perlu diubah
 
 Diurutkan dari dampak terbesar per usaha. Belum ada yang diterapkan.
 
-1. **Semua tema: ganti musik sintesis dengan berkas audio.** Render musik tiap tema sekali menjadi `.m4a` (sekitar 300–400 KB), lalu `Music` cukup mengisi `audio.src` dengan berkas itu. Thread audio 8–68% saat memuat hilang, long task berkurang, dan masalah WAV sunyi di poin 2 ikut hilang. Lihat [5.2](#52-musik).
-2. **Biru Kabut, Riviera Kobalt, Kaca Patri, Kelopak Mimpi: WAV sunyi 0 sampel.** Bila poin 1 belum dikerjakan, ganti `SILENT` dengan WAV sunyi 0,1 detik seperti enam tema lain. Perubahan satu baris per tema, dan main thread di 2 detik pertama transisi buka turun dari 93% ke 24% (Kaca Patri).
+1. **Semua tema: ganti musik sintesis dengan berkas audio.** *Sudah diterapkan 28 November 2026.* Hasil sintesis tiap tema direkam sekali menjadi `musik.mp3` (180–340 KB) dan diputar dari elemen `<audio>`. Thread audio saat memuat turun ke 0% di kesepuluh tema. Detailnya di [5.2](#52-musik).
+2. **Biru Kabut, Riviera Kobalt, Kaca Patri, Kelopak Mimpi: WAV sunyi 0 sampel.** *Hilang bersama poin 1, karena WAV sunyi tidak dipakai lagi.* Main thread Kaca Patri di 2 detik pertama transisi buka turun dari 93% ke 23%.
 3. **Kaca Patri: panggang `mix-blend-mode` ke gambar.** Ada 51 elemen yang di-blend: tekstur kaca `.w-tex` dan `.tex` (soft-light), `.sheen` dan `.glow` (screen), cahaya `.light`. Tanpa blend, frame GPU lambat saat dibuka turun dari 19 ke 0. Tekstur kaca bisa diekspor sudah tercampur dengan warnanya, kilau dan cahaya cukup gradien dengan `opacity`.
 4. **Biru Kabut: jangan menganimasikan blur.** `@keyframes clear` dan `.focus` menggerakkan `filter: blur(10–14px)` saat bagian muncul. Ganti dengan fade dan geser. Tanpa filter, frame GPU lambat saat dibuka turun dari 21 ke 3. Kabut yang bergerak cocok dijadikan video latar ([5.1](#51-video-latar)).
 5. **Kelopak Mimpi: kurangi blur dan jumlah layer.** Bayangan kelopak `.ps` memakai `filter: blur(13px)`, foto (`phIn`) dan kata (`.split .w`) muncul dari blur. Ditambah 197 layer dan 180 animasi berjalan (57 berulang). Bayangan dibuat sebagai gambar yang sudah buram, kata dan foto muncul dengan fade dan geser, kelopak melayang dijadikan video latar atau jumlahnya dikurangi.
@@ -281,14 +302,18 @@ document.addEventListener("visibilitychange", () => {
 
 ### 5.2 Musik
 
-- Simpan musik sebagai berkas audio. Untuk demo, render musik sintesis yang sekarang **sekali saja** menjadi berkas, lalu hapus kode `OfflineAudioContext` dari tema.
-- Format: AAC (`.m4a`) 96 kbps atau MP3 128 kbps. Loop Lengkung Sage yang 28 detik, pada 96 kbps, hanya sekitar 340 KB.
+*Sudah diterapkan di kesepuluh tema pada 28 November 2026; cara kerjanya dijelaskan di README bagian "Musik".*
+
+- Musik disimpan sebagai berkas. Untuk demo, hasil sintesis tiap tema direkam sekali dari browser menjadi WAV, lalu diubah ke MP3, dan kode `OfflineAudioContext` dihapus dari tema.
+- Format: MP3 dari LAME, 96 kbps untuk stereo dan 64 kbps untuk mono (22,05 kHz). Berkasnya 180–340 KB per tema. MP3 dipilih daripada AAC karena lebih kecil (Lengkung Sage: 340 KB AAC 96 kbps vs 223 KB MP3 VBR pada uji awal), dan karena header LAME membuat Chromium memangkas jeda encoder dengan tepat: jumlah sampel hasil dekode sama persis dengan WAV aslinya, jadi loop tidak mendapat celah tambahan.
 
   ```bash
-  ffmpeg -i musik.wav -c:a aac -b:a 96k -movflags +faststart musik.m4a
+  ffmpeg -i musik.wav -c:a libmp3lame -b:a 96k -map_metadata -1 musik.mp3
   ```
 
-- Elemen `<audio loop preload="none">` dengan `src` diisi di dalam handler klik "Buka Undangan", lalu `play()` di handler yang sama, supaya iPhone mengizinkan pemutaran. Pola ini sudah ada di `Music.play()` semua tema; yang berubah hanya sumber suaranya.
+- Markup: `<audio id="musik" src="musik.mp3" preload="none" loop>` di HTML tema. Atribut `src` disesuaikan otomatis oleh pengisi data portal untuk undangan klien.
+- Setelah event `load`, skrip menaikkan `preload` ke `auto` supaya berkas terunduh selagi sampul tampil dan musik langsung berbunyi saat Buka ditekan. Dengan setelan hemat data, berkas baru diunduh saat diputar.
+- `play()` dipanggil langsung di handler klik "Buka Undangan", supaya iPhone mengizinkan pemutaran. Selama berkas belum cukup terunduh, tombol musik menampilkan keadaan memuat (`aria-busy`).
 
 ### 5.3 Anggaran gerak per layar
 
@@ -384,10 +409,6 @@ Mengulang pengukuran:
 
 ```bash
 node alat/ukur-performa.cjs kaca-patri kelopak-mimpi
-```
-
-```bash
-node alat/ukur-performa.cjs kaca-patri --tanpa-musik
 ```
 
 ```bash

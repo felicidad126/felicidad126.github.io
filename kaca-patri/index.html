@@ -522,7 +522,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .music svg{width:19px;height:19px}
 .music .slash{display:none}
 .music:not(.on) .slash{display:block}
-/* Memuat: musik sedang dirender. Garis coret disembunyikan dan cincin kunyit berputar di tepi tombol. */
+/* Memuat: musik sedang diunduh. Garis coret disembunyikan dan cincin kunyit berputar di tepi tombol. */
 .music.busy .slash{display:none}
 .music.busy::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(240,196,106,.28);border-top-color:var(--saff-l);pointer-events:none}
 html.motion .music.busy::after{animation:spin 1.1s linear infinite}
@@ -806,6 +806,7 @@ html.lb-open{overflow:hidden}
 </footer>
 
 <button class="music" id="music" type="button" aria-label="Putar musik" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="slash" d="M4 4l16 16"/></svg></button>
+<audio id="musik" src="musik.mp3" preload="none" loop></audio>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <dialog class="lb" id="lb" aria-label="Foto">
@@ -1311,95 +1312,19 @@ if (ACARA.aktif) {
   ACARA.muatUcapan().then(() => renderWishes(), () => toast("Ucapan belum bisa dimuat. Muat ulang halaman untuk mencoba lagi."));
 }
 
-/* ---------- Musik: petikan ala santur di atas dengung lembut, dirender di browser (tanpa file audio) lalu diputar berulang ---------- */
+/* ---------- Musik: petikan ala santur di atas dengung lembut, berkas musik.mp3 diputar berulang ---------- */
+// Dulu dirender di browser setiap halaman dibuka, yang membebani HP tepat saat sampul tampil; sekarang direkam sekali
+// menjadi berkas (lihat docs/REFERENSI-PESAING.md). Elemen <audio> tidak dibisukan tombol senyap iPhone.
 var Music = (() => {
-  const audio = new Audio();
-  audio.loop = true;
-  audio.preload = "auto";
-  // want: tamu ingin musik berbunyi; busy: sudah diminta tetapi belum berbunyi (masih dirender / menunggu pemutar); on: sedang berbunyi.
-  let url = null, making = null, want = false, busy = false, on = false;
-  const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQAAAAA=";
-  function wav(data, sr, gain) {
-    const n = data.length, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
-    const s = (o, str) => { for (let i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); };
-    s(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); s(8, "WAVE"); s(12, "fmt "); v.setUint32(16, 16, true);
-    v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true);
-    v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, "data"); v.setUint32(40, n * 2, true);
-    for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, data[i] * gain)) * 32767, true);
-    return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
-  }
-  async function render() {
-    const SR = 22050, BEAT = 60 / 70, BAR = BEAT * 3, BARS = 16, LEN = BAR * BARS, TAIL = 3;
-    const ctx = new OfflineAudioContext(1, Math.ceil((LEN + TAIL) * SR), SR);
-    const bus = ctx.createGain(), tone = ctx.createBiquadFilter();
-    tone.type = "lowpass"; tone.frequency.value = 5200;
-    bus.connect(tone); tone.connect(ctx.destination);
-    // Gema ruang berkubah: delay sedang yang meredup pelan.
-    const dl = ctx.createDelay(1.5), fb = ctx.createGain(), dlf = ctx.createBiquadFilter(), wet = ctx.createGain();
-    dl.delayTime.value = BEAT * .75; fb.gain.value = .34; dlf.type = "lowpass"; dlf.frequency.value = 2300; wet.gain.value = .28;
-    tone.connect(dl); dl.connect(dlf); dlf.connect(fb); fb.connect(dl); dlf.connect(wet); wet.connect(ctx.destination);
-    const hz = (m) => 440 * 2 ** ((m - 69) / 12);
-    // Santur: tiap nada dua senar yang sedikit berbeda nada, dipukul (serangan cepat, luruh panjang, nada atas samar).
-    // Kedua senar memakai filter dan selubung yang sama, jadi dijumlahkan dulu lalu lewat satu filter: bunyinya sama,
-    // tetapi jumlah filter separuhnya. Render jauh lebih cepat, dan selama render berjalan browser menahan pemuatan ulang halaman.
-    const strike = (m, t, vel, dur = 1.7) => {
-      const g = ctx.createGain(), g2 = ctx.createGain(), fl = ctx.createBiquadFilter();
-      g2.gain.value = .32;
-      fl.type = "lowpass"; fl.frequency.setValueAtTime(6200, t); fl.frequency.exponentialRampToValueAtTime(900, t + dur * .6);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + .003); g.gain.exponentialRampToValueAtTime(.0005, t + dur);
-      g2.connect(fl); fl.connect(g); g.connect(bus);
-      for (const det of [-5, 5]) {
-        const o = ctx.createOscillator(), o2 = ctx.createOscillator();
-        o.type = "triangle"; o.frequency.value = hz(m); o.detune.value = det;
-        o2.type = "sine"; o2.frequency.value = hz(m) * 2.004; o2.detune.value = det;
-        o.connect(fl); o2.connect(g2);
-        o.start(t); o2.start(t); o.stop(t + dur + .05); o2.stop(t + dur + .05);
-      }
-    };
-    // Nada panjang dimainkan tremolo seperti pemain santur.
-    const note = (m, t, beats) => {
-      const L = beats * BEAT;
-      strike(m, t, .085, beats < 1.5 ? 1.7 : 1.3);
-      if (beats < 1.5) return;
-      for (let x = .17, k = 0; x < L - .12; x += .11, k++) strike(m, t + x, (k % 2 ? .03 : .04) * (1 - (x / L) * .4), .5);
-    };
-    // Dengung D dan A, bernapas pelan; senyap di sambungan putaran supaya loop tidak berbunyi klik.
-    for (const [m, v] of [[38, .05], [45, .035]]) {
-      const o = ctx.createOscillator(), g = ctx.createGain(), fl = ctx.createBiquadFilter();
-      o.type = "sawtooth"; o.frequency.value = hz(m); fl.type = "lowpass"; fl.frequency.value = 360;
-      const N = 128, curve = new Float32Array(N + 1).map((_, i) => v * Math.sin(Math.PI * 2 * i / N) ** 2);
-      g.gain.setValueCurveAtTime(curve, 0, LEN);
-      o.connect(fl); fl.connect(g); g.connect(ctx.destination);
-      o.start(0); o.stop(LEN);
-    }
-    // Modus D frigia (dekat dastgah Shur): D Es F G A Bes C.
-    const MEL = [[[69, 2], [67, 1]], [[65, 1], [67, 1], [69, 1]], [[70, 2], [69, 1]], [[67, 3]],
-      [[65, 1], [67, 1], [69, 1]], [[67, 1], [65, 1], [63, 1]], [[62, 3]], [[62, 1], [69, 1], [74, 1]],
-      [[74, 2], [72, 1]], [[70, 1], [72, 1], [74, 1]], [[72, 1], [70, 1], [69, 1]], [[70, 3]],
-      [[69, 1], [67, 1], [65, 1]], [[63, 2], [65, 1]], [[62, 3]], [[57, 1], [62, 1], [65, 1]]];
-    const BASS = [50, 50, 46, 48, 50, 51, 50, 50, 46, 48, 50, 46, 50, 51, 50, 50];
-    MEL.forEach((bar, i) => {
-      const t0 = i * BAR, b = BASS[i];
-      strike(b, t0, .07, 2.4);
-      strike(b + 7, t0 + BEAT, .035, 1.4);
-      strike(b + 12, t0 + BEAT * 2, .03, 1.4);
-      let x = 0;
-      bar.forEach(([m, d]) => { note(m, t0 + x * BEAT, d); x += d; });
-    });
-    // Render dipecah per detik audio. Tanpa ini browser menahan pemuatan ulang atau perpindahan halaman sampai render selesai.
-    if (typeof ctx.suspend === "function") for (let x = 1; x < ctx.length / ctx.sampleRate; x++) ctx.suspend(x).then(() => ctx.resume(), () => {});
-    const out = await ctx.startRendering();
-    const data = out.getChannelData(0), n = Math.round(LEN * SR);
-    // Ekor setelah putaran dilipat ke awal supaya sambungan loop tidak terdengar.
-    for (let i = 0; i + n < data.length; i++) data[i] += data[n + i];
-    let peak = 0;
-    for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(data[i]));
-    return wav(data.subarray(0, n), SR, .5 / (peak || 1));
-  }
-  const prepare = () => (making ||= render().then((u) => { url = u; if (want) start(); }).catch(() => { musicBtn.remove(); }));
+  const audio = $("#musik");
+  // want: tamu ingin musik berbunyi; busy: sudah diminta tetapi belum berbunyi (masih diunduh / menunggu pemutar); on: sedang berbunyi.
+  let want = false, busy = false, on = false;
+  // Diunduh setelah halaman selesai dimuat, supaya langsung berbunyi saat undangan dibuka tanpa berebut jaringan
+  // dengan foto dan font sampul. Dengan hemat data, berkas baru diunduh saat diputar.
+  const unduh = () => { if (!navigator.connection?.saveData) audio.preload = "auto"; };
+  document.readyState === "complete" ? unduh() : addEventListener("load", unduh, { once: true });
   function start() {
-    if (!url || !want) return;
-    if (audio.src !== url) audio.src = url;
+    if (!want) return;
     // Dibatalkan ketika pemutar belum sempat berbunyi: jangan berbunyi.
     audio.play().then(() => { if (want) setUi(true); else audio.pause(); }).catch(() => { if (want) stop(); });
   }
@@ -1417,22 +1342,19 @@ var Music = (() => {
     setUi(false);
     audio.pause();
   }
+  // Wajib dipanggil langsung dari ketukan supaya iPhone mengizinkan pemutaran.
   function play() {
     want = true;
     setUi(false, true);
-    if (url) return start();
-    // Musik belum siap: buka kunci pemutaran iOS dengan sunyi di dalam gestur ketukan, lalu putar begitu selesai dirender.
-    audio.src = SILENT;
-    audio.play().catch(() => {});
-    prepare();
+    start();
   }
   // Dijeda dari luar halaman (kontrol media, headset dicabut): tombol ikut kembali ke keadaan mati.
   audio.addEventListener("pause", () => { if (on) { want = false; setUi(false); } });
-  // Ketukan saat memuat atau berbunyi mematikan musik (render tetap selesai di latar, tetapi tidak diputar); selain itu memutar.
+  // Jaringan tersendat di tengah lagu: tombol kembali memuat sampai bunyi berlanjut.
+  audio.addEventListener("waiting", () => { if (on) setUi(false, true); });
+  audio.addEventListener("playing", () => { if (want && busy) setUi(true); });
+  // Ketukan saat memuat atau berbunyi mematikan musik; selain itu memutar.
   musicBtn.addEventListener("click", () => { (busy || on) ? stop() : play(); });
-  // Dirender saat browser senggang supaya siap ketika tamu membuka undangan.
-  if (typeof OfflineAudioContext === "undefined") musicBtn.remove();
-  else (window.requestIdleCallback || ((fn) => setTimeout(fn, 1200)))(() => prepare(), { timeout: 2500 });
   return { play };
 })();
 </script>

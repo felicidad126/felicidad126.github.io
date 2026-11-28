@@ -6,9 +6,8 @@
  *
  *   node alat/ukur-performa.cjs kaca-patri kelopak-mimpi
  *   node alat/ukur-performa.cjs "https://contoh.com/undangan/?to=Tamu"
- *   node alat/ukur-performa.cjs kaca-patri --tanpa-musik     (musik sintesis dimatikan, untuk pembanding)
- *     Hanya fase Muat yang sahih: setelah Buka, tema yang WAV sunyinya kosong (Biru Kabut, Riviera Kobalt,
- *     Kaca Patri, Kelopak Mimpi) memutar berkas kosong itu berulang karena musik asli tidak pernah siap.
+ *   node alat/ukur-performa.cjs <url> --tanpa-musik          (OfflineAudioContext dimatikan, untuk halaman yang masih
+ *     menyintesis musik di browser; tema di repo ini memutar musik.mp3 sejak 28 November 2026)
  *   node alat/ukur-performa.cjs kaca-patri --css "*{mix-blend-mode:normal!important}"   (uji "bagaimana kalau tanpa X")
  *
  * Fase:
