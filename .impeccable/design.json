@@ -1,0 +1,629 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T17:57:51Z",
+  "title": "Design System: Mengundang by Helonoia",
+  "extensions": {
+    "colorMeta": {
+      "night": {
+        "role": "neutral",
+        "displayName": "Malam Pekat",
+        "canonical": "#0B0712",
+        "tonalRamp": [
+          "#0C0A0F",
+          "#25222A",
+          "#413E48",
+          "#605B69",
+          "#7F7A89",
+          "#A09CA9",
+          "#C6C2CD",
+          "#EFEDF5"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Malam",
+        "canonical": "#120B1E",
+        "tonalRamp": [
+          "#0C0912",
+          "#25222E",
+          "#423C4E",
+          "#60596F",
+          "#807991",
+          "#A19AB0",
+          "#C6C1D2",
+          "#F0ECF9"
+        ]
+      },
+      "bg-2": {
+        "role": "neutral",
+        "displayName": "Malam Kedua",
+        "canonical": "#1A1029",
+        "tonalRamp": [
+          "#0D0913",
+          "#262130",
+          "#433B51",
+          "#615873",
+          "#817795",
+          "#A299B4",
+          "#C7C0D6",
+          "#F1EBFC"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Kartu Malam",
+        "canonical": "#211536",
+        "tonalRamp": [
+          "#0D0815",
+          "#262034",
+          "#433A56",
+          "#61577A",
+          "#81769C",
+          "#A298BA",
+          "#C7BFDB",
+          "#F0EBFF"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Garis Malam",
+        "canonical": "#33224F",
+        "tonalRamp": [
+          "#0D0718",
+          "#271E38",
+          "#44385B",
+          "#635481",
+          "#8373A4",
+          "#A396C1",
+          "#C8BDE1",
+          "#F1EBFF"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Putih Halo",
+        "canonical": "#F4EFFF",
+        "tonalRamp": [
+          "#0C0A0F",
+          "#25232A",
+          "#413E47",
+          "#5F5B67",
+          "#7F7B88",
+          "#A09CA8",
+          "#C5C2CC",
+          "#EFEDF4"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Kabut Ungu",
+        "canonical": "#BFAFDA",
+        "tonalRamp": [
+          "#0D0815",
+          "#272033",
+          "#443A55",
+          "#635679",
+          "#84759B",
+          "#A498B9",
+          "#C8BFDA",
+          "#F2EAFF"
+        ]
+      },
+      "violet": {
+        "role": "primary",
+        "displayName": "Ungu Noia",
+        "canonical": "#B26BFF",
+        "tonalRamp": [
+          "#130025",
+          "#320455",
+          "#531C83",
+          "#7633B4",
+          "#9754DD",
+          "#B580F4",
+          "#D3B3FF",
+          "#F2EAFF"
+        ]
+      },
+      "deep": {
+        "role": "primary",
+        "displayName": "Ungu Tua",
+        "canonical": "#7C3FD6",
+        "tonalRamp": [
+          "#100028",
+          "#2D065A",
+          "#4C1F89",
+          "#6C37BC",
+          "#8D58E6",
+          "#AA83FB",
+          "#CAB6FF",
+          "#F0EBFF"
+        ]
+      },
+      "lilac": {
+        "role": "secondary",
+        "displayName": "Lilac",
+        "canonical": "#CDA6FF",
+        "tonalRamp": [
+          "#11041F",
+          "#2C1842",
+          "#4B3069",
+          "#6C4A93",
+          "#8D69B8",
+          "#AC8ED3",
+          "#CFB8F0",
+          "#F2EAFF"
+        ]
+      },
+      "lime": {
+        "role": "tertiary",
+        "displayName": "Lime",
+        "canonical": "#C6FF3D",
+        "tonalRamp": [
+          "#080E00",
+          "#1D2900",
+          "#344800",
+          "#4E6900",
+          "#698B00",
+          "#86B014",
+          "#AFD46D",
+          "#DFFBB2"
+        ]
+      },
+      "violet-ink": {
+        "role": "neutral",
+        "displayName": "Tinta Ungu",
+        "canonical": "#2A1A45",
+        "tonalRamp": [
+          "#0D0818",
+          "#271F38",
+          "#43395B",
+          "#625580",
+          "#8274A4",
+          "#A397C1",
+          "#C7BEE1",
+          "#F0EBFF"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Kertas Lilac",
+        "canonical": "#F4EFFF",
+        "tonalRamp": [
+          "#0C0A0F",
+          "#25232A",
+          "#413E47",
+          "#5F5B67",
+          "#7F7B88",
+          "#A09CA8",
+          "#C5C2CC",
+          "#EFEDF4"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Kertas Kedua",
+        "canonical": "#EAE0FB",
+        "tonalRamp": [
+          "#0C0911",
+          "#26212D",
+          "#423C4C",
+          "#61596E",
+          "#81798F",
+          "#A29AAE",
+          "#C7C1D1",
+          "#F0ECF8"
+        ]
+      },
+      "paper-card": {
+        "role": "neutral",
+        "displayName": "Putih Kartu",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#7D7D7D",
+          "#9E9E9E",
+          "#C4C4C4",
+          "#EEEEEE"
+        ]
+      },
+      "paper-ink": {
+        "role": "neutral",
+        "displayName": "Tinta Kertas",
+        "canonical": "#120B1E",
+        "tonalRamp": [
+          "#0C0912",
+          "#25222E",
+          "#423C4E",
+          "#60596F",
+          "#807991",
+          "#A19AB0",
+          "#C6C1D2",
+          "#F0ECF9"
+        ]
+      },
+      "paper-muted": {
+        "role": "neutral",
+        "displayName": "Tinta Kertas Redup",
+        "canonical": "#4F4068",
+        "tonalRamp": [
+          "#0D0816",
+          "#271F35",
+          "#443957",
+          "#63567B",
+          "#83759E",
+          "#A497BB",
+          "#C8BEDC",
+          "#F1EBFF"
+        ]
+      },
+      "paper-line": {
+        "role": "neutral",
+        "displayName": "Garis Kertas",
+        "canonical": "#DCCFF5",
+        "tonalRamp": [
+          "#0D0914",
+          "#272031",
+          "#433B52",
+          "#625775",
+          "#827797",
+          "#A399B5",
+          "#C7C0D7",
+          "#F1EBFD"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Garis Isian",
+        "canonical": "#8F7FB0",
+        "tonalRamp": [
+          "#0D0817",
+          "#271F37",
+          "#443959",
+          "#63557E",
+          "#8374A2",
+          "#A397BF",
+          "#C8BEDF",
+          "#F1EBFF"
+        ]
+      },
+      "placeholder": {
+        "role": "neutral",
+        "displayName": "Teks Contoh",
+        "canonical": "#7A6A96",
+        "tonalRamp": [
+          "#0D0816",
+          "#271F35",
+          "#443957",
+          "#63557C",
+          "#84749F",
+          "#A497BC",
+          "#C8BEDD",
+          "#F1EBFF"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Judul pembuka saja. Ukuran cair clamp(38px,6.2vw,64px)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Judul bagian dan kartu ajakan akhir. Cair clamp(32px,4.8vw,56px); halaman brand clamp(34px,5.2vw,60px)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Judul panel di dalam bagian (Coba dengan nama Anda). Cair clamp(24px,3.4vw,32px)."
+      },
+      "title-card": {
+        "displayName": "Title Card",
+        "purpose": "Nama tema di kartu; 22 sampai 26px di bawah 640px."
+      },
+      "brand-name": {
+        "displayName": "Brand Name",
+        "purpose": "Nama usaha di samping avatar Noi; mengecil sampai 15px di bawah 480px."
+      },
+      "step-numeral": {
+        "displayName": "Step Numeral",
+        "purpose": "Angka di penanda langkah lime."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Teks dasar, juga kolom isian (tidak pernah di bawah 16px)."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Paragraf di bawah judul pembuka dan judul bagian, warna redup. Cair clamp(16px,1.6vw,18px)."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Deskripsi kartu tema dan keterangan fitur."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Judul butir fitur dan langkah (langkah 17px)."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Semua tombol; 14px di ukuran kecil."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Tag kategori tema."
+      }
+    },
+    "shadows": [
+      {
+        "name": "phone-rest",
+        "value": "0 30px 60px -28px rgba(18,11,30,.55), 0 2px 6px rgba(18,11,30,.14)",
+        "purpose": "Bingkai HP di kartu tema (HP diam)."
+      },
+      {
+        "name": "phone-lift",
+        "value": "0 36px 60px -26px rgba(18,11,30,.6), 0 2px 6px rgba(18,11,30,.14)",
+        "purpose": "Hover sampul di kartu tema bersama naik 4px, hanya di perangkat hover."
+      },
+      {
+        "name": "phone-night",
+        "value": "0 0 0 1.5px #33224F, 0 34px 60px -26px rgba(0,0,0,.85)",
+        "purpose": "Kipas HP di pembuka; cincin Garis Malam memisahkan bezel dari latar malam."
+      },
+      {
+        "name": "header-hairline",
+        "value": "0 1px 0 #33224F",
+        "purpose": "Kepala halaman lengket setelah digulir."
+      },
+      {
+        "name": "input-focus-halo",
+        "value": "0 0 0 3px rgba(124,63,214,.24)",
+        "purpose": "Kolom isian saat fokus, bersama border Ungu Tua."
+      },
+      {
+        "name": "speech-bubble",
+        "value": "0 14px 34px rgba(0,0,0,.4)",
+        "purpose": "Balon ucapan Noi di halaman brand."
+      },
+      {
+        "name": "ghost-ring",
+        "value": "inset 0 0 0 1.5px var(--line)",
+        "purpose": "Cincin tombol garis (Garis Malam; Garis Isian di kertas). Pengganti border, bukan elevasi."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-soft",
+        "value": "cubic-bezier(.2,.7,.2,1)",
+        "purpose": "Kurva untuk semua gerak (--ease)."
+      },
+      {
+        "name": "button-lift",
+        "value": "transform .25s cubic-bezier(.2,.7,.2,1); translateY(-2px)",
+        "purpose": "Tombol naik 2px saat hover, kembali saat ditekan."
+      },
+      {
+        "name": "color-shift",
+        "value": ".2s",
+        "purpose": "Pergantian warna latar, teks, dan cincin tombol serta tautan."
+      },
+      {
+        "name": "cover-lift",
+        "value": "transform, box-shadow .4s cubic-bezier(.2,.7,.2,1); translateY(-4px)",
+        "purpose": "Bingkai HP di kartu tema saat hover, hanya di perangkat hover."
+      },
+      {
+        "name": "faq-chevron",
+        "value": "transform .25s",
+        "purpose": "Chevron lime berputar setengah lingkaran saat tanya jawab dibuka."
+      },
+      {
+        "name": "header-hairline",
+        "value": "box-shadow .3s",
+        "purpose": "Garis rambut kepala halaman muncul setelah digulir."
+      },
+      {
+        "name": "guest-name-fade",
+        "value": "opacity .4s",
+        "purpose": "Nama tamu di HP tengah muncul setelah huruf Italiana termuat."
+      },
+      {
+        "name": "noi-idle",
+        "value": "bob 4.2s, wave 3.6s, blink 5.6s ease-in-out infinite",
+        "purpose": "Maskot Noi di halaman brand bernapas, melambai, dan berkedip; berhenti saat kurangi-animasi kecuali ?motion=full."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce)",
+        "purpose": "Mematikan lompatan tombol, angkatan sampul, gerak masuk, transisi nama tamu, dan gulir halus."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "header-ringkas (max-width)",
+        "value": "479px"
+      },
+      {
+        "name": "grid-2-kolom",
+        "value": "640px"
+      },
+      {
+        "name": "menu-brand-tersembunyi (max-width)",
+        "value": "760px"
+      },
+      {
+        "name": "pembuka-2-kolom",
+        "value": "900px"
+      },
+      {
+        "name": "grid-3-kolom",
+        "value": "980px"
+      },
+      {
+        "name": "fitur-5-kolom",
+        "value": "1200px"
+      },
+      {
+        "name": "grid-5-kolom-lebar",
+        "value": "1400px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Tombol Utama",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Aksi utama di latar malam: Ungu Noia dengan teks Malam Pekat, hover Lilac, ring fokus lime.",
+      "html": "<div class=\"ds-surface-night\"><a class=\"ds-btn-primary\" href=\"#\">Lihat 10 desain</a></div>",
+      "css": ".ds-surface-night{background:var(--bg,#120B1E);color:var(--ink,#F4EFFF);padding:24px;border-radius:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border:0;border-radius:999px;font:700 15px/1 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif);text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .2s,color .2s,box-shadow .2s;background:var(--violet,#B26BFF);color:var(--night,#0B0712)}.ds-btn-primary:hover{transform:translateY(-2px)}.ds-btn-primary:active{transform:translateY(0)}.ds-btn-primary svg{width:19px;height:19px;flex:none}.ds-btn-primary:hover{background:var(--lilac,#CDA6FF)}.ds-btn-primary:focus-visible{outline:3px solid var(--lime,#C6FF3D);outline-offset:3px}"
+    },
+    {
+      "name": "Tombol Garis",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Aksi kedua di malam, biasanya WhatsApp: cincin Garis Malam, ikon lime, hover teks dan cincin lime.",
+      "html": "<div class=\"ds-surface-night\"><a class=\"ds-btn-ghost\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20l1.4-4.2A8 8 0 1 1 8.6 19z\"/><path d=\"M9 9.5c0 3 2.5 5.5 5.5 5.5\"/></svg>Tanya via WhatsApp</a></div>",
+      "css": ".ds-surface-night{background:var(--bg,#120B1E);color:var(--ink,#F4EFFF);padding:24px;border-radius:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border:0;border-radius:999px;font:700 15px/1 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif);text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .2s,color .2s,box-shadow .2s;background:transparent;color:var(--ink,#F4EFFF);box-shadow:inset 0 0 0 1.5px var(--line,#33224F)}.ds-btn-ghost:hover{transform:translateY(-2px)}.ds-btn-ghost:active{transform:translateY(0)}.ds-btn-ghost svg{width:19px;height:19px;flex:none}.ds-btn-ghost svg{color:var(--lime,#C6FF3D)}.ds-btn-ghost:hover{color:var(--lime,#C6FF3D);box-shadow:inset 0 0 0 1.5px var(--lime,#C6FF3D)}.ds-btn-ghost:focus-visible{outline:3px solid var(--lime,#C6FF3D);outline-offset:3px}"
+    },
+    {
+      "name": "Tombol Utama di Kertas",
+      "kind": "button",
+      "refersTo": "button-primary-paper",
+      "description": "Aksi utama di kertas lilac: Ungu Tua dengan teks putih, hover Malam dengan teks lime, ring fokus Ungu Tua.",
+      "html": "<div class=\"ds-surface-paper\"><a class=\"ds-btn-paper\" href=\"#\">Pesan tema ini</a></div>",
+      "css": ".ds-surface-paper{background:var(--paper,#F4EFFF);color:var(--paper-ink,#120B1E);padding:24px;border-radius:16px}.ds-btn-paper{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border:0;border-radius:999px;font:700 15px/1 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif);text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .2s,color .2s,box-shadow .2s;background:var(--deep,#7C3FD6);color:#fff}.ds-btn-paper:hover{transform:translateY(-2px)}.ds-btn-paper:active{transform:translateY(0)}.ds-btn-paper svg{width:19px;height:19px;flex:none}.ds-btn-paper:hover{background:var(--bg,#120B1E);color:var(--lime,#C6FF3D)}.ds-btn-paper:focus-visible{outline:3px solid var(--deep,#7C3FD6);outline-offset:3px}"
+    },
+    {
+      "name": "Panel Coba Nama",
+      "kind": "input",
+      "refersTo": "input-guest-name",
+      "description": "Kolom isian pil di kartu putih; fokus berborder Ungu Tua dengan halo, baris live menulis nama yang akan disapa sampul.",
+      "html": "<div class=\"ds-surface-paper\"><div class=\"ds-tryname\"><h3 class=\"ds-tryname-h\">Coba dengan nama Anda</h3><input class=\"ds-input\" type=\"text\" placeholder=\"mis. Bapak Budi &amp; Keluarga\" aria-label=\"Nama tamu\"><p class=\"ds-live\">Sampul demo akan menyapa: <b>Nama Tamu</b>. Pilih temanya di bawah.</p></div></div>",
+      "css": ".ds-surface-paper{background:var(--paper,#F4EFFF);color:var(--paper-ink,#120B1E);padding:24px;border-radius:16px}.ds-tryname{background:#fff;border:1px solid var(--paper-line,#DCCFF5);border-radius:28px;padding:28px;display:grid;gap:14px}.ds-tryname-h{margin:0;font:700 28px/1.05 var(--f-d,\"Fredoka\",\"Trebuchet MS\",system-ui,sans-serif);letter-spacing:-.01em;color:var(--paper-ink,#120B1E)}.ds-input{min-height:50px;padding:12px 18px;border:1.5px solid var(--field,#8F7FB0);border-radius:999px;background:#fff;color:var(--paper-ink,#120B1E);caret-color:var(--deep,#7C3FD6);font:400 16px/1.2 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif)}.ds-input::placeholder{color:var(--placeholder,#7A6A96);opacity:1}.ds-input:focus{outline:none;border-color:var(--deep,#7C3FD6);box-shadow:0 0 0 3px rgba(124,63,214,.24)}.ds-live{margin:0;font:400 14px/1.6 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif);color:var(--paper-muted,#4F4068)}.ds-live b{color:var(--paper-ink,#120B1E);font-weight:700}"
+    },
+    {
+      "name": "Kepala Halaman",
+      "kind": "nav",
+      "refersTo": "nav-header",
+      "description": "Kepala lengket 68px: avatar Noi, nama usaha lengkap dengan subjudul redup, satu tombol WhatsApp kecil. Lingkaran ungu di sini mewakili helonoia/avatar.png.",
+      "html": "<header class=\"ds-top\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-avatar\" aria-hidden=\"true\"></span><span class=\"ds-bn\">Mengundang by Helonoia<small>Katalog desain</small></span></a><a class=\"ds-btn-wa\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20l1.4-4.2A8 8 0 1 1 8.6 19z\"/><path d=\"M9 9.5c0 3 2.5 5.5 5.5 5.5\"/></svg>WhatsApp</a></header>",
+      "css": ".ds-top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:0 24px;background:rgba(18,11,30,.96);box-shadow:0 1px 0 var(--line,#33224F);color:var(--ink,#F4EFFF);border-radius:16px}.ds-brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;border-radius:12px}.ds-brand:focus-visible{outline:3px solid var(--lime,#C6FF3D);outline-offset:3px}.ds-avatar{width:40px;height:40px;border-radius:50%;flex:none;background:var(--violet,#B26BFF)}.ds-bn{font:600 19px/1.15 var(--f-d,\"Fredoka\",\"Trebuchet MS\",system-ui,sans-serif)}.ds-bn small{display:block;margin-top:2px;font:500 12.5px/1.3 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif);color:var(--muted,#BFAFDA)}.ds-btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border:0;border-radius:999px;font:700 15px/1 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif);text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .2s,color .2s,box-shadow .2s;min-height:42px;padding:0 16px;font-size:14px;background:var(--violet,#B26BFF);color:var(--night,#0B0712)}.ds-btn-wa:hover{transform:translateY(-2px)}.ds-btn-wa:active{transform:translateY(0)}.ds-btn-wa svg{width:19px;height:19px;flex:none}.ds-btn-wa:hover{background:var(--lilac,#CDA6FF)}.ds-btn-wa:focus-visible{outline:3px solid var(--lime,#C6FF3D);outline-offset:3px}"
+    },
+    {
+      "name": "Tag Tema",
+      "kind": "chip",
+      "refersTo": "chip-tag",
+      "description": "Label kategori tema di kartu putih: Kertas Kedua, teks Tinta Kertas Redup, pil kecil, tidak bisa diketuk.",
+      "html": "<div class=\"ds-surface-paper\"><ul class=\"ds-tags\"><li>Klasik</li><li>Botani</li><li>Animasi berayun</li></ul></div>",
+      "css": ".ds-surface-paper{background:var(--paper,#F4EFFF);color:var(--paper-ink,#120B1E);padding:24px;border-radius:16px}.ds-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:16px;list-style:none;background:#fff;border-radius:16px}.ds-tags li{font:600 12px/1 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif);padding:6px 10px;border-radius:999px;background:var(--paper-2,#EAE0FB);color:var(--paper-muted,#4F4068)}"
+    },
+    {
+      "name": "Kartu Tema",
+      "kind": "card",
+      "refersTo": "card-theme",
+      "description": "Kartu putih berborder di kertas lilac: bingkai HP bezel malam (satu-satunya yang berbayang), nama tema Fredoka 600, deskripsi, tag, tombol garis dan utama.",
+      "html": "<div class=\"ds-surface-paper\"><article class=\"ds-card\"><a class=\"ds-shot\" href=\"#\" aria-label=\"Lihat demo Lengkung Sage\"><span class=\"ds-ph\"><span class=\"ds-screen\"></span></span></a><h3 class=\"ds-card-h\">Lengkung Sage</h3><p class=\"ds-desc\">Hijau sage dan gading dalam bingkai lengkung, dihiasi ranting botani dan aksen sampanye.</p><ul class=\"ds-card-tags\"><li>Klasik</li><li>Botani</li></ul><div class=\"ds-acts\"><a class=\"ds-card-ghost\" href=\"#\">Lihat demo</a><a class=\"ds-card-primary\" href=\"#\">Pesan tema ini</a></div></article></div>",
+      "css": ".ds-surface-paper{background:var(--paper,#F4EFFF);color:var(--paper-ink,#120B1E);padding:24px;border-radius:16px}.ds-card{max-width:290px;display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--paper-line,#DCCFF5);border-radius:28px;padding:18px 18px 20px}.ds-shot{display:block;border-radius:18px;text-decoration:none}.ds-shot:focus-visible{outline:3px solid var(--deep,#7C3FD6);outline-offset:3px}.ds-ph{display:block;width:min(100%,200px);margin:0 auto 6px;padding:6px;border-radius:26px;background:var(--night,#0B0712);box-shadow:0 30px 60px -28px rgba(18,11,30,.55),0 2px 6px rgba(18,11,30,.14);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s cubic-bezier(.2,.7,.2,1)}.ds-shot:hover .ds-ph{transform:translateY(-4px);box-shadow:0 36px 60px -26px rgba(18,11,30,.6),0 2px 6px rgba(18,11,30,.14)}.ds-screen{display:block;aspect-ratio:540/1169;border-radius:20px;background:var(--card,#211536)}.ds-card-h{margin:0;font:600 26px/1.1 var(--f-d,\"Fredoka\",\"Trebuchet MS\",system-ui,sans-serif);letter-spacing:-.01em;color:var(--paper-ink,#120B1E)}.ds-desc{margin:0;font:400 14.5px/1.6 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif);color:var(--paper-muted,#4F4068)}.ds-card-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}.ds-card-tags li{font:600 12px/1 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif);padding:6px 10px;border-radius:999px;background:var(--paper-2,#EAE0FB);color:var(--paper-muted,#4F4068)}.ds-acts{display:flex;flex-direction:column;gap:8px;padding-top:4px}.ds-card-ghost{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border:0;border-radius:999px;font:700 15px/1 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif);text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .2s,color .2s,box-shadow .2s;min-height:42px;padding:0 16px;font-size:14px;background:transparent;color:var(--paper-ink,#120B1E);box-shadow:inset 0 0 0 1.5px var(--field,#8F7FB0)}.ds-card-ghost:hover{transform:translateY(-2px)}.ds-card-ghost:active{transform:translateY(0)}.ds-card-ghost svg{width:19px;height:19px;flex:none}.ds-card-ghost:hover{color:var(--deep,#7C3FD6);box-shadow:inset 0 0 0 1.5px var(--deep,#7C3FD6)}.ds-card-primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border:0;border-radius:999px;font:700 15px/1 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif);text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .2s,color .2s,box-shadow .2s;min-height:42px;padding:0 16px;font-size:14px;background:var(--deep,#7C3FD6);color:#fff}.ds-card-primary:hover{transform:translateY(-2px)}.ds-card-primary:active{transform:translateY(0)}.ds-card-primary svg{width:19px;height:19px;flex:none}.ds-card-primary:hover{background:var(--bg,#120B1E);color:var(--lime,#C6FF3D)}.ds-card-ghost:focus-visible,.ds-card-primary:focus-visible{outline:3px solid var(--deep,#7C3FD6);outline-offset:3px}"
+    },
+    {
+      "name": "Tanya Jawab",
+      "kind": "custom",
+      "refersTo": "faq-item",
+      "description": "Butir details di Kartu Malam dengan border Garis Malam; pertanyaan berubah Lilac saat hover, chevron lime berputar saat dibuka.",
+      "html": "<div class=\"ds-surface-night\"><div class=\"ds-faq\"><details><summary>Apakah foto dan data di contoh bisa diganti?</summary><p>Bisa. Nama, orang tua, tanggal, lokasi, foto, dan rekening diganti dengan data Anda.</p></details><details open><summary>Berapa harganya?</summary><p>Tanyakan lewat WhatsApp. Sebutkan tema yang Anda suka dan tanggal acara.</p></details></div></div>",
+      "css": ".ds-surface-night{background:var(--bg,#120B1E);color:var(--ink,#F4EFFF);padding:24px;border-radius:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.ds-faq{display:grid;gap:10px;width:100%;max-width:560px}.ds-faq details{background:var(--card,#211536);border:1px solid var(--line,#33224F);border-radius:18px;padding:0 22px}.ds-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;padding:14px 0;font:600 16px/1.4 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif);color:var(--ink,#F4EFFF);transition:color .2s;border-radius:8px}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq summary:hover{color:var(--lilac,#CDA6FF)}.ds-faq summary:focus-visible{outline:3px solid var(--lime,#C6FF3D);outline-offset:3px}.ds-faq summary::after{content:\"\";flex:none;width:10px;height:10px;border-right:2px solid var(--lime,#C6FF3D);border-bottom:2px solid var(--lime,#C6FF3D);transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}.ds-faq details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}.ds-faq p{margin:0;padding:0 0 20px;font:400 15px/1.65 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif);color:var(--muted,#BFAFDA)}"
+    },
+    {
+      "name": "Penanda Langkah",
+      "kind": "custom",
+      "refersTo": "step-marker",
+      "description": "Lingkaran lime bernomor Fredoka, disambung garis Garis Malam; nomornya membawa urutan pemesanan.",
+      "html": "<div class=\"ds-surface-night\"><ol class=\"ds-steps\"><li><b>Pilih desain</b><span>Lihat demo dan pilih tema yang paling terasa seperti Anda berdua.</span></li><li><b>Kirim data acara</b><span>Nama mempelai, tanggal, lokasi, foto, dan rekening.</span></li><li><b>Bagikan ke tamu</b><span>Setiap tamu mendapat tautan dengan namanya.</span></li></ol></div>",
+      "css": ".ds-surface-night{background:var(--bg,#120B1E);color:var(--ink,#F4EFFF);padding:24px;border-radius:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.ds-steps{list-style:none;margin:0;padding:0;display:grid;gap:28px;counter-reset:s;max-width:420px}.ds-steps li{position:relative;padding-left:58px;counter-increment:s}.ds-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--lime,#C6FF3D);color:var(--night,#0B0712);font:700 18px/1 var(--f-d,\"Fredoka\",\"Trebuchet MS\",system-ui,sans-serif)}.ds-steps li:not(:last-child)::after{content:\"\";position:absolute;left:18px;top:46px;bottom:-22px;width:2px;border-radius:2px;background:var(--line,#33224F)}.ds-steps b{display:block;margin:6px 0;font:700 17px/1.35 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif);color:var(--ink,#F4EFFF)}.ds-steps span{display:block;font:400 15px/1.65 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif);color:var(--muted,#BFAFDA)}"
+    },
+    {
+      "name": "Kartu Ajakan Akhir",
+      "kind": "card",
+      "refersTo": "card-cta",
+      "description": "Kartu Ungu Noia bersudut 32px dengan judul Malam Pekat, paragraf Tinta Ungu, dan tombol malam bertulisan lime; ring fokus Malam Pekat.",
+      "html": "<div class=\"ds-surface-night\"><div class=\"ds-cta\"><h2 class=\"ds-cta-h\">Ceritakan hari bahagia Anda kepada kami</h2><p class=\"ds-cta-p\">Kirim pesan lewat WhatsApp, sebutkan tema pilihan dan tanggal acara.</p><a class=\"ds-btn-dark\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20l1.4-4.2A8 8 0 1 1 8.6 19z\"/><path d=\"M9 9.5c0 3 2.5 5.5 5.5 5.5\"/></svg>Pesan via WhatsApp</a></div></div>",
+      "css": ".ds-surface-night{background:var(--bg,#120B1E);color:var(--ink,#F4EFFF);padding:24px;border-radius:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.ds-cta{background:var(--violet,#B26BFF);color:var(--night,#0B0712);border-radius:32px;padding:40px;display:grid;gap:18px;justify-items:start;max-width:620px}.ds-cta-h{margin:0;font:700 40px/1.05 var(--f-d,\"Fredoka\",\"Trebuchet MS\",system-ui,sans-serif);letter-spacing:-.01em;text-wrap:balance}.ds-cta-p{margin:0;max-width:36em;font:500 17px/1.65 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif);color:#2A1A45}.ds-btn-dark{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border:0;border-radius:999px;font:700 15px/1 var(--f-t,\"Plus Jakarta Sans\",system-ui,sans-serif);text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .2s,color .2s,box-shadow .2s;margin-top:6px;background:var(--bg,#120B1E);color:var(--lime,#C6FF3D)}.ds-btn-dark:hover{transform:translateY(-2px)}.ds-btn-dark:active{transform:translateY(0)}.ds-btn-dark svg{width:19px;height:19px;flex:none}.ds-btn-dark:hover{background:var(--night,#0B0712)}.ds-btn-dark:focus-visible{outline:3px solid var(--night,#0B0712);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Ruang Tamu Noi",
+    "overview": "Sistem ini adalah ruang tamu Helonoia di malam hari. Lampunya ungu, tuan rumahnya Noi, monster ungu bertanduk lime yang selalu menyapa duluan, dan di tengah ruangan ada meja kertas lilac tempat 10 undangan digelar supaya tamu bisa mencobanya dengan namanya sendiri. Katalog Mengundang by Helonoia (`index.html`) dan halaman brand (`brand/index.html`) memakai satu set token yang sama, semuanya diambil dari logo Helonoia (`helonoia/helonoia_monster.py`). Sistem ini sengaja menolak rupa butik undangan krem-emas dengan serif tinggi. Nadanya ramah, bulat, sedikit jahil, dan jujur.\n\nKepadatannya sedang dan lega. Latar bergantian dengan ritme helonoia.com: malam untuk pembuka, fitur, langkah, tanya jawab, dan ajakan akhir; kertas lilac untuk etalase tema, supaya warna setiap sampul tampil apa adanya. Semua yang diketuk berbentuk pil, semua wadah bersudut lembut dan besar, dan satu-satunya benda yang berbayang adalah bingkai HP yang memuat sampul tema. Gerak kecil dan fungsional, dan setelan kurangi-animasi selalu dihormati.\n\nCakupan sistem ini adalah katalog dan halaman brand. Sepuluh folder tema (`lengkung-sage/`, `parallax-sway/`, `garis-editorial/`, `truntum-terakota/`, `edisi-monokrom/`, `amplop-linen/`, `biru-kabut/`, `riviera-kobalt/`, `kaca-patri/`, `kelopak-mimpi/`) adalah produk yang dijual, masing-masing dengan warna, huruf, dan geraknya sendiri. Mereka berada di luar sistem ini, dan perbedaannya bukan penyimpangan. Penyimpangan yang sudah diketahui dan belum dikerjakan: `404.html`, bilah demo di `demo/index.html`, dan gambar pratinjau `katalog/og.jpg` masih memakai skema krem-emas lama (Cormorant Garamond, emas, hijau WhatsApp). Pemilik memilih hanya beranda pada putaran Desember 2026; ketika halaman-halaman itu dikerjakan lagi, pindahkan ke token di dokumen ini. Halaman brand juga masih membawa beberapa elemen yang bukan bagian dari sistem ini: label kecil berhuruf kapital di atas setiap judul bagian, pil \"Salam kenal\" dengan titik berdenyut di atas logo, serta nomor 01 sampai 04 dan bayangan hover pada kartu Sifat. Jangan menyalinnya ke halaman baru.",
+    "keyCharacteristics": [
+      "Malam ungu sebagai latar utama, kertas lilac sebagai satu jeda terang untuk etalase tema.",
+      "Fredoka yang bulat untuk judul, Plus Jakarta Sans untuk semua yang dibaca dan diketuk.",
+      "Ungu Noia untuk aksi, lime sedikit saja sebagai sinyal.",
+      "Kontrol berbentuk pil, wadah bersudut 16 sampai 32px, penanda bulat.",
+      "Datar dan berlapis nada; hanya bingkai HP yang berbayang.",
+      "Avatar Noi sebagai logo di kepala dan kaki halaman, nama usaha selalu ditulis lengkap."
+    ],
+    "rules": [
+      {
+        "name": "The Ungu Tua on Paper Rule",
+        "body": "Ungu Noia hanya hidup di latar malam. Di atas kertas lilac atau kartu putih, setiap teks, tombol, dan aksen berwarna memakai Ungu Tua, karena Ungu Noia di atas kertas hanya 2,9:1.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lime Horn Rule",
+        "body": "Lime seperti tanduk Noi: kecil, tapi paling mencolok. Ia adalah sinyal (ikon, penanda, chevron, fokus, teks tombol malam), tidak pernah teks paragraf atau warna tombol utama. Bidang lime yang besar hanya satu: pita penutup halaman brand.",
+        "section": "colors"
+      },
+      {
+        "name": "The Honest Cover Rule",
+        "body": "Sampul tema tampil apa adanya: tanpa filter, lapisan warna, atau pemotongan, di dalam bezel malam dengan rasio 540:1169. Etalase 10 tema selalu berada di kertas lilac dan kartu putih, supaya katalog tidak pernah lebih berwarna daripada produk yang dijualnya.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Fredoka hanya untuk judul, nama, dan angka penanda (600 atau 700). Semua yang dibaca dan diketuk, termasuk tombol dan tag, memakai Plus Jakarta Sans. Italiana dimuat hanya untuk nama tamu yang ditulis di atas sampul Kelopak Mimpi di HP tengah pembuka; itu huruf milik tema, bukan suara katalog.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Colored Phrase Rule",
+        "body": "Penekanan di judul dibuat dengan mewarnai satu frasa (Ungu Noia di malam, Ungu Tua di kertas), bukan dengan huruf miring, gradasi, atau huruf lain. Contoh di katalog: \"dengan namanya\", \"10 desain\", \"tinggal dibagikan\".",
+        "section": "typography"
+      },
+      {
+        "name": "The Night and Paper Rule",
+        "body": "Malam adalah ruangannya, kertas lilac adalah meja. Satu halaman memakai satu bagian kertas untuk hal yang perlu dibaca terang (etalase tema di katalog, Sifat di halaman brand), diapit bagian malam.",
+        "section": "layout"
+      },
+      {
+        "name": "The Only Phones Float Rule",
+        "body": "Yang berbayang hanya bingkai HP dan balon ucapan Noi. Kartu, panel, dan butir tanya jawab tetap datar dengan border 1px; bayangan lebar tidak pernah ditaruh di bawah kartu berborder.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pill Controls Rule",
+        "body": "Semua yang diketuk berbentuk pil, semua yang menampung bersudut 16 sampai 32px, dan yang bulat penuh hanya avatar dan penanda.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** pakai Ungu Noia dengan teks Malam Pekat untuk aksi utama di latar malam, dan Ungu Tua dengan teks putih untuk peran yang sama di kertas.",
+      "**Do** sesuaikan ring fokus dengan permukaannya: lime di malam, Ungu Tua di kertas, Malam Pekat di kartu ungu, 3px dengan jarak 3px.",
+      "**Do** warnai juga bagian yang disediakan browser: seleksi teks Ungu Noia dengan teks Malam Pekat, kursor lime (Ungu Tua di kolom isian), scrollbar Ungu Tua di atas Malam, garis bawah tautan berjarak 0.2em.",
+      "**Do** tampilkan sampul tema di bingkai HP berbezel Malam Pekat dengan rasio 540:1169, tanpa filter atau lapisan warna.",
+      "**Do** tulis nama usaha lengkap \"Mengundang by Helonoia\" di samping avatar Noi, di kepala dan kaki halaman.",
+      "**Do** gambar ikon sebagai SVG garis 24 unit dengan ujung bulat dan tebal 1.6 sampai 1.8, berwarna lime di malam.",
+      "**Do** hormati setelan kurangi-animasi: matikan lompatan tombol, angkatan sampul, gerak masuk, dan gulir halus.",
+      "**Do** pindahkan `404.html`, bilah demo, dan `katalog/og.jpg` ke token ini saat halaman-halaman itu dikerjakan lagi."
+    ],
+    "donts": [
+      "**Don't** pakai Ungu Noia untuk teks atau tombol di atas kertas lilac atau kartu putih (2,9:1).",
+      "**Don't** kembalikan krem, emas, atau serif tinggi ke katalog dan halaman brand; itu rupa butik undangan yang ditolak sistem ini.",
+      "**Don't** terapkan token Helonoia ke 10 folder tema, atau tarik warna dan huruf tema ke katalog. Tampilan tema adalah produk yang dijual.",
+      "**Don't** pasang label kecil (kicker atau eyebrow) di atas judul; judul berdiri sendiri.",
+      "**Don't** beri bayangan pada kartu berborder; bayangan milik bingkai HP.",
+      "**Don't** pakai lime untuk teks paragraf atau sebagai warna tombol utama.",
+      "**Don't** menekankan kata di judul dengan huruf miring, gradasi, atau huruf ketiga; warnai satu frasa.",
+      "**Don't** pakai karakter Unicode atau emoji sebagai pengganti ikon."
+    ]
+  }
+}
