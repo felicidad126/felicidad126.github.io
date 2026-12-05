@@ -12,7 +12,7 @@ Setiap halaman adalah satu berkas `index.html` di foldernya sendiri, dan situs d
 
 | Halaman | Folder | Keterangan |
 |---|---|---|
-| Katalog | [`/`](index.html) | Etalase untuk calon pengantin: 10 tema dalam bingkai HP, kolom "Coba dengan nama Anda", tombol demo dan pesan via WhatsApp, fitur, cara pesan, tanya jawab |
+| Katalog | [`/`](index.html) | Etalase untuk calon pengantin: 10 tema dalam bingkai HP, kolom "Coba dengan nama Anda", tombol demo dan pesan via WhatsApp, fitur, cara pesan, tanya jawab. Memakai skema helonoia.com (lihat [Skema katalog](#skema-katalog)) |
 | Brand Helonoia | [`brand/`](brand/) | Perkenalan brand sebelum ada produk: arti nama, maskot, sifat brand, palet warna dan huruf |
 | Demo | [`demo/`](demo/index.html) | Pembungkus demo yang dibuka dari katalog: bilah "Katalog" dan "Pesan tema ini" di atas undangan (lihat [Bilah demo](#bilah-demo)) |
 
@@ -50,6 +50,9 @@ Contoh: https://invitation.helonoia.com/kaca-patri/?to=Nama%20Tamu
 
 ```
 index.html          katalog
+PRODUCT.md          ringkasan produk untuk skill desain impeccable (pengunjung, tujuan, komitmen brand)
+DESIGN.md           sistem visual katalog: warna, huruf, komponen (dipakai skill impeccable)
+.impeccable/        catatan arah desain per halaman untuk skill impeccable (surfaces/); review/ dan mocks/ tidak di-commit
 404.html            halaman "tidak ditemukan" dengan Noi, untuk semua alamat yang tidak ada
 robots.txt          izin untuk mesin pencari, menunjuk ke sitemap.xml
 sitemap.xml         daftar halaman untuk Google (hanya katalog)
@@ -63,7 +66,7 @@ foto/               foto contoh yang dipakai semua tema
   hd/               versi besar untuk tampilan layar penuh dan lightbox
   webp/             versi WebP (dipakai Lengkung Sage dan Garis Editorial)
 katalog/            gambar sampul tiap tema, og.jpg, dan sampul Kelopak Mimpi tanpa nama untuk pembuka katalog
-helonoia/           logo dan maskot Helonoia beserta generatornya, dan noi.webp (Noi untuk halaman 404)
+helonoia/           logo dan maskot Helonoia beserta generatornya, noi.webp (Noi untuk halaman 404), dan avatar.png (logo bulat Noi di kepala dan kaki katalog)
 licenses/           lisensi font yang disimpan di repo
 docs/               catatan desain dan review (tidak dipakai situs)
 alat/               pengisi data undangan untuk portal admin, contoh data, dan uji tema (lihat docs/FORMAT-DATA.md)
@@ -74,6 +77,17 @@ favicon.ico         ikon bawaan untuk halaman tanpa ikon sendiri
 ## Catatan perawatan
 
 ### Katalog
+#### Skema katalog
+Sejak Desember 2026 katalog memakai skema helonoia.com, sama dengan halaman [`brand/`](brand/): warna dari logo Helonoia, judul Fredoka, teks Plus Jakarta Sans, dan avatar Noi di kepala dan kaki halaman.
+
+- Latar mengikuti ritme helonoia.com: malam (`--bg`, `--bg-2`) untuk pembuka, fitur, cara pesan, tanya jawab, dan ajakan akhir; kertas lilac (`--paper`) untuk daftar 10 tema, supaya warna tiap sampul tampil apa adanya.
+- Tombol utama ungu Noia dengan teks malam. Di bagian kertas, tombol dan teks berwarna memakai ungu tua `--deep`, karena ungu Noia di atas kertas hanya 2,9:1. Kartu ajakan akhir berlatar ungu Noia dengan tombol malam bertulisan lime, seperti tombol di penutup helonoia.com.
+- Ring fokus: lime di latar malam, ungu tua di kertas, malam di kartu ungu.
+- [`helonoia/avatar.png`](helonoia/avatar.png) disalin dari `HTML/favicon.png` di repo `felicidad126/helonoia`. Bila maskot di helonoia.com berubah, salin ulang.
+- Huruf Italiana tetap dimuat karena dipakai nama tamu di HP tengah pembuka (sama dengan tema Kelopak Mimpi).
+- Halaman 404, bilah demo, dan gambar pratinjau `katalog/og.jpg` masih memakai skema krem-emas lama.
+
+#### Toko dan nama tamu
 - Nama usaha dan nomor WhatsApp diisi di [`toko.js`](toko.js), dipakai katalog dan bilah demo. Selama nomornya kosong, tombol WhatsApp membuka WhatsApp dengan pesan terisi dan pengunjung memilih kontak sendiri. Bila nama usaha berubah, ganti juga `<title>` dan `og:title` di `index.html` dan `demo/index.html`, karena pratinjau tautan tidak menjalankan JavaScript.
 - Nama yang diketik di "Coba dengan nama Anda" disimpan selama sesi browser, jadi tetap terisi saat pengunjung kembali dari demo.
 - HP tengah di pembuka ikut menampilkan nama itu. Gambarnya [`katalog/kelopak-mimpi-tanpa-nama.jpg`](katalog/kelopak-mimpi-tanpa-nama.jpg) (sampul Kelopak Mimpi tanpa nama tamu), dan namanya ditulis di atasnya sebagai teks SVG berhuruf Italiana, dengan ukuran, warna, dan posisi yang sama dengan tema. Nama panjang dibuat dua baris seperti di tema (lebih suka dipecah sebelum "&"). Bila sampul Kelopak Mimpi berubah, buat ulang gambar ini juga dan cocokkan lagi posisi namanya (`HERO_MID` di skrip `index.html`).
@@ -177,4 +191,5 @@ Portal admin membuat undangan klien dengan mengisi tema memakai data klien. Supa
 | [`docs/REVIEW-KONSISTENSI-TEMA.md`](docs/REVIEW-KONSISTENSI-TEMA.md) | Review konsistensi 10 tema (November 2026), standar antartema, dan catatan terbuka |
 | [`docs/REVISI-AMPLOP-LINEN.md`](docs/REVISI-AMPLOP-LINEN.md) | Arsip review Amplop Linen (Oktober 2026); semua poin sudah diterapkan |
 | [`docs/FORMAT-DATA.md`](docs/FORMAT-DATA.md) | Format data undangan untuk portal admin: blok data, atribut pengikat, uji tema, status per tema |
+| [`PRODUCT.md`](PRODUCT.md) dan [`DESIGN.md`](DESIGN.md) | Ringkasan produk dan sistem visual katalog untuk skill desain impeccable |
 | [`docs/RENCANA-MENGUNDANG.md`](docs/RENCANA-MENGUNDANG.md) | Arsip rencana usaha Mengundang by Helonoia (12 November 2026): nama, harga, paket, portal, server, dan pertanyaan yang masih terbuka |
