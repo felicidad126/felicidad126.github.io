@@ -69,7 +69,7 @@ katalog/            gambar sampul tiap tema, og.jpg, dan sampul Kelopak Mimpi ta
 helonoia/           logo dan maskot Helonoia beserta generatornya, noi.webp (Noi untuk halaman 404), dan avatar.png (logo bulat Noi di kepala dan kaki katalog)
 licenses/           lisensi font yang disimpan di repo
 docs/               catatan desain dan review (tidak dipakai situs)
-alat/               pengisi data undangan untuk portal admin, contoh data, uji tema (lihat docs/FORMAT-DATA.md), dan ukur kelancaran (ukur-performa.cjs)
+alat/               pengisi data undangan (disiapkan untuk portal admin yang masih rencana), contoh data, uji tema (lihat docs/FORMAT-DATA.md), dan ukur kelancaran (ukur-performa.cjs)
 _headers            aturan cache Cloudflare Pages (cadangan); di VM aturan yang sama dipasang di nginx
 favicon.ico         ikon bawaan untuk halaman tanpa ikon sendiri
 ```
@@ -113,7 +113,7 @@ Perangkat bisa meminta situs mengurangi gerak (`prefers-reduced-motion`). Di iPh
 ### Undangan klien: RSVP dan ucapan tersimpan di server
 Demo tema di katalog menyimpan RSVP dan ucapan di HP tamu saja (keterangan "Preview" di bawah form). Undangan klien sungguhan mengirimnya ke server, ke API [`felicidad126/mengundang-api`](https://github.com/felicidad126/mengundang-api) di `/api/` pada domain yang sama.
 
-- Undangan klien menandai dirinya dengan satu tag di `<head>`: `<meta name="acara" content="<slug>">`. Slug dibuat admin di server dengan `acara:buat` (lihat `docs/operasi.md` di repo API), yang sekaligus mencetak tag ini.
+- Undangan klien menandai dirinya dengan satu tag di `<head>`: `<meta name="acara" content="<slug>">`. Slug rencananya dibuat admin di server dengan `acara:buat` (lihat `docs/operasi.md` di repo API), yang sekaligus mencetak tag ini. Portal admin yang akan membungkus langkah ini belum ada.
 - Tanpa tag itu, tema bekerja persis seperti sebelumnya dan tidak memanggil server sama sekali. Jangan pernah menambahkan tag acara ke folder tema demo.
 - Semua tema memuat [`acara.js`](acara.js) di `<head>`. Skrip itu menyediakan `window.Acara` (kirim RSVP, muat dan kirim ucapan), mengganti keterangan "Preview" dengan keterangan ke mana data dikirim (atribut `data-catatan`), dan menambahkan kolom jebakan anti-bot yang tidak terlihat ke setiap form.
 - Satu HP satu jawaban RSVP per acara: kirim ulang dari HP yang sama memperbarui jawaban sebelumnya. Data yang diingat di HP diberi awalan slug, jadi tamu yang diundang ke dua pernikahan tidak melihat jawaban undangan lain.
@@ -121,8 +121,10 @@ Demo tema di katalog menyimpan RSVP dan ucapan di HP tamu saja (keterangan "Prev
 - Server menghapus RSVP dan ucapan 90 hari setelah tanggal acara.
 - Mengubah alur RSVP atau ucapan di sebuah tema: pertahankan kedua jalur (dengan dan tanpa `ACARA.aktif`), dan uji keduanya.
 
-### Format data untuk portal admin
-Portal admin membuat undangan klien dengan mengisi tema memakai data klien. Supaya bisa, tema membaca datanya dari blok `<script type="application/json" id="data-undangan">` dan menandai setiap teks data dengan atribut `data-isi…`. Format, aturan menandai tema, dan cara mengujinya ada di [`docs/FORMAT-DATA.md`](docs/FORMAT-DATA.md).
+### Format data untuk portal admin (portal masih rencana)
+> **Status:** portal admin belum dibuat; baru ada rencananya di [`docs/RENCANA-MENGUNDANG.md`](docs/RENCANA-MENGUNDANG.md). Yang sudah ada di repo ini hanya sisi tema: format data, penanda `data-isi…`, pengisi data, dan uji tema. Sampai portalnya jadi, undangan klien dibuat dengan mengisi data secara manual.
+
+Rencananya portal admin membuat undangan klien dengan mengisi tema memakai data klien. Supaya bisa, tema membaca datanya dari blok `<script type="application/json" id="data-undangan">` dan menandai setiap teks data dengan atribut `data-isi…`. Format, aturan menandai tema, dan cara mengujinya ada di [`docs/FORMAT-DATA.md`](docs/FORMAT-DATA.md).
 
 - Sejauh ini baru Biru Kabut yang sudah ditandai. Tema lain masih menulis data contoh langsung di HTML.
 - Mengubah teks data contoh di tema yang sudah ditandai: ubah juga [`alat/contoh-data.json`](alat/contoh-data.json) dan blok `data-undangan`-nya, lalu jalankan `node alat/uji-tema.cjs <tema>`.
