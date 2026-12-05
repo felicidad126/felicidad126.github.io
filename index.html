@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mengundang by Helonoia · Katalog Undangan Digital</title>
 <meta name="description" content="10 desain undangan pernikahan digital. Setiap tamu membuka undangan dengan namanya sendiri, lengkap dengan RSVP, ucapan, galeri, peta, dan amplop digital.">
-<meta name="theme-color" content="#faf6ef">
+<meta name="theme-color" content="#120B1E">
 <link rel="icon" type="image/svg+xml" href="helonoia/helonoia_monster.svg">
 <link rel="apple-touch-icon" href="helonoia/helonoia_logo.png">
 <link rel="canonical" href="https://invitation.helonoia.com/">
@@ -23,67 +23,90 @@ if (/[?&](to|open|motion)(=|&|$)/.test(location.search)) location.replace("lengk
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Italiana&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Italiana&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#faf6ef;--bg-2:#f3ece1;--card:#fffdf9;--ink:#2a2420;--ink-2:#5f554c;--line:#e6dccd;
-  --gold:#a8854f;--wa:#1d6b46;--wa-d:#155438;
-  /* Warna teks kecil & garis kolom yang lolos kontras WCAG AA. --gold (3.2:1) hanya untuk teks besar dan hiasan. */
-  --gold-t:#856536;--gold-on-ink:#b8945c;--wa-on-ink:#2a8256;--field:#9a8d7c;--placeholder:#7d7268;
-  --f-d:"Cormorant Garamond",Georgia,serif;--f-t:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* Skema helonoia.com: semua warna diambil dari logo Helonoia (lihat brand/ dan README bagian Brand Helonoia). */
+  --night:#0B0712;--bg:#120B1E;--bg-2:#1A1029;--card:#211536;--line:#33224F;
+  --ink:#F4EFFF;--muted:#BFAFDA;--violet:#B26BFF;--deep:#7C3FD6;--lilac:#CDA6FF;--lime:#C6FF3D;
+  --paper:#F4EFFF;--paper-2:#EAE0FB;--paper-ink:#120B1E;--paper-muted:#4F4068;--paper-line:#DCCFF5;
+  /* Garis kolom isian (3,6:1) dan teks contoh (4,85:1) di atas putih, lolos kontras WCAG AA. Ungu Noia di atas kertas
+     hanya 2,9:1, jadi teks dan tombol di bagian kertas memakai --deep. */
+  --field:#8F7FB0;--placeholder:#7A6A96;
+  --f-d:"Fredoka","Trebuchet MS",system-ui,sans-serif;--f-t:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --wrap:1180px;--gut:clamp(16px,4vw,32px);--ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--f-t);overflow-x:hidden}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth;scroll-padding-top:76px;scrollbar-color:var(--deep) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--f-t);overflow-x:hidden;caret-color:var(--lime)}
+::selection{background:var(--violet);color:var(--night)}
 img{display:block;max-width:100%}
-a{color:inherit}
-h1,h2,h3{font-family:var(--f-d);font-weight:500;line-height:1.08;margin:0;letter-spacing:-.005em;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em}
+h1,h2,h3{font-family:var(--f-d);font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
-.kick{font:600 12px/1.4 var(--f-t);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-t)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+/* Ring fokus lime di latar malam, ungu tua di kertas, malam di kartu ungu (semua ≥5:1). */
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:8px}
+.paper :focus-visible{outline-color:var(--deep)}
+.cta :focus-visible{outline-color:var(--night)}
 
 /* Tombol */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:12px 22px;border-radius:999px;border:1px solid transparent;font:600 14.5px/1 var(--f-t);letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
-.btn svg{width:18px;height:18px;flex:none}
-.btn-ink{background:var(--ink);color:var(--bg)}
-.btn-ink:hover{background:#463c35}
-.btn-line{background:transparent;color:var(--ink);border-color:#cbbfae}
-.btn-line:hover{border-color:var(--ink)}
-.btn-wa{background:var(--wa);color:#fff}
-.btn-wa:hover{background:var(--wa-d)}
-.btn-sm{min-height:40px;padding:9px 16px;font-size:13.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border:0;border-radius:999px;font:700 15px/1 var(--f-t);text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .2s,color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-primary{background:var(--violet);color:var(--night)}
+.btn-primary:hover{background:var(--lilac)}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-ghost:hover{color:var(--lime);box-shadow:inset 0 0 0 1.5px var(--lime)}
+.btn-ghost svg{color:var(--lime)}
+.btn-dark{background:var(--bg);color:var(--lime)}
+.btn-dark:hover{background:var(--night)}
+.btn-sm{min-height:42px;padding:0 16px;font-size:14px}
+.paper .btn-primary{background:var(--deep);color:#fff}
+.paper .btn-primary:hover{background:var(--bg);color:var(--lime)}
+.paper .btn-ghost{color:var(--paper-ink);box-shadow:inset 0 0 0 1.5px var(--field)}
+.paper .btn-ghost:hover{color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--deep)}
 
 /* Kepala */
-.top{position:sticky;top:0;z-index:20;background:rgba(250,246,239,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
-.top.scrolled{border-bottom-color:var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-top:env(safe-area-inset-top)}
-.brand{font:600 21px/1.1 var(--f-d);letter-spacing:.01em;text-decoration:none;text-wrap:balance}
-@media (max-width:479px){.brand{font-size:clamp(16px,4.6vw,21px)}.top .wrap{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px}}
-.brand small{display:block;font:500 11px/1.4 var(--f-t);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.top{position:sticky;top:0;z-index:20;background:rgba(18,11,30,.96);transition:box-shadow .3s}
+/* Blur di belakang kepala berat untuk HP, jadi hanya dipakai di perangkat dengan mouse (sama seperti helonoia.com) */
+@media (hover:hover) and (pointer:fine){.top{background:rgba(18,11,30,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
+.top.scrolled{box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding-top:env(safe-area-inset-top)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;border-radius:12px}
+.brand img{width:40px;height:40px;border-radius:50%;flex:none}
+.brand .bn{font:600 19px/1.15 var(--f-d);text-wrap:balance}
+.brand small{display:block;margin-top:2px;font:500 12.5px/1.3 var(--f-t);color:var(--muted)}
+@media (max-width:479px){.brand img{width:34px;height:34px}.brand .bn{font-size:clamp(15px,4.4vw,19px)}.brand small{display:none}.top .wrap{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px}}
 
 /* Pembuka */
-.hero{padding:clamp(28px,6vw,72px) 0 clamp(40px,7vw,88px);overflow:hidden}
-.hero .wrap{display:grid;gap:clamp(36px,5vw,56px);align-items:center}
-.hero h1{font-size:clamp(40px,8.4vw,74px);margin:14px 0 18px}
-.hero h1 em{font-style:italic;color:var(--gold)}
-.hero .lead{font-size:clamp(16px,2.2vw,18px);color:var(--ink-2);max-width:34em}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero .note{margin-top:18px;font-size:13.5px;color:var(--ink-2)}
+.hero{position:relative;padding:clamp(28px,6vw,72px) 0 clamp(56px,8vw,104px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(205,166,255,.14) 1px,transparent 1.5px);background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 70% at 72% 45%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 72% 45%,#000 0%,transparent 75%)}
+.hero .wrap{position:relative;display:grid;gap:clamp(40px,5vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,6.2vw,64px);margin:0 0 20px}
+.hero h1 em{font-style:normal;color:var(--violet)}
+.hero .lead{font-size:clamp(16px,1.6vw,18px);color:var(--muted);max-width:34em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .note{margin-top:18px;font-size:14px;color:var(--muted)}
 .fan{position:relative;aspect-ratio:1/1.08;max-width:min(560px,100%);width:100%;margin:0 auto}
-.fan .ph{position:absolute;top:50%;left:50%;width:42%;transform:translate(-50%,-50%) translateX(var(--x)) rotate(var(--r)) translateY(var(--y,0));transform-origin:50% 90%}
+.fan .ph{position:absolute;top:50%;left:50%;width:42%;transform:translate(-50%,-50%) translateX(var(--x)) rotate(var(--r)) translateY(var(--y,0));transform-origin:50% 90%;
+  box-shadow:0 0 0 1.5px var(--line),0 34px 60px -26px rgba(0,0,0,.85)}
 .fan .ph:nth-child(1){--x:-62%;--r:-9deg;--y:14px;z-index:1}
 .fan .ph:nth-child(2){--x:0%;--r:0deg;--y:-8px;z-index:3;width:46%}
 .fan .ph:nth-child(3){--x:62%;--r:9deg;--y:14px;z-index:2}
+@media (max-width:639px){.fan .ph:nth-child(1){--x:-50%;--r:-7deg}.fan .ph:nth-child(3){--x:50%;--r:7deg}}
 @media (min-width:900px){
   .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
   .fan{max-width:540px}
 }
 
 /* Bingkai HP */
-.ph{border-radius:clamp(18px,4.2vw,30px);padding:clamp(4px,.9vw,7px);background:#1f1a17;box-shadow:0 30px 60px -28px rgba(42,36,32,.55),0 2px 6px rgba(42,36,32,.12)}
-.ph img{width:100%;height:auto;aspect-ratio:540/1169;object-fit:cover;border-radius:calc(clamp(18px,4.2vw,30px) - clamp(4px,.9vw,7px));background:var(--bg-2)}
+.ph{border-radius:clamp(18px,4.2vw,30px);padding:clamp(4px,.9vw,7px);background:var(--night);box-shadow:0 30px 60px -28px rgba(18,11,30,.55),0 2px 6px rgba(18,11,30,.14)}
+.ph img{width:100%;height:auto;aspect-ratio:540/1169;object-fit:cover;border-radius:calc(clamp(18px,4.2vw,30px) - clamp(4px,.9vw,7px));background:var(--card)}
 
 /* Nama tamu di HP tengah: sampul Kelopak Mimpi tanpa nama + teks SVG dengan huruf, ukuran, warna, dan posisi
    yang sama dengan tema (diukur pada 390x844, skala gambar 540/390). Teks muncul setelah huruf Italiana termuat. */
@@ -92,99 +115,113 @@ p{margin:0;text-wrap:pretty}
 .scr text{font:400 44.41px Italiana,Didot,Georgia,serif;fill:#4a3340;text-anchor:middle;transition:opacity .4s}
 html.js .scr:not(.ready) text{opacity:0}
 
+/* Bagian */
+.sec{padding:clamp(64px,9vw,112px) 0}
+.sec-hd{max-width:44em;margin-bottom:clamp(32px,4.4vw,52px)}
+.sec-hd h2{font-size:clamp(32px,4.8vw,56px)}
+.sec-hd h2 span{color:var(--violet)}
+.sec-hd p{margin-top:16px;color:var(--muted);font-size:clamp(16px,1.6vw,18px)}
+.alt{background:var(--bg-2)}
+.paper{background:var(--paper);color:var(--paper-ink);color-scheme:light}
+.paper .sec-hd h2 span{color:var(--deep)}
+.paper .sec-hd p{color:var(--paper-muted)}
+
 /* Coba nama */
-.tryname{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3.4vw,30px);display:grid;gap:14px;box-shadow:0 18px 40px -30px rgba(42,36,32,.4)}
-.tryname h2{font-size:clamp(26px,4vw,32px)}
-.tryname p{color:var(--ink-2);font-size:15px}
+.tryname{background:#fff;border:1px solid var(--paper-line);border-radius:28px;padding:clamp(20px,3.4vw,32px);display:grid;gap:14px}
+.tryname h2{font-size:clamp(24px,3.4vw,32px)}
+.tryname p{color:var(--paper-muted);font-size:15px}
+.tryname h2 + p{margin-top:8px}
 .tryname form{display:flex;flex-wrap:wrap;gap:10px}
 .tryname label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.tryname input{flex:1 1 220px;min-width:0;min-height:48px;padding:12px 16px;border:1px solid var(--field);border-radius:999px;background:#fff;color:var(--ink);font:400 16px/1.2 var(--f-t)}
+.tryname input{flex:1 1 220px;min-width:0;min-height:50px;padding:12px 18px;border:1.5px solid var(--field);border-radius:999px;background:#fff;color:var(--paper-ink);caret-color:var(--deep);font:400 16px/1.2 var(--f-t)}
 .tryname input::placeholder{color:var(--placeholder);opacity:1}
-.tryname input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(168,133,79,.25)}
-.tryname .live{font-size:14px;color:var(--ink-2)}
-.tryname .live b{color:var(--ink);font-weight:600}
-.motion-opt{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border-radius:14px;background:var(--bg-2)}
+.tryname input:focus{outline:none;border-color:var(--deep);box-shadow:0 0 0 3px rgba(124,63,214,.24)}
+.tryname .live{font-size:14px;color:var(--paper-muted)}
+.tryname .live b{color:var(--paper-ink);font-weight:700}
+.motion-opt{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border-radius:16px;background:var(--paper-2)}
 .motion-opt[hidden]{display:none}
-.motion-opt p{flex:1 1 220px;font-size:14px;color:var(--ink-2)}
-.motion-opt .btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.motion-opt p{flex:1 1 220px;font-size:14px;color:var(--paper-muted)}
+.paper .motion-opt .btn[aria-pressed="true"]{background:var(--deep);color:#fff;box-shadow:none}
 @media (min-width:900px){.tryname{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;column-gap:36px}.tryname .live,.tryname .motion-opt{grid-column:2}}
-
-/* Bagian */
-.sec{padding:clamp(56px,9vw,104px) 0}
-.sec-hd{max-width:40em;margin-bottom:clamp(28px,4vw,44px)}
-.sec-hd h2{font-size:clamp(34px,5.6vw,52px);margin-top:10px}
-.sec-hd p{margin-top:12px;color:var(--ink-2)}
-.sec-hd .kick{color:var(--gold-t)}
-.alt{background:var(--bg-2)}
 
 /* Daftar tema */
 .grid{list-style:none;margin:0;padding:0;display:grid;gap:18px}
-.card{display:grid;grid-template-columns:clamp(112px,34vw,150px) minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px}
+.card{display:grid;grid-template-columns:clamp(112px,34vw,150px) minmax(0,1fr);gap:16px;align-items:start;background:#fff;border:1px solid var(--paper-line);border-radius:24px;padding:14px}
 .card .ph{border-radius:18px;padding:4px}
 .card .ph img{border-radius:14px}
-.card .num{font:600 12px/1 var(--f-t);letter-spacing:.18em;color:var(--gold-t)}
-.card h3{font-size:clamp(26px,6.4vw,30px);margin:6px 0 8px}
-.card .desc{font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.card h3{font-size:clamp(22px,5.6vw,26px);font-weight:600;line-height:1.1;margin:4px 0 8px}
+.card .desc{font-size:14.5px;line-height:1.6;color:var(--paper-muted)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
-.tags li{font:500 12px/1 var(--f-t);padding:6px 10px;border-radius:999px;background:var(--bg-2);color:var(--ink-2)}
+.tags li{font:600 12px/1 var(--f-t);padding:6px 10px;border-radius:999px;background:var(--paper-2);color:var(--paper-muted)}
 .card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .card .acts .btn{flex:1 1 auto}
 .shot{display:block;text-decoration:none;border-radius:18px}
 .shot .ph{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-@media (hover:hover){.shot:hover .ph{transform:translateY(-4px);box-shadow:0 36px 60px -26px rgba(42,36,32,.6),0 2px 6px rgba(42,36,32,.12)}}
+@media (hover:hover){.shot:hover .ph{transform:translateY(-4px);box-shadow:0 36px 60px -26px rgba(18,11,30,.6),0 2px 6px rgba(18,11,30,.14)}}
 @media (min-width:640px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-  .card{display:flex;flex-direction:column;padding:18px 18px 20px;gap:18px}
+  .card{display:flex;flex-direction:column;padding:18px 18px 20px;gap:18px;border-radius:28px}
   .card > div{flex:1;display:flex;flex-direction:column}
   .card .acts{margin-top:auto;padding-top:16px}
   .card .ph{width:min(100%,250px);margin:0 auto;border-radius:26px;padding:6px}
   .card .ph img{border-radius:20px}
-  .card h3{font-size:30px}
+  .card h3{font-size:26px}
 }
 @media (min-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1400px){:root{--wrap:1380px}.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.card .acts{flex-direction:column}}
 
-/* Fitur */
-.feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
-.feats li{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
-.feats .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--bg-2);color:var(--gold)}
-.feats .ic svg{width:21px;height:21px}
-.feats b{display:block;font:600 15px/1.35 var(--f-t);margin-bottom:3px}
-.feats span{font-size:14px;line-height:1.55;color:var(--ink-2)}
+/* Fitur: daftar berikon lime tanpa kotak, seperti daftar anatomi di helonoia.com */
+.feats{list-style:none;margin:0;padding:0;display:grid;gap:30px 36px}
+@media (min-width:640px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1200px){.feats{grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 28px}}
+.feats li{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start}
+.feats .ic{display:block;width:28px;height:28px;color:var(--lime)}
+.feats .ic svg{display:block;width:28px;height:28px}
+.feats b{display:block;font:700 16px/1.35 var(--f-t);margin:2px 0 4px}
+.feats span{font-size:14.5px;line-height:1.6;color:var(--muted)}
 
-/* Langkah */
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
-.steps li{position:relative;padding:20px 20px 20px 72px;background:var(--card);border:1px solid var(--line);border-radius:18px;counter-increment:s}
-.steps li::before{content:counter(s);position:absolute;left:20px;top:18px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:600 15px/1 var(--f-t)}
-.steps b{display:block;font:600 16px/1.35 var(--f-t);margin-bottom:4px}
-.steps span{font-size:14.5px;color:var(--ink-2)}
-@media (min-width:900px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.steps li{padding:70px 20px 22px}.steps li::before{top:20px}}
+/* Langkah: penanda bulat lime bernomor, disambung garis */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:28px;counter-reset:s}
+.steps li{position:relative;padding-left:58px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:var(--night);font:700 18px/1 var(--f-d)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:18px;top:46px;bottom:-22px;width:2px;border-radius:2px;background:var(--line)}
+.steps b{display:block;font:700 17px/1.35 var(--f-t);margin:6px 0 6px}
+.steps span{display:block;font-size:15px;color:var(--muted);max-width:34ch}
+@media (min-width:900px){
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+  .steps li{padding:62px 0 0}
+  .steps li:not(:last-child)::after{left:50px;right:-20px;top:18px;bottom:auto;width:auto;height:2px}
+}
 
 /* Tanya jawab */
 .faq{max-width:820px;display:grid;gap:10px}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:58px;padding:14px 0;font:600 15.5px/1.4 var(--f-t)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 22px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;padding:14px 0;font:600 16px/1.4 var(--f-t);transition:color .2s}
+.faq summary:hover{color:var(--lilac)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:1.6px solid var(--ink-2);border-bottom:1.6px solid var(--ink-2);transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--lime);border-bottom:2px solid var(--lime);transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}
 .faq details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
-.faq details p{padding:0 0 18px;color:var(--ink-2);font-size:15px}
-.faq code{font-size:.9em;background:var(--bg-2);padding:.1em .4em;border-radius:6px;overflow-wrap:anywhere}
+.faq details p{padding:0 0 20px;color:var(--muted);font-size:15px}
+.faq code{font-size:.9em;background:rgba(244,239,255,.08);color:var(--lilac);padding:.1em .4em;border-radius:6px;overflow-wrap:anywhere}
 
-/* Ajakan akhir */
-.cta{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(30px,6vw,60px);display:grid;gap:18px;justify-items:start}
-.cta h2{font-size:clamp(32px,5.4vw,50px)}
-.cta p{color:#d8cfc3;max-width:36em}
-.cta .kick{color:var(--gold-on-ink)}
-.cta .btn-wa{background:var(--wa-on-ink)}
-.cta .btn-wa:hover{background:#25734c}
+/* Ajakan akhir: kartu ungu Noia seperti kartu "Ramah dan teliti" di helonoia.com */
+.cta{background:var(--violet);color:var(--night);border-radius:32px;padding:clamp(30px,6vw,64px);display:grid;gap:18px;justify-items:start}
+.cta h2{font-size:clamp(32px,5vw,56px)}
+.cta p{color:#2A1A45;max-width:36em;font-weight:500;font-size:clamp(16px,1.6vw,18px)}
+.cta .btn{margin-top:6px}
 
-.foot{padding:36px 0 calc(40px + env(safe-area-inset-bottom));color:var(--ink-2);font-size:13.5px}
-.foot .wrap{display:grid;gap:8px}
+/* Kaki */
+.foot{padding:40px 0 calc(40px + env(safe-area-inset-bottom));background:var(--night);color:var(--muted);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px}
+.foot .brand{color:var(--ink)}
+.foot .meta{display:grid;gap:4px;max-width:44em}
+.foot a{color:var(--lilac);text-decoration:underline;text-decoration-thickness:1px}
+.foot a:hover{color:var(--lime)}
 
 /* Muncul saat digulir */
 html.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 html.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none;transition:none}.shot .ph{transition:none}.scr text{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none;transition:none}.shot .ph,.btn{transition:none}.btn:hover,.shot:hover .ph{transform:none}.scr text{transition:none}}
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -194,8 +231,8 @@ html.js .rv.in{opacity:1;transform:none}
 -->
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#" data-brand>Undangan Digital<small>Katalog desain</small></a>
-    <a class="btn btn-wa btn-sm" data-wa="umum" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>WhatsApp</a>
+    <a class="brand" href="#"><img src="helonoia/avatar.png" width="128" height="128" alt=""><span class="bn" data-brand>Undangan Digital<small>Katalog desain</small></span></a>
+    <a class="btn btn-primary btn-sm" data-wa="umum" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>WhatsApp</a>
   </div>
 </header>
 
@@ -203,12 +240,11 @@ html.js .rv.in{opacity:1;transform:none}
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="kick">Undangan pernikahan digital</p>
         <h1>Undangan yang menyapa setiap tamu <em>dengan namanya</em></h1>
-        <p class="lead">Pilih satu dari 10 desain, kirim lewat WhatsApp, dan setiap tamu membuka undangan dengan namanya sendiri di sampul. Lengkap dengan RSVP, buku ucapan, galeri, peta, dan amplop digital.</p>
+        <p class="lead">Pilih satu dari 10 desain undangan pernikahan digital, kirim lewat WhatsApp, dan setiap tamu membuka undangan dengan namanya sendiri di sampul. Lengkap dengan RSVP, buku ucapan, galeri, peta, dan amplop digital.</p>
         <div class="acts">
-          <a class="btn btn-ink" href="#tema">Lihat 10 desain</a>
-          <a class="btn btn-wa" data-wa="umum" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>Tanya via WhatsApp</a>
+          <a class="btn btn-primary" href="#tema">Lihat 10 desain</a>
+          <a class="btn btn-ghost" data-wa="umum" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>Tanya via WhatsApp</a>
         </div>
         <p class="note">Tampil rapi di HP Android, iPhone, tablet, dan laptop.</p>
       </div>
@@ -220,11 +256,10 @@ html.js .rv.in{opacity:1;transform:none}
     </div>
   </section>
 
-  <section class="sec alt" id="tema" aria-labelledby="h-tema">
+  <section class="sec paper" id="tema" aria-labelledby="h-tema">
     <div class="wrap">
       <div class="sec-hd rv">
-        <p class="kick">Pilihan desain</p>
-        <h2 id="h-tema">10 desain, satu untuk kisah Anda</h2>
+        <h2 id="h-tema"><span>10 desain</span>, satu untuk kisah Anda</h2>
         <p>Ketuk gambar atau "Lihat demo" untuk membuka undangan contoh seperti yang akan dilihat tamu Anda.</p>
       </div>
 
@@ -240,7 +275,7 @@ html.js .rv.in{opacity:1;transform:none}
         <p class="live" id="live" aria-live="polite">Sampul demo akan menyapa: <b>Nama Tamu</b>. Pilih temanya di bawah.</p>
         <div class="motion-opt" id="motionOpt" hidden>
           <p id="motionText">Perangkat Anda memakai setelan "kurangi animasi", jadi sebagian demo tampil dengan gerakan yang dikurangi.</p>
-          <button class="btn btn-line btn-sm" id="motionBtn" type="button" aria-pressed="false">Tampilkan dengan animasi penuh</button>
+          <button class="btn btn-ghost btn-sm" id="motionBtn" type="button" aria-pressed="false">Tampilkan dengan animasi penuh</button>
         </div>
       </div>
 
@@ -248,101 +283,91 @@ html.js .rv.in{opacity:1;transform:none}
         <li class="card rv" id="lengkung-sage">
           <a class="shot" data-demo="lengkung-sage" href="demo/?tema=lengkung-sage&amp;to=Nama%20Tamu" aria-label="Lihat demo Lengkung Sage"><div class="ph"><img src="katalog/lengkung-sage.jpg" alt="Sampul tema Lengkung Sage" width="540" height="1169" loading="lazy" decoding="async"></div></a>
           <div>
-            <p class="num">01</p>
             <h3>Lengkung Sage</h3>
             <p class="desc">Hijau sage dan gading dalam bingkai lengkung, dihiasi ranting botani dan aksen sampanye. Klasik dan menenangkan.</p>
             <ul class="tags"><li>Klasik</li><li>Botani</li></ul>
-            <div class="acts"><a class="btn btn-line btn-sm" data-demo="lengkung-sage" href="demo/?tema=lengkung-sage&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-wa btn-sm" data-wa="Lengkung Sage" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
+            <div class="acts"><a class="btn btn-ghost btn-sm" data-demo="lengkung-sage" href="demo/?tema=lengkung-sage&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-primary btn-sm" data-wa="Lengkung Sage" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
           </div>
         </li>
         <li class="card rv" id="parallax-sway">
           <a class="shot" data-demo="parallax-sway" href="demo/?tema=parallax-sway&amp;to=Nama%20Tamu" aria-label="Lihat demo Parallax &amp; Sway"><div class="ph"><img src="katalog/parallax-sway.jpg" alt="Sampul tema Parallax &amp; Sway" width="540" height="1169" loading="lazy" decoding="async"></div></a>
           <div>
-            <p class="num">02</p>
             <h3>Parallax &amp; Sway</h3>
             <p class="desc">Malam indigo dan emas hangat. Untaian melati dan bulan berayun, foto bergerak berlapis saat halaman digulir.</p>
             <ul class="tags"><li>Malam</li><li>Animasi berayun</li></ul>
-            <div class="acts"><a class="btn btn-line btn-sm" data-demo="parallax-sway" href="demo/?tema=parallax-sway&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-wa btn-sm" data-wa="Parallax &amp; Sway" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
+            <div class="acts"><a class="btn btn-ghost btn-sm" data-demo="parallax-sway" href="demo/?tema=parallax-sway&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-primary btn-sm" data-wa="Parallax &amp; Sway" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
           </div>
         </li>
         <li class="card rv" id="garis-editorial">
           <a class="shot" data-demo="garis-editorial" href="demo/?tema=garis-editorial&amp;to=Nama%20Tamu" aria-label="Lihat demo Garis Editorial"><div class="ph"><img src="katalog/garis-editorial.jpg" alt="Sampul tema Garis Editorial" width="540" height="1169" loading="lazy" decoding="async"></div></a>
           <div>
-            <p class="num">03</p>
             <h3>Garis Editorial</h3>
             <p class="desc">Rangkaian alat tulis pernikahan: polaroid, surat pembuka, kartu balasan, dan kartu pos, dijalin dua garis emas.</p>
             <ul class="tags"><li>Editorial</li><li>Polaroid</li></ul>
-            <div class="acts"><a class="btn btn-line btn-sm" data-demo="garis-editorial" href="demo/?tema=garis-editorial&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-wa btn-sm" data-wa="Garis Editorial" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
+            <div class="acts"><a class="btn btn-ghost btn-sm" data-demo="garis-editorial" href="demo/?tema=garis-editorial&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-primary btn-sm" data-wa="Garis Editorial" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
           </div>
         </li>
         <li class="card rv" id="truntum-terakota">
           <a class="shot" data-demo="truntum-terakota" href="demo/?tema=truntum-terakota&amp;to=Nama%20Tamu" aria-label="Lihat demo Truntum Terakota"><div class="ph"><img src="katalog/truntum-terakota.jpg" alt="Sampul tema Truntum Terakota" width="540" height="1169" loading="lazy" decoding="async"></div></a>
           <div>
-            <p class="num">04</p>
             <h3>Truntum Terakota</h3>
             <p class="desc">Terakota tua dan tinta putih dengan aksen batik truntum, motif Jawa yang melambangkan cinta yang terus bersemi.</p>
             <ul class="tags"><li>Adat modern</li><li>Batik</li></ul>
-            <div class="acts"><a class="btn btn-line btn-sm" data-demo="truntum-terakota" href="demo/?tema=truntum-terakota&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-wa btn-sm" data-wa="Truntum Terakota" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
+            <div class="acts"><a class="btn btn-ghost btn-sm" data-demo="truntum-terakota" href="demo/?tema=truntum-terakota&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-primary btn-sm" data-wa="Truntum Terakota" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
           </div>
         </li>
         <li class="card rv" id="edisi-monokrom">
           <a class="shot" data-demo="edisi-monokrom" href="demo/?tema=edisi-monokrom&amp;to=Nama%20Tamu" aria-label="Lihat demo Edisi Monokrom"><div class="ph"><img src="katalog/edisi-monokrom.jpg" alt="Sampul tema Edisi Monokrom" width="540" height="1169" loading="lazy" decoding="async"></div></a>
           <div>
-            <p class="num">05</p>
             <h3>Edisi Monokrom</h3>
             <p class="desc">Lookbook fashion hitam-putih yang sinematik. Foto perlahan berwarna saat sampai di tengah layar.</p>
             <ul class="tags"><li>Fashion</li><li>Sinematik</li></ul>
-            <div class="acts"><a class="btn btn-line btn-sm" data-demo="edisi-monokrom" href="demo/?tema=edisi-monokrom&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-wa btn-sm" data-wa="Edisi Monokrom" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
+            <div class="acts"><a class="btn btn-ghost btn-sm" data-demo="edisi-monokrom" href="demo/?tema=edisi-monokrom&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-primary btn-sm" data-wa="Edisi Monokrom" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
           </div>
         </li>
         <li class="card rv" id="amplop-linen">
           <a class="shot" data-demo="amplop-linen" href="demo/?tema=amplop-linen&amp;to=Nama%20Tamu" aria-label="Lihat demo Amplop Linen"><div class="ph"><img src="katalog/amplop-linen.jpg" alt="Sampul tema Amplop Linen" width="540" height="1169" loading="lazy" decoding="async"></div></a>
           <div>
-            <p class="num">06</p>
             <h3>Amplop Linen</h3>
             <p class="desc">Amplop bersegel lilin di atas taplak linen. Setelah segel diketuk, undangan dibaca sebagai sembilan kartu yang digeser.</p>
             <ul class="tags"><li>Mewah</li><li>Kartu geser</li></ul>
-            <div class="acts"><a class="btn btn-line btn-sm" data-demo="amplop-linen" href="demo/?tema=amplop-linen&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-wa btn-sm" data-wa="Amplop Linen" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
+            <div class="acts"><a class="btn btn-ghost btn-sm" data-demo="amplop-linen" href="demo/?tema=amplop-linen&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-primary btn-sm" data-wa="Amplop Linen" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
           </div>
         </li>
         <li class="card rv" id="biru-kabut">
           <a class="shot" data-demo="biru-kabut" href="demo/?tema=biru-kabut&amp;to=Nama%20Tamu" aria-label="Lihat demo Biru Kabut"><div class="ph"><img src="katalog/biru-kabut.jpg" alt="Sampul tema Biru Kabut" width="540" height="1169" loading="lazy" decoding="async"></div></a>
           <div>
-            <p class="num">07</p>
             <h3>Biru Kabut</h3>
             <p class="desc">Pagi berkabut biru pastel: foto muncul dari balik kabut, panel kaca buram, dan ranting hydrangea.</p>
             <ul class="tags"><li>Romantis</li><li>Pastel</li></ul>
-            <div class="acts"><a class="btn btn-line btn-sm" data-demo="biru-kabut" href="demo/?tema=biru-kabut&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-wa btn-sm" data-wa="Biru Kabut" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
+            <div class="acts"><a class="btn btn-ghost btn-sm" data-demo="biru-kabut" href="demo/?tema=biru-kabut&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-primary btn-sm" data-wa="Biru Kabut" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
           </div>
         </li>
         <li class="card rv" id="riviera-kobalt">
           <a class="shot" data-demo="riviera-kobalt" href="demo/?tema=riviera-kobalt&amp;to=Nama%20Tamu" aria-label="Lihat demo Riviera Kobalt"><div class="ph"><img src="katalog/riviera-kobalt.jpg" alt="Sampul tema Riviera Kobalt" width="540" height="1169" loading="lazy" decoding="async"></div></a>
           <div>
-            <p class="num">08</p>
             <h3>Riviera Kobalt</h3>
             <p class="desc">Pesta ala beach club di Bali: kobalt, kuning lemon, dan ubin majolika yang terasa dilukis tangan.</p>
             <ul class="tags"><li>Ceria</li><li>Pantai</li></ul>
-            <div class="acts"><a class="btn btn-line btn-sm" data-demo="riviera-kobalt" href="demo/?tema=riviera-kobalt&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-wa btn-sm" data-wa="Riviera Kobalt" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
+            <div class="acts"><a class="btn btn-ghost btn-sm" data-demo="riviera-kobalt" href="demo/?tema=riviera-kobalt&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-primary btn-sm" data-wa="Riviera Kobalt" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
           </div>
         </li>
         <li class="card rv" id="kaca-patri">
           <a class="shot" data-demo="kaca-patri" href="demo/?tema=kaca-patri&amp;to=Nama%20Tamu" aria-label="Lihat demo Kaca Patri"><div class="ph"><img src="katalog/kaca-patri.jpg" alt="Sampul tema Kaca Patri" width="540" height="1169" loading="lazy" decoding="async"></div></a>
           <div>
-            <p class="num">09</p>
             <h3>Kaca Patri</h3>
             <p class="desc">Cahaya pagi menembus jendela kaca patri berwarna permata, lalu memantulkan warnanya di halaman.</p>
             <ul class="tags"><li>Warna permata</li><li>Hangat</li></ul>
-            <div class="acts"><a class="btn btn-line btn-sm" data-demo="kaca-patri" href="demo/?tema=kaca-patri&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-wa btn-sm" data-wa="Kaca Patri" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
+            <div class="acts"><a class="btn btn-ghost btn-sm" data-demo="kaca-patri" href="demo/?tema=kaca-patri&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-primary btn-sm" data-wa="Kaca Patri" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
           </div>
         </li>
         <li class="card rv" id="kelopak-mimpi">
           <a class="shot" data-demo="kelopak-mimpi" href="demo/?tema=kelopak-mimpi&amp;to=Nama%20Tamu" aria-label="Lihat demo Kelopak Mimpi"><div class="ph"><img src="katalog/kelopak-mimpi.jpg" alt="Sampul tema Kelopak Mimpi" width="540" height="1169" loading="lazy" decoding="async"></div></a>
           <div>
-            <p class="num">10</p>
             <h3>Kelopak Mimpi</h3>
             <p class="desc">Taman kelopak tembus pandang di bawah cahaya kubah, dari tren Petal Dreamscape 2026 bernuansa sampanye.</p>
             <ul class="tags"><li>Tren 2026</li><li>Lembut</li></ul>
-            <div class="acts"><a class="btn btn-line btn-sm" data-demo="kelopak-mimpi" href="demo/?tema=kelopak-mimpi&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-wa btn-sm" data-wa="Kelopak Mimpi" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
+            <div class="acts"><a class="btn btn-ghost btn-sm" data-demo="kelopak-mimpi" href="demo/?tema=kelopak-mimpi&amp;to=Nama%20Tamu">Lihat demo</a><a class="btn btn-primary btn-sm" data-wa="Kelopak Mimpi" href="https://wa.me/" target="_blank" rel="noopener">Pesan tema ini</a></div>
           </div>
         </li>
       </ul>
@@ -352,7 +377,6 @@ html.js .rv.in{opacity:1;transform:none}
   <section class="sec" aria-labelledby="h-fitur">
     <div class="wrap">
       <div class="sec-hd rv">
-        <p class="kick">Di setiap desain</p>
         <h2 id="h-fitur">Semua yang tamu Anda butuhkan</h2>
       </div>
       <ul class="feats">
@@ -373,8 +397,7 @@ html.js .rv.in{opacity:1;transform:none}
   <section class="sec alt" aria-labelledby="h-cara">
     <div class="wrap">
       <div class="sec-hd rv">
-        <p class="kick">Cara pesan</p>
-        <h2 id="h-cara">Empat langkah, lalu tinggal dibagikan</h2>
+        <h2 id="h-cara">Empat langkah, lalu <span>tinggal dibagikan</span></h2>
       </div>
       <ol class="steps">
         <li class="rv"><b>Pilih desain</b><span>Lihat demo dan pilih tema yang paling terasa seperti Anda berdua.</span></li>
@@ -388,7 +411,6 @@ html.js .rv.in{opacity:1;transform:none}
   <section class="sec" aria-labelledby="h-faq">
     <div class="wrap">
       <div class="sec-hd rv">
-        <p class="kick">Tanya jawab</p>
         <h2 id="h-faq">Pertanyaan yang sering muncul</h2>
       </div>
       <div class="faq">
@@ -403,10 +425,9 @@ html.js .rv.in{opacity:1;transform:none}
   <section class="sec" style="padding-top:0" aria-labelledby="h-cta">
     <div class="wrap">
       <div class="cta rv">
-        <p class="kick">Sudah ada yang cocok?</p>
         <h2 id="h-cta">Ceritakan hari bahagia Anda kepada kami</h2>
         <p>Kirim pesan lewat WhatsApp, sebutkan tema pilihan dan tanggal acara. Kami bantu sampai undangan siap dibagikan.</p>
-        <a class="btn btn-wa" data-wa="umum" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>Pesan via WhatsApp</a>
+        <a class="btn btn-dark" data-wa="umum" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>Pesan via WhatsApp</a>
       </div>
     </div>
   </section>
@@ -414,8 +435,11 @@ html.js .rv.in{opacity:1;transform:none}
 
 <footer class="foot">
   <div class="wrap">
-    <p data-brand-foot>Undangan Digital</p>
-    <p>Nama, tanggal, alamat, dan rekening pada demo adalah data contoh; foto contoh dibuat dengan AI.</p>
+    <div class="brand"><img src="helonoia/avatar.png" width="128" height="128" alt="" loading="lazy"><span class="bn" data-brand-foot>Undangan Digital</span></div>
+    <div class="meta">
+      <p>Nama, tanggal, alamat, dan rekening pada demo adalah data contoh; foto contoh dibuat dengan AI.</p>
+      <p>Bagian dari <a href="https://helonoia.com/">Helonoia</a>.</p>
+    </div>
   </div>
 </footer>
 
