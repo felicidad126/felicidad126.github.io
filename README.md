@@ -113,7 +113,7 @@ Perangkat bisa meminta situs mengurangi gerak (`prefers-reduced-motion`). Di iPh
 ### Undangan klien: RSVP dan ucapan tersimpan di server
 Demo tema di katalog menyimpan RSVP dan ucapan di HP tamu saja (keterangan "Preview" di bawah form). Undangan klien sungguhan mengirimnya ke server, ke API [`felicidad126/mengundang-api`](https://github.com/felicidad126/mengundang-api) di `/api/` pada domain yang sama.
 
-- Undangan klien menandai dirinya dengan satu tag di `<head>`: `<meta name="acara" content="<slug>">`. Slug rencananya dibuat admin di server dengan `acara:buat` (lihat `docs/operasi.md` di repo API), yang sekaligus mencetak tag ini. Portal admin yang akan membungkus langkah ini belum ada.
+- Undangan klien menandai dirinya dengan satu tag di `<head>`: `<meta name="acara" content="<slug>">`. Slug dibuat admin di server dengan perintah CLI `acara:buat` (lihat `docs/operasi.md` di repo API), yang sekaligus mencetak tag ini. Portal admin yang akan membungkus langkah ini belum ada.
 - Tanpa tag itu, tema bekerja persis seperti sebelumnya dan tidak memanggil server sama sekali. Jangan pernah menambahkan tag acara ke folder tema demo.
 - Semua tema memuat [`acara.js`](acara.js) di `<head>`. Skrip itu menyediakan `window.Acara` (kirim RSVP, muat dan kirim ucapan), mengganti keterangan "Preview" dengan keterangan ke mana data dikirim (atribut `data-catatan`), dan menambahkan kolom jebakan anti-bot yang tidak terlihat ke setiap form.
 - Satu HP satu jawaban RSVP per acara: kirim ulang dari HP yang sama memperbarui jawaban sebelumnya. Data yang diingat di HP diberi awalan slug, jadi tamu yang diundang ke dua pernikahan tidak melihat jawaban undangan lain.
