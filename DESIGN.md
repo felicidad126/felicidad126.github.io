@@ -96,6 +96,8 @@ rounded:
   xs: "16px"
   phone: "30px"
   focus: "8px"
+  bubble: "20px"
+  bubble-tail: "4px"
 spacing:
   gutter-sm: "16px"
   gutter-lg: "32px"
@@ -218,6 +220,15 @@ components:
   avatar-noi:
     rounded: "{rounded.pill}"
     size: "40px"
+  noi-bubble:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.paper-ink}"
+    rounded: "{rounded.bubble}"
+    padding: "12px 16px"
+  demo-bar:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.ink}"
+    height: "58px"
 ---
 
 # Design System: Mengundang by Helonoia
@@ -230,7 +241,7 @@ Sistem ini adalah ruang tamu Helonoia di malam hari. Lampunya ungu, tuan rumahny
 
 Kepadatannya sedang dan lega. Latar bergantian dengan ritme helonoia.com: malam untuk pembuka, fitur, langkah, tanya jawab, dan ajakan akhir; kertas lilac untuk etalase tema, supaya warna setiap sampul tampil apa adanya. Semua yang diketuk berbentuk pil, semua wadah bersudut lembut dan besar, dan satu-satunya benda yang berbayang adalah bingkai HP yang memuat sampul tema. Gerak kecil dan fungsional, dan setelan kurangi-animasi selalu dihormati.
 
-Cakupan sistem ini adalah katalog dan halaman brand. Sepuluh folder tema (`lengkung-sage/`, `parallax-sway/`, `garis-editorial/`, `truntum-terakota/`, `edisi-monokrom/`, `amplop-linen/`, `biru-kabut/`, `riviera-kobalt/`, `kaca-patri/`, `kelopak-mimpi/`) adalah produk yang dijual, masing-masing dengan warna, huruf, dan geraknya sendiri. Mereka berada di luar sistem ini, dan perbedaannya bukan penyimpangan. Penyimpangan yang sudah diketahui dan belum dikerjakan: `404.html`, bilah demo di `demo/index.html`, dan gambar pratinjau `katalog/og.jpg` masih memakai skema krem-emas lama (Cormorant Garamond, emas, hijau WhatsApp). Pemilik memilih hanya beranda pada putaran Desember 2026; ketika halaman-halaman itu dikerjakan lagi, pindahkan ke token di dokumen ini. Halaman brand juga masih membawa beberapa elemen yang bukan bagian dari sistem ini: label kecil berhuruf kapital di atas setiap judul bagian, pil "Salam kenal" dengan titik berdenyut di atas logo, serta nomor 01 sampai 04 dan bayangan hover pada kartu Sifat. Jangan menyalinnya ke halaman baru.
+Cakupan sistem ini adalah katalog, halaman brand, halaman 404, dan bilah demo. Sepuluh folder tema (`lengkung-sage/`, `parallax-sway/`, `garis-editorial/`, `truntum-terakota/`, `edisi-monokrom/`, `amplop-linen/`, `biru-kabut/`, `riviera-kobalt/`, `kaca-patri/`, `kelopak-mimpi/`) adalah produk yang dijual, masing-masing dengan warna, huruf, dan geraknya sendiri. Mereka berada di luar sistem ini, dan perbedaannya bukan penyimpangan. `404.html` dan bilah demo di `demo/index.html` pindah ke token ini pada Desember 2026, menyusul beranda. Penyimpangan yang sudah diketahui dan belum dikerjakan: gambar pratinjau `katalog/og.jpg` masih memakai skema krem-emas lama (Cormorant Garamond dan emas); ketika gambar itu dibuat ulang, pakai token di dokumen ini. Halaman brand juga masih membawa beberapa elemen yang bukan bagian dari sistem ini: label kecil berhuruf kapital di atas setiap judul bagian, pil "Salam kenal" dengan titik berdenyut di atas logo, serta nomor 01 sampai 04 dan bayangan hover pada kartu Sifat. Jangan menyalinnya ke halaman baru.
 
 **Key Characteristics:**
 - Malam ungu sebagai latar utama, kertas lilac sebagai satu jeda terang untuk etalase tema.
@@ -327,7 +338,7 @@ Urutan latar katalog: pembuka malam, etalase tema di kertas lilac, fitur di mala
 
 ## Elevation & Depth
 
-Sistem ini datar dan berlapis nada. Di malam, kedalaman dibuat dengan tiga langkah nada (Malam, Malam Kedua, Kartu Malam) ditambah border Garis Malam 1px. Di kertas, kartu putih dengan border Garis Kertas 1px duduk di atas Kertas Lilac. Kartu dan panel tidak berbayang. Bayangan hanya untuk bingkai HP, benda fisik yang memuat produk, dan untuk balon ucapan Noi di halaman brand. Kepala halaman yang lengket mendapat garis rambut setelah digulir; blur 14px di belakangnya hanya dipakai di perangkat dengan mouse, karena berat untuk HP.
+Sistem ini datar dan berlapis nada. Di malam, kedalaman dibuat dengan tiga langkah nada (Malam, Malam Kedua, Kartu Malam) ditambah border Garis Malam 1px. Di kertas, kartu putih dengan border Garis Kertas 1px duduk di atas Kertas Lilac. Kartu dan panel tidak berbayang. Bayangan hanya untuk bingkai HP, benda fisik yang memuat produk, dan untuk balon ucapan Noi di halaman brand dan halaman 404. Kepala halaman yang lengket mendapat garis rambut setelah digulir; blur 14px di belakangnya hanya dipakai di perangkat dengan mouse, karena berat untuk HP.
 
 ### Shadow Vocabulary
 - **HP diam** (`box-shadow: 0 30px 60px -28px rgba(18,11,30,.55), 0 2px 6px rgba(18,11,30,.14)`): bingkai HP di kartu tema.
@@ -335,14 +346,14 @@ Sistem ini datar dan berlapis nada. Di malam, kedalaman dibuat dengan tiga langk
 - **HP di malam** (`box-shadow: 0 0 0 1.5px #33224F, 0 34px 60px -26px rgba(0,0,0,.85)`): kipas HP di pembuka. Cincin Garis Malam memisahkan bezel malam dari latar malam.
 - **Garis rambut kepala** (`box-shadow: 0 1px 0 #33224F`): kepala halaman setelah digulir.
 - **Halo fokus isian** (`box-shadow: 0 0 0 3px rgba(124,63,214,.24)`): kolom isian saat fokus, bersama border Ungu Tua.
-- **Balon ucapan** (`box-shadow: 0 14px 34px rgba(0,0,0,.4)`): balon ucapan Noi di halaman brand.
+- **Balon ucapan** (`box-shadow: 0 14px 34px rgba(0,0,0,.4)`): balon ucapan Noi di halaman brand dan halaman 404.
 
 ### Named Rules
 **The Only Phones Float Rule.** Yang berbayang hanya bingkai HP dan balon ucapan Noi. Kartu, panel, dan butir tanya jawab tetap datar dengan border 1px; bayangan lebar tidak pernah ditaruh di bawah kartu berborder.
 
 ## Shapes
 
-Bentuknya bulat dan ramah, seperti badan Noi. Semua kontrol berbentuk pil (`rounded.pill`): tombol, kolom isian, tag, dan tombol setelan animasi. Wadah bersudut lembut dan besar: kartu ajakan akhir dan kartu malam di halaman brand `rounded.xl`, kartu tema mulai 640px dan panel coba nama `rounded.lg`, kartu tema di HP dan swatch warna brand `rounded.md`, butir tanya jawab `rounded.sm`, kotak setelan animasi `rounded.xs`. Yang bulat penuh hanya avatar Noi, penanda langkah, dan penanda bernomor di gambar maskot.
+Bentuknya bulat dan ramah, seperti badan Noi. Semua kontrol berbentuk pil (`rounded.pill`): tombol, kolom isian, tag, dan tombol setelan animasi. Wadah bersudut lembut dan besar: kartu ajakan akhir dan kartu malam di halaman brand `rounded.xl`, kartu tema mulai 640px dan panel coba nama `rounded.lg`, kartu tema di HP dan swatch warna brand `rounded.md`, butir tanya jawab `rounded.sm`, kotak setelan animasi `rounded.xs`. Balon ucapan Noi bersudut `rounded.bubble` dengan satu sudut `rounded.bubble-tail` yang menunjuk ke Noi, sama dengan helonoia.com. Yang bulat penuh hanya avatar Noi, penanda langkah, dan penanda bernomor di gambar maskot.
 
 Bingkai HP memakai sudut yang sepusat: sudut luar cair sampai `rounded.phone` (`clamp(18px,4.2vw,30px)`), bezel 4 sampai 7px, dan sudut layar sama dengan sudut luar dikurangi bezel (di kartu tema 26px dan 20px mulai 640px, 18px dan 14px di HP). Chevron tanya jawab digambar dari dua garis lime 2px yang diputar. Ring fokus bersudut `rounded.focus`.
 
@@ -412,11 +423,11 @@ Logo bulat Noi (`helonoia/avatar.png`, disalin dari `HTML/favicon.png` di repo h
 - **Do** tulis nama usaha lengkap "Mengundang by Helonoia" di samping avatar Noi, di kepala dan kaki halaman.
 - **Do** gambar ikon sebagai SVG garis 24 unit dengan ujung bulat dan tebal 1.6 sampai 1.8, berwarna lime di malam.
 - **Do** hormati setelan kurangi-animasi: matikan lompatan tombol, angkatan sampul, gerak masuk, dan gulir halus.
-- **Do** pindahkan `404.html`, bilah demo, dan `katalog/og.jpg` ke token ini saat halaman-halaman itu dikerjakan lagi.
+- **Do** buat ulang `katalog/og.jpg` dengan token ini saat gambar itu dikerjakan lagi; hanya gambar itu yang masih krem-emas.
 
 ### Don't:
 - **Don't** pakai Ungu Noia untuk teks atau tombol di atas kertas lilac atau kartu putih (2,9:1).
-- **Don't** kembalikan krem, emas, atau serif tinggi ke katalog dan halaman brand; itu rupa butik undangan yang ditolak sistem ini.
+- **Don't** kembalikan krem, emas, atau serif tinggi ke katalog, halaman brand, halaman 404, dan bilah demo; itu rupa butik undangan yang ditolak sistem ini.
 - **Don't** terapkan token Helonoia ke 10 folder tema, atau tarik warna dan huruf tema ke katalog. Tampilan tema adalah produk yang dijual.
 - **Don't** pasang label kecil (kicker atau eyebrow) di atas judul; judul berdiri sendiri.
 - **Don't** beri bayangan pada kartu berborder; bayangan milik bingkai HP.

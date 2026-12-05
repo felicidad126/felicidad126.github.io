@@ -85,7 +85,7 @@ Sejak Desember 2026 katalog memakai skema helonoia.com, sama dengan halaman [`br
 - Ring fokus: lime di latar malam, ungu tua di kertas, malam di kartu ungu.
 - [`helonoia/avatar.png`](helonoia/avatar.png) disalin dari `HTML/favicon.png` di repo `felicidad126/helonoia`. Bila maskot di helonoia.com berubah, salin ulang.
 - Huruf Italiana tetap dimuat karena dipakai nama tamu di HP tengah pembuka (sama dengan tema Kelopak Mimpi).
-- Halaman 404, bilah demo, dan gambar pratinjau `katalog/og.jpg` masih memakai skema krem-emas lama.
+- [`404.html`](404.html) dan bilah [`demo/`](demo/index.html) memakai skema yang sama: latar malam, tombol ungu Noia, ring fokus lime, dan judul Fredoka. Hanya gambar pratinjau `katalog/og.jpg` yang masih memakai skema krem-emas lama.
 
 #### Toko dan nama tamu
 - Nama usaha dan nomor WhatsApp diisi di [`toko.js`](toko.js), dipakai katalog dan bilah demo. Selama nomornya kosong, tombol WhatsApp membuka WhatsApp dengan pesan terisi dan pengunjung memilih kontak sendiri. Bila nama usaha berubah, ganti juga `<title>` dan `og:title` di `index.html` dan `demo/index.html`, karena pratinjau tautan tidak menjalankan JavaScript.
