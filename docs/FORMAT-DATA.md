@@ -36,7 +36,7 @@ Contoh lengkap: [`alat/contoh-data.json`](../alat/contoh-data.json) (data contoh
 | `gifts.accounts` | Maksimal 2: `bank`, `number`, `holder` |
 | `gifts.address` | Opsional: `text`, `holder` |
 | `sections` | `story`, `gifts`, `countdown`, `wishes` (true/false) |
-| `music` | Belum dipakai; disiapkan untuk lagu pilihan klien |
+| `music` | Belum dipakai; disiapkan untuk lagu pilihan klien. Musik tema diputar dari `<audio id="musik" src="musik.mp3">`, jadi lagu klien kelak cukup mengganti `src` elemen itu |
 | `demo` | `true` hanya untuk data contoh di tema |
 
 **Foto** ditulis sebagai `{ "file": "galeri-1", "alt": "…", "focus": "50% 30%" }`. `file` adalah nama tanpa ekstensi. Setiap foto harus ada dalam empat versi di `photoBase`, sama seperti folder [`foto/`](../foto/):

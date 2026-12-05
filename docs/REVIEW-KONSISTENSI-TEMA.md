@@ -61,6 +61,8 @@ Mayoritas tema sudah memakai standar ini sebelum review. Tabel berikut mencatat 
 | Tombol musik saat musik belum siap | Keadaan "memuat" | 10 tema (tanpa umpan balik; jeda 2 sampai 10 detik di mesin uji) | Sama di 10 tema |
 | Render musik dan perpindahan halaman | Render dipecah per detik audio, supaya muat ulang atau pindah halaman tidak menunggu render selesai | 10 tema (Chromium menahan muat ulang sampai render selesai: hingga 5,8 detik di Kaca Patri, 1 sampai 2,4 detik di empat tema lain) | Sama di 10 tema; bunyi identik dengan sebelumnya |
 
+> **Catatan 28 November 2026:** musik tidak lagi dirender di browser. Setiap tema memutar berkas `musik.mp3`, jadi baris "Render musik dan perpindahan halaman" di atas dan catatan per tema tentang jeda render musik hanya berlaku sebelum tanggal itu. Keadaan "memuat" tombol musik tetap ada, kini selama berkas musik belum cukup terunduh.
+
 ### Perbedaan antartema yang dibiarkan
 
 Ini perbedaan isi atau konsep, bukan kesalahan. Dicatat supaya bisa diputuskan sekali untuk semua tema.

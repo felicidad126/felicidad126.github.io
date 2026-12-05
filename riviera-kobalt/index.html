@@ -464,7 +464,7 @@ select.inp{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
 .music.on::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(243,201,74,.85);animation:ripple 2.6s ease-out infinite}
 html.calm .music.on::before{animation:none;opacity:0}
 @keyframes ripple{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
-/* Musik masih dirender: cincin berputar pelan sampai siap (diam bila animasi dikurangi). */
+/* Musik masih diunduh: cincin berputar pelan sampai berbunyi (diam bila animasi dikurangi). */
 .music.busy .slash{display:none}
 .music.busy::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(243,201,74,.3);border-top-color:var(--lem);animation:spin .9s linear infinite}
 html.calm .music.busy::before{animation:none}
@@ -768,6 +768,7 @@ html.lb-open{overflow:hidden}
 </footer>
 
 <button class="music" id="music" type="button" aria-label="Putar musik" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
+<audio id="musik" src="musik.mp3" preload="none" loop></audio>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 <dialog class="lb" id="lb" aria-label="Foto galeri">
   <div class="lb-in">
@@ -1281,112 +1282,39 @@ if (ACARA.aktif) {
   ACARA.muatUcapan().then(() => renderWishes(), () => toast("Ucapan belum bisa dimuat. Muat ulang halaman untuk mencoba lagi."));
 }
 
-/* ---------- Musik: waltz mandolin & gitar ala Riviera, dirender di browser (tanpa file audio) lalu diputar berulang ---------- */
+/* ---------- Musik: waltz mandolin & gitar ala Riviera, berkas musik.mp3 diputar berulang ---------- */
+// Dulu dirender di browser setiap halaman dibuka, yang membebani HP tepat saat sampul tampil; sekarang direkam sekali
+// menjadi berkas (lihat docs/REFERENSI-PESAING.md). Elemen <audio> tidak dibisukan tombol senyap iPhone.
 var Music = (() => {
-  const audio = new Audio();
-  audio.loop = true;
-  audio.preload = "auto";
-  let url = null, making = null, want = false;
-  const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQAAAAA=";
-  function wav(data, sr, gain) {
-    const n = data.length, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
-    const s = (o, str) => { for (let i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); };
-    s(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); s(8, "WAVE"); s(12, "fmt "); v.setUint32(16, 16, true);
-    v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true);
-    v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, "data"); v.setUint32(40, n * 2, true);
-    for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, data[i] * gain)) * 32767, true);
-    return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
-  }
-  async function render() {
-    const SR = 22050, BEAT = 60 / 126, BAR = BEAT * 3, BARS = 16, LEN = BAR * BARS, TAIL = 3;
-    const ctx = new OfflineAudioContext(1, Math.ceil((LEN + TAIL) * SR), SR);
-    const bus = ctx.createGain(), tone = ctx.createBiquadFilter();
-    tone.type = "lowpass"; tone.frequency.value = 4200;
-    bus.connect(tone); tone.connect(ctx.destination);
-    // Gema teras terbuka: delay pendek yang meredup.
-    const dl = ctx.createDelay(1), fb = ctx.createGain(), dlf = ctx.createBiquadFilter(), wet = ctx.createGain();
-    dl.delayTime.value = BEAT * .5; fb.gain.value = .28; dlf.type = "lowpass"; dlf.frequency.value = 1900; wet.gain.value = .22;
-    tone.connect(dl); dl.connect(dlf); dlf.connect(fb); fb.connect(dl); dlf.connect(wet); wet.connect(ctx.destination);
-    const hz = (m) => 440 * 2 ** ((m - 69) / 12);
-    // Petikan senar: gergaji + segitiga lewat filter yang menutup cepat.
-    const pluck = (m, t, vel, dur, bright, det = 0) => {
-      const o = ctx.createOscillator(), o2 = ctx.createOscillator(), fl = ctx.createBiquadFilter(), g = ctx.createGain();
-      o.type = "sawtooth"; o2.type = "triangle";
-      o.frequency.value = o2.frequency.value = hz(m); o.detune.value = det; o2.detune.value = -det;
-      fl.type = "lowpass"; fl.Q.value = 1.6;
-      fl.frequency.setValueAtTime(bright, t); fl.frequency.exponentialRampToValueAtTime(420, t + dur * .7);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + .004); g.gain.exponentialRampToValueAtTime(.0006, t + dur);
-      o.connect(fl); o2.connect(fl); fl.connect(g); g.connect(bus);
-      o.start(t); o2.start(t); o.stop(t + dur + .02); o2.stop(t + dur + .02);
-    };
-    // Mandolin: nada panjang dimainkan tremolo (petikan cepat bolak-balik) di dua senar kembar.
-    const mando = (m, t, beats) => {
-      const L = beats * BEAT;
-      if (beats < 1.5) { pluck(m, t, .1, .5, 3600, 7); return; }
-      for (let x = 0, k = 0; x < L - .03; x += .074, k++) pluck(m, t + x, (k % 2 ? .052 : .068) * (1 - (x / L) * .35), .22, 3200, 7);
-    };
-    // F mayor: F F C7 C7 C7 C7 F F | F F7 Bb Bb F C7 F F.
-    const CH = { F: [41, [57, 60, 65]], C7: [36, [55, 58, 64]], F7: [41, [57, 63, 65]], Bb: [46, [58, 62, 65]] };
-    const PROG = ["F", "F", "C7", "C7", "C7", "C7", "F", "F", "F", "F7", "Bb", "Bb", "F", "C7", "F", "F"];
-    const MEL = [[[72, 3]], [[69, 1], [72, 1], [77, 1]], [[76, 3]], [[74, 1], [72, 1], [70, 1]], [[67, 3]], [[70, 1], [69, 1], [67, 1]], [[69, 3]], [[65, 3]],
-      [[72, 3]], [[69, 1], [72, 1], [75, 1]], [[74, 3]], [[77, 1], [74, 1], [70, 1]], [[72, 2], [69, 1]], [[67, 1], [70, 1], [76, 1]], [[77, 3]], [[72, 1.5], [69, 1.5]]];
-    PROG.forEach((c, i) => {
-      const t0 = i * BAR, [bass, tri] = CH[c];
-      // Gitar "um-pa-pa": bas di ketukan 1 (bergantian akar dan kuint), akor dipetik di ketukan 2 dan 3.
-      pluck(bass + (i % 2 ? 7 : 0), t0, .2, 1.2, 1400);
-      [1, 2].forEach((b) => tri.forEach((m, j) => pluck(m, t0 + b * BEAT + j * .012, .055, .45, 2400)));
-      let x = 0;
-      MEL[i].forEach(([m, d]) => { mando(m, t0 + x * BEAT, d); x += d; });
-    });
-    // Render dipecah per detik audio. Tanpa ini browser menahan pemuatan ulang atau perpindahan halaman sampai render selesai.
-    if (typeof ctx.suspend === "function") for (let x = 1; x < ctx.length / ctx.sampleRate; x++) ctx.suspend(x).then(() => ctx.resume(), () => {});
-    const out = await ctx.startRendering();
-    const data = out.getChannelData(0), n = Math.round(LEN * SR);
-    // Ekor setelah putaran dilipat ke awal supaya sambungan loop tidak terdengar.
-    for (let i = 0; i + n < data.length; i++) data[i] += data[n + i];
-    let peak = 0;
-    for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(data[i]));
-    return wav(data.subarray(0, n), SR, .5 / (peak || 1));
-  }
-  const prepare = () => (making ||= render().then((u) => { url = u; setBusy(false); if (want) start(); }).catch(() => { musicBtn.remove(); }));
+  const audio = $("#musik");
+  // Diunduh setelah halaman selesai dimuat, supaya langsung berbunyi saat undangan dibuka tanpa berebut jaringan
+  // dengan foto dan font sampul. Dengan hemat data, berkas baru diunduh saat diputar.
+  const unduh = () => { if (!navigator.connection?.saveData) audio.preload = "auto"; };
+  document.readyState === "complete" ? unduh() : addEventListener("load", unduh, { once: true });
+  // Wajib dipanggil langsung dari ketukan supaya iPhone mengizinkan pemutaran.
   function start() {
-    if (!url) return;
-    if (audio.src !== url) audio.src = url;
-    audio.play().then(() => setUi(true)).catch(() => setUi(false));
+    setBusy(audio.readyState < 3);
+    audio.play().then(() => { setBusy(false); setUi(true); }).catch(() => { setBusy(false); setUi(false); });
   }
   function setUi(on) {
     musicBtn.classList.toggle("on", on);
     musicBtn.setAttribute("aria-pressed", String(on));
     musicBtn.setAttribute("aria-label", on ? "Jeda musik" : "Putar musik");
   }
-  // Keadaan "memuat": tamu sudah minta musik, tetapi rendernya belum selesai.
+  // Keadaan "memuat": tamu sudah minta musik, tetapi musik belum cukup terunduh untuk berbunyi.
   function setBusy(on) {
     musicBtn.classList.toggle("busy", on);
     if (on) { musicBtn.setAttribute("aria-busy", "true"); musicBtn.setAttribute("aria-label", "Memuat musik"); }
     else { musicBtn.removeAttribute("aria-busy"); setUi(musicBtn.classList.contains("on")); }
   }
+  audio.addEventListener("waiting", () => { if (!audio.paused) setBusy(true); });
+  audio.addEventListener("playing", () => setBusy(false));
   musicBtn.addEventListener("click", () => {
-    // Ketukan saat masih memuat membatalkan permintaan.
-    if (want && !url) { want = false; audio.pause(); setBusy(false); return; }
-    if (!audio.paused) { want = false; audio.pause(); setUi(false); return; }
-    want = true;
-    if (url) start();
-    else { setBusy(true); prepare(); }
+    // Ketukan saat musik menyala, atau saat masih memuat, mematikan/membatalkannya.
+    if (!audio.paused) { audio.pause(); setBusy(false); setUi(false); return; }
+    start();
   });
-  // Dirender saat browser senggang supaya siap ketika tamu membuka undangan.
-  if (typeof OfflineAudioContext === "undefined") musicBtn.remove();
-  else (window.requestIdleCallback || ((fn) => setTimeout(fn, 1200)))(() => prepare(), { timeout: 2500 });
-  return {
-    play() {
-      want = true;
-      if (url) return start();
-      // Musik belum siap: buka kunci pemutaran iOS dengan sunyi di dalam gestur ketukan, lalu putar begitu selesai dirender.
-      audio.src = SILENT;
-      audio.play().catch(() => {});
-      setBusy(true);
-      prepare();
-    },
-  };
+  return { play: start };
 })();
 </script>
 </body>
