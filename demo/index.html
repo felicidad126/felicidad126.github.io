@@ -49,16 +49,18 @@ a{color:inherit;text-decoration:none}
 .back:hover{background:rgba(178,107,255,.14)}
 .back svg{color:var(--lime)}
 .back svg,.order svg{width:18px;height:18px;flex:none}
-.label{margin:0;min-width:0;display:grid;justify-items:start;gap:3px}
-/* "Demo" sebagai tanda kecil di samping nama tema (di HP di atasnya, supaya nama tema tetap utuh) */
-.label small{display:inline-block;padding:3px 8px;border-radius:999px;background:rgba(178,107,255,.18);color:var(--lilac);font:700 12px/1.2 var(--f-t)}
-.label b{max-width:100%;font:600 18px/1.15 var(--f-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.label{margin:0;min-width:0;display:flex;align-items:center;gap:8px}
+/* "Demo" sebagai tanda kecil di samping nama tema, satu baris di semua lebar layar */
+.label small{flex:none;padding:3px 8px;border-radius:999px;background:rgba(178,107,255,.18);color:var(--lilac);font:700 12px/1.2 var(--f-t)}
+.label b{min-width:0;max-width:100%;font:600 18px/1.15 var(--f-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .order{padding:0 16px 0 14px;background:var(--violet);color:var(--night)}
 .order:hover{background:var(--lilac)}
-@media (max-width:399px){.label b{font-size:16px}}
-@media (max-width:359px){.back{padding:0}.back .txt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* Di bawah 768px tombol kembali tinggal chevron (namanya tetap "Kembali ke Katalog" untuk pembaca layar), supaya tanda Demo dan nama tema muat satu baris */
+@media (max-width:767px){.back{padding:0}.back .txt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media (max-width:399px){.bar{gap:8px;padding:6px 8px}.label{gap:6px}.label b{font-size:16px}.order{padding:0 14px 0 12px}}
+@media (max-width:359px){.label small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media (min-width:480px){.order .opt{position:static;width:auto;height:auto;overflow:visible;clip-path:none}}
-@media (min-width:768px){.bar{padding:6px 16px;gap:16px}.label{grid-auto-flow:column;justify-content:start;align-items:center;gap:10px}.label b{font-size:19px}}
+@media (min-width:768px){.bar{padding:6px 16px;gap:16px}.label{gap:10px}.label b{font-size:19px}}
 
 main{flex:1;min-height:0;position:relative;background:var(--bg-2);color:var(--muted)}
 .loading{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;font-weight:500}
