@@ -1,11 +1,13 @@
 # Format data undangan
 
-Supaya portal admin bisa membuat undangan klien dari tema mana pun, setiap tema membaca datanya dari satu format yang sama. Dokumen ini menjelaskan format itu, cara tema ditandai, dan cara mengujinya.
+> **Status:** portal admin belum dibuat; baru ada rencananya di [`RENCANA-MENGUNDANG.md`](RENCANA-MENGUNDANG.md). Dokumen ini menjelaskan kontrak yang disiapkan untuk portal itu. Yang sudah jalan hanya sisi tema: format data, penanda `data-isi…`, [`alat/isi-undangan.js`](../alat/isi-undangan.js), dan uji tema. Kata "portal" di bawah berarti portal yang direncanakan.
+
+Supaya portal admin kelak bisa membuat undangan klien dari tema mana pun, setiap tema membaca datanya dari satu format yang sama. Dokumen ini menjelaskan format itu, cara tema ditandai, dan cara mengujinya.
 
 ## Cara kerjanya
 
 - **Demo di katalog** tidak berubah. Tema tetap berisi data contoh (Laras & Bima) langsung di HTML, jadi halaman demo tidak butuh langkah tambahan.
-- **Undangan klien** dibuat portal dengan [`alat/isi-undangan.js`](../alat/isi-undangan.js). Portal mengambil `index.html` tema, mengganti setiap teks yang bertanda `data-isi…` dengan data klien, lalu menyimpan hasilnya sebagai halaman statis di `/<slug>/`. Halaman yang sama dipakai untuk pratinjau di editor.
+- **Undangan klien** (rencana) dibuat portal dengan [`alat/isi-undangan.js`](../alat/isi-undangan.js). Portal mengambil `index.html` tema, mengganti setiap teks yang bertanda `data-isi…` dengan data klien, lalu menyimpan hasilnya sebagai halaman statis di `/<slug>/`. Halaman yang sama dipakai untuk pratinjau di editor.
 - Data juga disimpan utuh di blok `<script type="application/json" id="data-undangan">`. Skrip tema (hitung mundur, kalender, pesan RSVP) membacanya dari sana, sebagai `EVENT`.
 
 ```js
