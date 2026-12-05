@@ -1,7 +1,7 @@
 /*
  * Pengisi undangan: mengisi sebuah tema dengan data klien.
  *
- * Dipakai portal admin saat menerbitkan undangan klien dan saat menampilkan pratinjau. Halaman demo di
+ * Disiapkan untuk portal admin (belum dibuat, lihat docs/RENCANA-MENGUNDANG.md): dipakai saat menerbitkan undangan klien dan saat menampilkan pratinjau. Halaman demo di
  * katalog tidak memakai berkas ini: tema sudah berisi data contoh yang sama dengan blok data-undangan-nya.
  *
  * Berjalan di browser (DOMParser) dan di Node (linkedom, jsdom, atau parser lain yang memberi `document`).
