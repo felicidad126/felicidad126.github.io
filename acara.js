@@ -17,7 +17,12 @@
  *   Acara.muatLagi()                     halaman berikutnya (bila Acara.adaLagi)
  *   Acara.kirimUcapan({nama, pesan}, form) → ucapan baru, sudah ditambahkan di depan Acara.ucapan
  * Setiap ucapan berbentuk { id, name, msg, at } (at = milidetik), sama dengan data contoh tema.
- * Fungsi kirim/muat melempar Error dengan pesan yang siap ditampilkan ke tamu.
+ * Fungsi kirim/muat melempar Error dengan pesan yang siap ditampilkan ke tamu. Galat dari server juga
+ * membawa .kode, mis. "rsvp_ditutup" (403) bila batas RSVP atau hari acara sudah lewat.
+ *
+ * Jawaban 2xx yang bukan JSON dari server undangan (halaman login Wi-Fi publik, proxy) dianggap gagal,
+ * bukan berhasil, karena data tamu belum tentu tersimpan. Bila berkas ini gagal dimuat di undangan
+ * klien, tema memakai cadangan yang menolak setiap kiriman (lihat "const ACARA" di skrip tema).
  */
 (() => {
   "use strict";
@@ -56,10 +61,14 @@
     return id;
   }
 
+  const GAGAL_TERHUBUNG = "Gagal terhubung. Periksa koneksi internet, lalu coba lagi.";
+
   async function minta(metode, jalur, isi) {
     const henti = new AbortController();
+    // Batas waktu berlaku sampai isi jawaban selesai dibaca, bukan hanya sampai header tiba.
     const waktu = setTimeout(() => henti.abort(), 15000);
     let res;
+    let data = null;
     try {
       res = await fetch(dasar + jalur, {
         method: metode,
@@ -69,22 +78,40 @@
         cache: "no-store",
         signal: henti.signal,
       });
+      try {
+        data = await res.json();
+      } catch (e) {
+        if (henti.signal.aborted) throw e;
+      }
     } catch {
-      throw new Error("Gagal terhubung. Periksa koneksi internet, lalu coba lagi.");
+      throw new Error(GAGAL_TERHUBUNG);
     } finally {
       clearTimeout(waktu);
     }
-    let data = null;
-    try { data = await res.json(); } catch {}
-    if (res.ok) return data;
+    if (res.ok) {
+      // 2xx tanpa JSON (mis. halaman login Wi-Fi publik) bukan jawaban server undangan: data belum tentu tersimpan.
+      harus(data && typeof data === "object");
+      return data;
+    }
     if (res.status === 429) throw new Error("Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.");
-    const galat = new Error((data && data.pesan) || "Gagal mengirim. Coba lagi sebentar lagi.");
+    const cadangan = metode === "GET" ? "Gagal memuat. Coba lagi sebentar lagi." : "Gagal mengirim. Coba lagi sebentar lagi.";
+    const galat = new Error((data && typeof data.pesan === "string" && data.pesan) || cadangan);
     galat.kode = data && data.galat;
     galat.kolom = data && data.kolom;
     throw galat;
   }
 
-  const keUcapan = (u) => ({ id: u.id, name: u.nama, msg: u.pesan, at: Date.parse(u.dibuat) || Date.now() });
+  // Jawaban yang bentuknya tidak dikenal diperlakukan seperti gagal terhubung.
+  function harus(syarat) {
+    if (!syarat) throw new Error(GAGAL_TERHUBUNG);
+  }
+
+  const keUcapan = (u) => ({
+    id: u.id,
+    name: String(u.nama ?? ""),
+    msg: String(u.pesan ?? ""),
+    at: Date.parse(u.dibuat) || Date.now(),
+  });
   // Isi kolom jebakan (tidak terlihat oleh tamu); bot yang mengisinya diabaikan server.
   const jebakan = (form) => (form && form.elements.situs ? form.elements.situs.value : "") || undefined;
 
@@ -95,6 +122,8 @@
     jumlahUcapan: 0,
     adaLagi: false,
     _berikutnya: null,
+    // Ucapan yang dikirim dari halaman ini; tetap tampil walau terkirim sebelum daftar selesai dimuat.
+    _terkirim: [],
 
     kunci(k) {
       return slug ? `acara:${slug}:${k}` : k;
@@ -112,35 +141,51 @@
       if (kehadiran !== "tidak" && Number.isInteger(+jumlah) && +jumlah > 0) isi.jumlah = +jumlah;
       if (telepon) isi.telepon = telepon;
       if (pesan) isi.pesan = pesan;
-      return minta("PUT", "/rsvp", isi);
+      const data = await minta("PUT", "/rsvp", isi);
+      harus(data.rsvp && typeof data.rsvp === "object");
+      return data;
     },
 
     async muatUcapan() {
       const data = await minta("GET", `/ucapan?batas=${HALAMAN}`);
-      this.ucapan = data.ucapan.map(keUcapan);
-      this.jumlahUcapan = data.jumlah;
-      this._berikutnya = data.berikutnya;
-      this.adaLagi = data.berikutnya !== null;
+      harus(Array.isArray(data.ucapan));
+      const halaman = data.ucapan.map(keUcapan);
+      const ada = new Set(halaman.map((u) => u.id));
+      const susulan = this._terkirim.filter((u) => !ada.has(u.id));
+      this.ucapan = [...susulan, ...halaman];
+      this.jumlahUcapan = (Number.isInteger(data.jumlah) ? data.jumlah : halaman.length) + susulan.length;
+      this._lanjut(data.berikutnya);
       return this.ucapan;
     },
 
     async muatLagi() {
       if (this._berikutnya === null) return this.ucapan;
-      const data = await minta("GET", `/ucapan?batas=${HALAMAN}&sebelum=${this._berikutnya}`);
+      const sebelum = this._berikutnya;
+      const data = await minta("GET", `/ucapan?batas=${HALAMAN}&sebelum=${sebelum}`);
+      harus(Array.isArray(data.ucapan));
       const ada = new Set(this.ucapan.map((u) => u.id));
-      this.ucapan.push(...data.ucapan.map(keUcapan).filter((u) => !ada.has(u.id)));
-      this.jumlahUcapan = data.jumlah;
-      this._berikutnya = data.berikutnya;
-      this.adaLagi = data.berikutnya !== null;
+      const baru = data.ucapan.map(keUcapan).filter((u) => !ada.has(u.id));
+      this.ucapan.push(...baru);
+      if (Number.isInteger(data.jumlah)) this.jumlahUcapan = data.jumlah;
+      // Penanda halaman harus mundur (id makin kecil) dan membawa ucapan baru. Bila tidak,
+      // berhenti di sini, supaya tema tidak meminta halaman yang sama tanpa henti.
+      this._lanjut(baru.length && data.berikutnya < sebelum ? data.berikutnya : null);
       return this.ucapan;
     },
 
     async kirimUcapan({ nama, pesan }, form) {
       const data = await minta("POST", "/ucapan", { nama, pesan, situs: jebakan(form) });
+      harus(data.ucapan && typeof data.ucapan === "object");
       const u = keUcapan(data.ucapan);
+      this._terkirim.push(u);
       this.ucapan.unshift(u);
       this.jumlahUcapan += 1;
       return u;
+    },
+
+    _lanjut(berikutnya) {
+      this._berikutnya = Number.isInteger(berikutnya) ? berikutnya : null;
+      this.adaLagi = this._berikutnya !== null;
     },
   };
   window.Acara = Acara;
