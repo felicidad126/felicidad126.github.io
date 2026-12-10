@@ -156,8 +156,11 @@ body.opened .decor.sprig{opacity:.3}
 body.opened .deck-wrap{visibility:visible;opacity:1;transition:opacity .5s ease}
 .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px 14px 0}
 .top .mono-s{font:400 26px/1 var(--f-script);color:var(--ink);justify-self:start}
-.top .date{font:11px/1 var(--f-cap);letter-spacing:var(--ls-3);color:var(--ink-2)}
-.music{justify-self:end;width:40px;height:40px;border-radius:50%;border:1px solid #9a8a7680;background:#f6f1e9e6;color:var(--ink);display:grid;place-items:center;cursor:pointer;position:relative;transition:background-color .2s,border-color .2s}
+/* Tinta cap pos (#5f5141), sedikit lebih gelap dari --ink-2: di atas taplak (#d9cebd) kontrasnya 4,9:1, --ink-2 hanya 4,49:1. */
+.top .date{font:11px/1 var(--f-cap);letter-spacing:var(--ls-3);color:#5f5141}
+/* 44 px (area sentuh). Margin negatif menjaga tinggi baris kepala, jadi monogram dan tanggal tetap di tempatnya; z-index
+   supaya bagian tombol yang menjorok ke area tumpukan kartu (.deck) tetap bisa diketuk. */
+.music{justify-self:end;width:44px;height:44px;margin:-2px 0;border-radius:50%;border:1px solid #9a8a7680;background:#f6f1e9e6;color:var(--ink);display:grid;place-items:center;cursor:pointer;position:relative;z-index:1;transition:background-color .2s,border-color .2s}
 .music svg{width:18px;height:18px}
 /* Musik masih diunduh (jaringan lambat): ikon berdenyut pelan. */
 .music[aria-busy="true"] svg{opacity:.5;animation:busy .9s ease-in-out infinite alternate}
@@ -320,7 +323,9 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 .ev .time{margin:4px 0 0;font:13px/1.5 var(--f-cap);letter-spacing:var(--ls-1);color:var(--gold)}
 .ev .venue{margin:4px 0 0;font:500 17px/1.3 var(--f-serif)}
 .ev .addr2{margin:2px 0 0;font:15px/1.45 var(--f-serif);color:var(--ink-2)}
-.link{display:inline-flex;align-items:center;gap:6px;margin-top:6px;min-height:36px;font:13px/1 var(--f-cap);letter-spacing:var(--ls-1);text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid #3b322b66;transition:border-color .2s}
+/* Setinggi 44 px (area sentuh): padding atas 8 px diimbangi margin atas yang 8 px lebih kecil, jadi teks, garis bawah,
+   dan tata letaknya sama seperti saat tautan ini 36 px. */
+.link{display:inline-flex;align-items:center;gap:6px;margin-top:-2px;padding-top:8px;min-height:44px;font:13px/1 var(--f-cap);letter-spacing:var(--ls-1);text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid #3b322b66;transition:border-color .2s}
 .link svg{width:12px;height:12px}
 .ev-sep{width:120px;height:20px;margin:12px auto 0;color:var(--champ)}
 .c-details .btn{margin-top:16px}
@@ -387,14 +392,14 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 .stampbox.done .pm{opacity:.75;transform:rotate(-12deg)}
 .form{display:flex;flex-direction:column;gap:12px;margin-top:14px}
 .field{display:flex;flex-direction:column;gap:2px;font:11px/1.4 var(--f-cap);letter-spacing:var(--ls-2);text-transform:uppercase;color:var(--ink-2)}
-.field input,.field textarea,.field select{font:400 17px/1.4 var(--f-serif);letter-spacing:0;text-transform:none;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #9a8a76;border-radius:0;padding:6px 2px;width:100%}
+.field input,.field textarea,.field select{font:400 17px/1.4 var(--f-serif);letter-spacing:0;text-transform:none;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #9a8a76;border-radius:0;padding:6px 2px;width:100%;min-height:44px}
 .field textarea{resize:none;height:84px;border:1px solid #9a8a7699;padding:8px 10px;background:#ffffff5c}
 .field select{appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%233b322b' stroke-width='1.3'/%3E%3C/svg%3E") right 4px center no-repeat}
 .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
 .field textarea:focus{box-shadow:0 0 0 1px var(--ink)}
 .opts{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .opts legend{padding:0;margin-bottom:4px;font:11px/1.4 var(--f-cap);letter-spacing:var(--ls-2);text-transform:uppercase;color:var(--ink-2)}
-.opt{display:flex;align-items:center;gap:12px;min-height:40px;cursor:pointer;font:17px/1.3 var(--f-serif)}
+.opt{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font:17px/1.3 var(--f-serif)}
 .opt input{position:absolute;opacity:0;width:1px;height:1px}
 /* Pilihan tunggal: lingkaran dengan titik, bukan kotak centang */
 .opt i{flex:none;width:22px;height:22px;border:1px solid var(--ink-2);border-radius:50%;background:#ffffff80;display:grid;place-items:center}
@@ -403,6 +408,8 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 .opt input:focus-visible + i{outline:2px solid var(--ink);outline-offset:2px}
 .err{margin:0;font:italic 15px/1.4 var(--f-serif);color:#8a3b2a}
 .form .btn{align-self:flex-start}
+/* Undangan klien sesudah hari acara: isian yang dinonaktifkan diredupkan; catatan "sudah ditutup" di atasnya tidak. */
+#rsvp.closed :is(.field,.opts,[type="submit"]){opacity:.55}
 .replied{margin-top:16px}
 /* .note dikecualikan supaya keterangan "Preview" di sini tampil sama dengan yang di bawah formulir. */
 .replied p:where(:not(.note)){margin:0 0 10px;font:17px/1.5 var(--f-serif)}
@@ -415,14 +422,17 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 .c-tag .paper{--p1:#f5efe5;--p2:#ece4d7;padding-top:74px;clip-path:polygon(15% 0,85% 0,100% 7%,100% 100%,0 100%,0 7%);
   -webkit-mask:radial-gradient(circle 9px at 50% 34px,#0000 98%,#000);mask:radial-gradient(circle 9px at 50% 34px,#0000 98%,#000)}
 .c-tag .paper::before{content:"";position:absolute;left:50%;top:34px;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;box-shadow:0 0 0 1px #c8ae8599;pointer-events:none}
+/* Pita dan charm label hanya berayun selama kartu ini aktif (tidak selagi tertumpuk di belakang atau tersingkir), dan tidak
+   di mode halus. Ayunan dimulai seperempat putaran (posisi tegak) supaya tidak melompat saat kartunya menjadi aktif. */
 .tie{position:absolute;left:50%;top:-58px;width:132px;margin-left:-66px;z-index:2;pointer-events:none;transform-origin:50% 98%}
-.js .tie{animation:sway 5.6s ease-in-out infinite}
+.js:not(.soft) .card.on .tie{animation:sway 5.6s ease-in-out -1.4s infinite}
 @keyframes sway{0%,100%{transform:rotate(2.4deg)}50%{transform:rotate(-2.4deg)}}
 .tag-charm{position:absolute;left:calc(50% + 1px);top:-6px;width:24px;height:44px;z-index:3;pointer-events:none;transform-origin:50% 0}
-.js .tag-charm{animation:swing 3.9s ease-in-out -1.3s infinite}
+.js:not(.soft) .card.on .tag-charm{animation:swing 3.9s ease-in-out -.975s infinite}
 .c-tag .form{width:100%;text-align:left}
 .c-tag .btn{align-self:stretch}
-.to-wishes{border:0;border-bottom:1px solid #3b322b66;background:none;padding:0;margin-top:14px;cursor:pointer}
+/* Padding atas 8 px untuk area sentuh 44 px (lihat .link), diimbangi margin atas. */
+.to-wishes{border:0;border-bottom:1px solid #3b322b66;background:none;padding:8px 0 0;margin-top:6px;cursor:pointer}
 
 /* 7 · Doa tamu: lembar buku ucapan dengan garis tepi ganda, ditempel selotip kertas (washi) di atasnya */
 .c-book .paper{--p1:#fbf8f2;--p2:#f4eee3;padding:36px 22px 26px 36px}
@@ -441,14 +451,15 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 /* 8 · Tanda Kasih: kartu sisipan dengan sudut terlipat (setinggi kartu lain, supaya kartu di belakangnya tidak mengintip) */
 .c-gift .paper{--p1:#ebe2d4;--p2:#e2d7c6;clip-path:polygon(0 0,calc(100% - 38px) 0,100% 38px,100% 100%,0 100%);padding:30px 22px}
 .fold{position:absolute;right:0;top:0;width:38px;height:38px;z-index:1;background:linear-gradient(225deg,transparent 50%,#cfc2ae 50%,#f1e9dc 100%);filter:drop-shadow(-2px 2px 2px #3b322b33);pointer-events:none}
-.acct{width:100%;margin-top:14px;padding:14px 16px;background:#fbf8f2b3;box-shadow:inset 0 0 0 1px #9a8a7666;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px}
+.acct{width:100%;margin-top:14px;padding:12px 16px;background:#fbf8f2b3;box-shadow:inset 0 0 0 1px #9a8a7666;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px}
 /* Tombol Salin di baris label, supaya nomor mendapat lebar penuh dan tidak patah baris. */
 .acct small{grid-row:1;align-self:center;font:11px/1.4 var(--f-cap);letter-spacing:var(--ls-2);text-transform:uppercase;color:var(--ink-2)}
 .acct .copy{grid-column:2;grid-row:1}
 .acct b,.acct span{grid-column:1/-1}
 .acct b{font:400 clamp(18px,6.6cqw,22px)/1.2 var(--f-cap);letter-spacing:.08em;color:var(--ink);white-space:nowrap}
 .acct span{font:italic 15px/1.4 var(--f-serif);color:var(--ink-2)}
-.copy{min-height:40px;padding:6px 14px;border:1px solid #3b322b80;background:transparent;border-radius:2px;font:11px/1 var(--f-cap);letter-spacing:var(--ls-1);text-transform:uppercase;color:var(--ink);cursor:pointer;transition:background-color .2s,border-color .2s}
+/* 44 px (area sentuh); padding atas-bawah .acct 2 px lebih tipis, jadi kotak rekening tetap setinggi semula. */
+.copy{min-height:44px;padding:6px 14px;border:1px solid #3b322b80;background:transparent;border-radius:2px;font:11px/1 var(--f-cap);letter-spacing:var(--ls-1);text-transform:uppercase;color:var(--ink);cursor:pointer;transition:background-color .2s,border-color .2s}
 .acct.addr3 b{font:500 17px/1.35 var(--f-serif);letter-spacing:0;white-space:normal}
 
 /* 9 · Penutup: kartu catatan dengan tepi bawah kertas buatan tangan (deckle) */
@@ -466,19 +477,21 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 .nav-row{display:flex;align-items:center;justify-content:space-between;width:min(100%,460px)}
 .nav-btn{width:44px;height:44px;border-radius:50%;border:1px solid #9a8a7699;background:#f6f1e9d9;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:opacity .2s,background-color .2s,border-color .2s}
 .nav-btn svg{width:18px;height:18px}
-.nav-btn:disabled{opacity:.35;cursor:default}
+/* aria-disabled, bukan disabled: tombol yang dinonaktifkan saat difokus melepas fokusnya ke <body> (lihat go). */
+.nav-btn[aria-disabled="true"]{opacity:.35;cursor:default}
 .count{margin:0;text-align:center;line-height:1.2}
 .count b{display:block;font:11px/1.4 var(--f-cap);letter-spacing:var(--ls-2);color:var(--ink-2)}
 .count span{font:italic 17px/1.3 var(--f-serif);color:var(--ink)}
-/* Deretan tab memudar di tepi yang masih bisa digeser (--fl/--fr diatur JS). */
-.tabs{display:flex;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:2px 4px;scroll-behavior:smooth;
+/* Deretan tab memudar di tepi yang masih bisa digeser (--fl/--fr diatur JS). Tab setinggi 44 px (area sentuh) tanpa menambah
+   tinggi navigasi: deretannya tanpa padding atas-bawah dan bermargin negatif, jadi tulisan tab tetap di tempatnya. */
+.tabs{display:flex;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:0 4px;margin:-4px 0;scroll-behavior:smooth;
   -webkit-mask:linear-gradient(90deg,#0000,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),#0000);mask:linear-gradient(90deg,#0000,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),#0000)}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;border:0;background:none;padding:6px 9px;min-height:32px;font:11px/1 var(--f-cap);letter-spacing:var(--ls-1);text-transform:uppercase;color:var(--ink-2);cursor:pointer;position:relative;white-space:nowrap;transition:color .2s}
+.tab{flex:none;border:0;background:none;padding:6px 9px;min-height:44px;font:11px/1 var(--f-cap);letter-spacing:var(--ls-1);text-transform:uppercase;color:var(--ink-2);cursor:pointer;position:relative;white-space:nowrap;transition:color .2s}
 /* Cincin fokus digambar di dalam tab: deretan tab menggulir (overflow), cincin di luar tab terpotong atas-bawah. */
 .tab:focus-visible{outline-offset:-2px}
 .tab[aria-selected="true"]{color:var(--ink)}
-.tab[aria-selected="true"]::after{content:"";position:absolute;left:9px;right:9px;bottom:2px;height:1px;background:var(--ink)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:9px;right:9px;bottom:8px;height:1px;background:var(--ink)}
 
 /* ---------- Lightbox ---------- */
 .lb{position:fixed;inset:0;z-index:20;background:#2a221dec;display:grid;place-items:center;touch-action:none}
@@ -507,7 +520,7 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
   .copy:hover{border-color:var(--ink)}
   .link:hover{border-bottom-color:var(--ink)}
   .tab:hover{color:var(--ink)}
-  .nav-btn:not(:disabled):hover,.music:hover{background:var(--ivory-2);border-color:var(--ink-2)}
+  .nav-btn:not([aria-disabled="true"]):hover,.music:hover{background:var(--ivory-2);border-color:var(--ink-2)}
   .band:hover .band-tap{color:var(--ink)}
   .opt:hover i{border-color:var(--ink)}
   .lb button:hover{background:#f6f1e940}
@@ -520,6 +533,8 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 @media (max-height:700px){
   .deck-wrap{grid-template-rows:44px minmax(0,1fr) auto}
   .deck-nav{padding-top:2px;gap:2px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  /* Jarak ke tombol kartu di atasnya hanya 2px: area sentuh tab tidak boleh menutupi tombol itu. */
+  .tabs{margin:-2px 0 -6px}
   .paper{padding:26px 20px 22px}
   .title{font-size:clamp(26px,calc((var(--cw) - 40px) * .084),34px)}
   .rule{height:18px;margin:8px auto}
@@ -540,7 +555,7 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
   .ev{margin-top:8px}
   .ev h3{font-size:30px}
   .ev .time,.ev .venue{margin-top:2px}
-  .ev .link{margin-top:2px}
+  .ev .link{margin-top:-6px}
   .ev-sep{height:16px;margin-top:4px}
   .c-details .btn{margin-top:10px}
   .pair{margin-top:12px}
@@ -548,14 +563,17 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
   .pname{margin-top:8px;font-size:36px}
   .c-prints .paper{padding:40px 16px 18px}
   .prints{margin-top:12px}
-  .c-reply .paper{padding:22px 20px 20px 32px}
-  .form{gap:8px;margin-top:10px}
-  .opt{min-height:36px}
+  /* Isian dan pilihan kini setinggi 44 px (area sentuh); jarak di sekitarnya dirapatkan supaya kartu balasan tetap muat
+     tanpa digulir di layar 360×640. */
+  .c-reply .paper{padding:20px 20px 18px 32px}
+  .form{gap:4px;margin-top:10px}
+  .opts{gap:0}
+  .opts legend{margin-bottom:2px}
   .c-tag .paper{padding-top:62px}
   .field textarea{height:70px}
   .c-gift .paper{padding:24px 20px}
   .acct{margin-top:8px;padding:10px 14px}
-  .copy{min-height:32px;padding:4px 12px}
+  .copy{padding:4px 12px}
   .c-note .paper{padding-bottom:30px}
   .c-note .closing{line-height:1.5}
   .c-note .kicker{margin-top:14px}
@@ -575,11 +593,12 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
   .decor.ribbon{width:520px;right:2vw;bottom:2vh}
 }
 /* Mode halus (kelas .soft di <html>, dipasang skrip): perangkat meminta gerak dikurangi dan URL tidak memakai ?motion=full.
-   Animasi kecil tetap berjalan seperti mode penuh (kilau & denyut segel, segel retak, ayunan charm dan pita, isi kartu yang
+   Animasi kecil tetap berjalan seperti mode penuh (kilau & denyut segel, segel retak, ayunan charm vellum, isi kartu yang
    naik pendek, vellum yang memudar, blur ke tajam). Gerak besar diganti pudar atau geser pendek (paling jauh 24px): amplop
    mendarat lebih dekat, tutup amplop berganti lewat pudar alih-alih berputar 3D, kartu hanya terangkat sedikit dari amplop,
    amplop tidak jatuh saat ditinggalkan, vellum/pita/charm hanya bergeser sedikit sambil memudar, dan deretan tab berpindah
-   tanpa gulir halus. Kemiringan kartu, kipas kartu, dan perpindahan antarkartu diatur di skrip (SOFT). */
+   tanpa gulir halus. Kemiringan kartu, kipas kartu, dan perpindahan antarkartu diatur di skrip (SOFT). Pita dan charm label
+   di kartu Ucapan diam (lihat .tie). */
 .soft .env{animation-name:land-soft}
 @keyframes land-soft{from{opacity:0;transform:translateY(-12px) rotate(-1.5deg)}}
 /* Tutup amplop memudar, berbalik seketika saat tidak terlihat (transform berganti tanpa transisi di detik ke-.4),
@@ -927,11 +946,13 @@ const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const EVENT = {"bride":{"name":"Laras","fullName":"Larasati Pramesti","parents":"Putri dari Bapak Wiryo Hadi & Ibu Sekar Arum","instagram":"laras.contoh"},"groom":{"name":"Bima","fullName":"Bima Arya Nugraha","parents":"Putra dari Bapak Arif Hidayat & Ibu Siti Aminah","instagram":"bima.contoh"},"events":{"akad":{"startsAt":"2027-12-12T09:00:00+08:00","endsAt":"2027-12-12T10:30:00+08:00","timezone":"Asia/Makassar","venue":"Rumah Keluarga Mempelai Wanita","address":"Jl. Contoh Raya No. 1, Denpasar, Bali","lat":-8.65,"lng":115.2167},"resepsi":{"startsAt":"2027-12-12T19:00:00+08:00","timezone":"Asia/Makassar","endsAt":"2027-12-12T21:30:00+08:00","venue":"Gedung Serbaguna Contoh","address":"Jl. Contoh Kedua No. 2, Denpasar, Bali","lat":-8.66,"lng":115.21}}};
 // Nama tamu dari ?to=Nama: spasi di ujung dibuang. Lebih dari 60 karakter: dipotong di batas kata terakhir lalu diberi
 // "…" (hasil ≤ 60 karakter); bila tidak ada spasi setelah karakter ke-30, dipotong keras di 59 karakter.
+// Dihitung per karakter (code point), bukan per unit UTF-16: emoji tidak terbelah menjadi "�".
 const GUEST_RAW = (Q.get("to") || "").trim();
 const GUEST = (() => {
-  if (GUEST_RAW.length <= 60) return GUEST_RAW;
-  const sp = GUEST_RAW.slice(0, 60).search(/\s\S*$/);
-  return GUEST_RAW.slice(0, sp >= 30 ? sp : 59).replace(/[\s.,;:!?&+\/\-–—(]+$/, "") + "…";
+  const ch = [...GUEST_RAW];
+  if (ch.length <= 60) return GUEST_RAW;
+  const sp = ch.lastIndexOf(" ", 59);
+  return ch.slice(0, sp >= 30 ? sp : 59).join("").replace(/[\s.,;:!?&+\/\-–—(]+$/, "") + "…";
 })();
 const TZ_ABBR = { "Asia/Jakarta": "WIB", "Asia/Makassar": "WITA", "Asia/Jayapura": "WIT" };
 const fmtTime = (iso, tz) => new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(new Date(iso)).replace(":", ".");
@@ -962,7 +983,7 @@ const store = {
 
 if (GUEST) $$(".guest").forEach((n) => (n.textContent = GUEST));
 // Kolom nama di formulir memakai nama utuh (tanpa "…"), sebatas maxlength-nya.
-$$('input[name="nama"]').forEach((i) => (i.value = GUEST_RAW.slice(0, i.maxLength > 0 ? i.maxLength : 80)));
+$$('input[name="nama"]').forEach((i) => (i.value = [...GUEST_RAW].slice(0, i.maxLength > 0 ? i.maxLength : 80).join("")));
 // Satu baris dulu: ukuran huruf diturunkan sampai muat (paling kecil ratio × ukuran asli), baru boleh turun baris.
 function fitLine(el, ratio) {
   if (el.clientWidth < 2) return;
@@ -1165,8 +1186,10 @@ function go(i, { focusTab = false, dx = 0 } = {}) {
     t.setAttribute("aria-selected", String(j === cur));
     t.tabIndex = j === cur ? 0 : -1;
   });
-  $("#prev").disabled = cur === 0;
-  $("#next").disabled = cur === cards.length - 1;
+  // aria-disabled, bukan disabled: Next yang dinonaktifkan di kartu 9 (Prev di kartu 1) saat difokus melepas fokusnya
+  // ke <body>. Tombolnya tetap bisa difokus; ketukannya diabaikan (lihat pemasang klik di bawah).
+  $("#prev").setAttribute("aria-disabled", String(cur === 0));
+  $("#next").setAttribute("aria-disabled", String(cur === cards.length - 1));
   $("#countNum").textContent = `${String(cur + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
   $("#countName").textContent = NAMES[cur];
   const strip = $("#tabs"), tab = tabs[cur];
@@ -1179,8 +1202,8 @@ function go(i, { focusTab = false, dx = 0 } = {}) {
     enter(cards[cur], from);
   }
 }
-$("#prev").addEventListener("click", () => go(cur - 1));
-$("#next").addEventListener("click", () => go(cur + 1));
+$("#prev").addEventListener("click", () => { if (cur > 0) go(cur - 1); });
+$("#next").addEventListener("click", () => { if (cur < cards.length - 1) go(cur + 1); });
 $("#again").addEventListener("click", () => go(0));
 tabs.forEach((t, j) => t.addEventListener("click", () => go(j)));
 // Tepi deretan tab memudar selama masih ada tab tersembunyi di sisi itu.
@@ -1196,9 +1219,11 @@ tabs.forEach((t, j) => t.addEventListener("click", () => go(j)));
   strip.addEventListener("scroll", edge, { passive: true });
   new ResizeObserver(edge).observe(strip);
 }
-// Panah kiri/kanan (dan Home/End di daftar tab) memindah kartu, kecuali saat mengetik di formulir.
+// Panah kiri/kanan (dan Home/End di daftar tab) memindah kartu, kecuali saat mengetik di formulir. Dengan tombol pengubah
+// (Alt+Panah kiri = Kembali di browser, dll.) tombolnya dibiarkan untuk browser.
 document.addEventListener("keydown", (e) => {
   if (!document.body.classList.contains("opened") || !$("#lb").hidden) return;
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   if (e.target.closest("input, textarea, select")) return;
   const onTab = e.target.matches('[role="tab"]');
   if (e.key === "ArrowRight") go(cur + 1, { focusTab: onTab });
@@ -1395,7 +1420,7 @@ $$(".print").forEach((b, i) => {
   b.setAttribute("aria-label", `Perbesar foto: ${PHOTOS[i].cap}`);
 });
 {
-  const lb = $("#lb"), img = $("#lbImg");
+  const lb = $("#lb"), img = $("#lbImg"), scene = $("#scene");
   let at = 0, opener = null;
   const show = (i) => {
     at = (i + PHOTOS.length) % PHOTOS.length;
@@ -1403,8 +1428,10 @@ $$(".print").forEach((b, i) => {
     img.alt = PHOTOS[at].alt;
     $("#lbCap").textContent = PHOTOS[at].cap;
   };
-  const open = (i, from) => { opener = from; show(i); lb.hidden = false; if (!lbHist) { history.pushState({ lb: 1 }, ""); lbHist = true; } $("#lbX").focus(); };
-  const close = () => { lb.hidden = true; img.removeAttribute("src"); opener?.focus(); if (lbHist) { lbHist = false; history.back(); } };
+  // Selama foto terbuka, semua di belakangnya (.scene: kepala, kartu, navigasi) inert: tidak bisa difokus atau diketuk dan
+  // tidak dibaca pembaca layar. Dilepas sebelum fokus kembali ke foto yang tadi diketuk.
+  const open = (i, from) => { opener = from; show(i); lb.hidden = false; scene.inert = true; if (!lbHist) { history.pushState({ lb: 1 }, ""); lbHist = true; } $("#lbX").focus(); };
+  const close = () => { lb.hidden = true; scene.inert = false; img.removeAttribute("src"); opener?.focus(); if (lbHist) { lbHist = false; history.back(); } };
   // Tombol Back (Android/browser) menutup foto dulu, bukan meninggalkan undangan.
   let lbHist = false;
   addEventListener("popstate", () => { if (lbHist) { lbHist = false; close(); } });
@@ -1497,6 +1524,8 @@ function showReply(r) {
   const form = $("#rsvp"), err = $(".err", form);
   const sync = () => ($("#paxField").hidden = form.hadir.value === "Tidak hadir");
   form.addEventListener("change", sync);
+  // Pesan galat hilang begitu tamu memperbaiki isiannya.
+  for (const ev of ["input", "change"]) form.addEventListener(ev, () => { err.hidden = true; });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const nama = form.nama.value.trim(), hadir = form.hadir.value;
@@ -1533,10 +1562,11 @@ function showReply(r) {
   showReply(store.get("rsvp", null));
   // Undangan klien: kartu balasan ditutup mulai tengah malam sesudah tanggal acara terakhir, menurut zona waktu acara itu
   // (data contoh: 13 Desember 2027 pukul 00.00 WITA), atau begitu server menolaknya (rsvp_ditutup). Demo tidak pernah ditutup.
-  // Semua isian dinonaktifkan dan "Ubah jawaban" disembunyikan; balasan yang sudah terkirim tetap tampil.
+  // Semua isian dinonaktifkan dan diredupkan, "Ubah jawaban" disembunyikan; balasan yang sudah terkirim tetap tampil.
   const closeReply = () => {
     const had = form.contains(document.activeElement);
     for (const el of form.elements) el.disabled = true;
+    form.classList.add("closed");
     $("#replyEdit").hidden = true;
     $("#rsvpClosed").hidden = false;
     if (had) $("#rsvpClosed").focus();
