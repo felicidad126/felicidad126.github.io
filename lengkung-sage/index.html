@@ -101,7 +101,7 @@ svg.sprig{width:100%;height:100%;display:block}
 .form .pill{align-self:stretch;margin-top:auto;padding:calc(14*var(--s))}
 .wish{border-top:1px solid #c2a87855;padding:calc(14*var(--s)) 0}
 .wish b{font-family:"f-lora";font-size:1.05em}
-.wish:focus,.wcount:focus,.done:focus,.form .note:focus{outline:none}
+.wish:focus,.wcount:focus,.done:focus,.form .note:focus,[role="heading"]:focus{outline:none}
 .more{display:flex;width:max-content;margin:calc(14*var(--s)) auto 0}
 .retry{margin-bottom:calc(12*var(--s))}
 .wish small{color:var(--muted);display:block;font-size:max(var(--min-label,0px),calc(11*var(--s)));margin-top:calc(4*var(--s))}
@@ -128,6 +128,8 @@ svg.sprig{width:100%;height:100%;display:block}
 .toast{position:fixed;left:50%;bottom:90px;z-index:70;width:max-content;max-width:calc(100vw - 32px);transform:translate(-50%,20px);opacity:0;padding:11px 18px;border-radius:999px;background:var(--forest);color:var(--cream);font:500 max(14px,calc(14*var(--u)))/1.3 "f-inter",system-ui,sans-serif;box-shadow:0 10px 30px #3e4a3d55;transition:opacity .3s,transform .3s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .btn{display:flex;align-items:center;justify-content:center;border-radius:999px;border:0;cursor:pointer;text-decoration:none}
+/* Area sentuh paling sedikit 44px: tombol dan isian dipertinggi (isinya tetap di tengah), ukuran huruf tidak berubah. */
+.pill,.btn,.open-btn,.form input,.form select{min-height:44px}
 .pill:focus-visible,.btn:focus-visible,.open-btn:focus-visible,.music-btn:focus-visible,.lb button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 /* Tombol ada di dalam sampul, tepat di bawah nama tamu (posisinya diatur layoutCover). */
 .open-btn{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--btn-y,822)*var(--s));font-size:clamp(13px,calc(14*var(--s)),16px)!important;padding:calc(14*var(--s)) calc(30*var(--s));border-radius:999px;border:0;cursor:pointer;display:inline-flex;gap:calc(8*var(--s));align-items:center;white-space:nowrap;box-shadow:0 calc(8*var(--s)) calc(24*var(--s)) #3e4a3d40;z-index:5}
@@ -656,6 +658,37 @@ zoomables.forEach((n, i) => {
 });
 window.__lightbox = Lightbox;
 
+// Cover gate
+// Dibuat sebelum RSVP dan ucapan: galat di kode sesudahnya (mis. data tersimpan yang rusak) tidak menahan tamu di sampul.
+const cover = DOC.cover;
+const coverNode = document.getElementById(`s-${cover.sectionId}`);
+canvas.style.setProperty("--cover-bg", DOC.sections[cover.sectionId].backgroundColor);
+// Setelah dibuka, fokus pindah ke judul pertama undangan (nama mempelai), bukan jatuh ke <body> saat tombolnya
+// disembunyikan; pembaca layar membacakan undangan dari sana.
+const firstHeading = canvas.querySelector('[role="heading"]');
+if (firstHeading) firstHeading.tabIndex = -1;
+const open = document.createElement("button");
+open.className = "open-btn";
+open.style.cssText = textStyle(cover.buttonStyle) + `background:${cover.buttonFill};font-weight:600;`;
+open.innerHTML = `<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>${esc(cover.buttonLabel)}`;
+open.onclick = () => {
+  const reveal = () => {
+    document.body.classList.remove("locked");
+    open.classList.add("gone");
+    coverNode.nextElementSibling?.scrollIntoView({ behavior: SOFT ? "auto" : "smooth" });
+    firstHeading?.focus({ preventScroll: true });
+  };
+  // Mode halus: tanpa gulir halus satu layar; sampul memudar ke isi (lihat ::view-transition dan .soft-open di CSS).
+  if (!SOFT) reveal();
+  else if (document.startViewTransition) document.startViewTransition(reveal).ready.catch(() => {});
+  else { reveal(); canvas.parentNode.classList.add("soft-open"); }
+  if (DOC.music) {
+    musicBtn.classList.add("show");
+    if (DOC.music.autoplayOnOpen) toggleMusic(true);
+  }
+};
+coverNode.appendChild(open);
+
 // RSVP, ucapan, dan salin nomor. Demo: data tersimpan di perangkat ini saja. Undangan klien
 // (<meta name="acara">): RSVP dan ucapan dikirim ke server lewat /acara.js.
 // Undangan klien (<meta name="acara">) tetapi /acara.js gagal dimuat: jangan diam-diam jatuh ke mode demo.
@@ -797,6 +830,11 @@ const WISH_SEED = [
   { name: "Dimas", msg: "Bahagia selalu untuk kalian berdua. Sampai jumpa di hari bahagia!", at: Date.now() - 26 * 3600e3 },
 ];
 const ago = (t) => { const m = Math.floor((Date.now() - t) / 60000); return m < 1 ? "Baru saja" : m < 60 ? `${m} menit lalu` : m < 1440 ? `${Math.floor(m / 60)} jam lalu` : m < 2880 ? "Kemarin" : `${Math.floor(m / 1440)} hari lalu`; };
+// Ucapan demo yang tersimpan di perangkat. Isi yang rusak (bukan daftar, atau ucapan tanpa nama, isi, atau waktu) dilewati.
+const localWishes = () => {
+  const list = store.get("sage-wishes", []);
+  return Array.isArray(list) ? list.filter((w) => typeof w?.name === "string" && typeof w.msg === "string" && Number.isFinite(w.at)) : [];
+};
 for (const form of document.querySelectorAll("form[data-greet]")) {
   const box = form.closest(".greet"), err = form.querySelector(".err"), more = box.querySelector(".more");
   const count = box.querySelector(".wcount"), retry = box.querySelector(".retry");
@@ -819,7 +857,7 @@ for (const form of document.querySelectorAll("form[data-greet]")) {
     if (w) { w.tabIndex = -1; w.focus({ preventScroll: true }); }
   });
   const render = () => {
-    const all = ACARA.aktif ? ACARA.ucapan : [...store.get("sage-wishes", []), ...WISH_SEED];
+    const all = ACARA.aktif ? ACARA.ucapan : [...localWishes(), ...WISH_SEED];
     count.textContent = failed ? "Ucapan belum bisa dimuat." : `${ACARA.aktif ? ACARA.jumlahUcapan : all.length} ucapan`;
     retry.hidden = !failed;
     more.hidden = all.length <= shown && !(ACARA.aktif && ACARA.adaLagi);
@@ -860,7 +898,7 @@ for (const form of document.querySelectorAll("form[data-greet]")) {
       try { await ACARA.kirimUcapan({ nama: name, pesan: msg }, form); }
       catch (e) { err.textContent = e.message; err.hidden = false; return; }
       finally { setBusy(form, false); if (focused) btn.focus(); }
-    } else store.set("sage-wishes", [{ name, msg, at: Date.now() }, ...store.get("sage-wishes", [])].slice(0, 30));
+    } else store.set("sage-wishes", [{ name, msg, at: Date.now() }, ...localWishes()].slice(0, 30));
     form.elements.msg.value = "";
     render();
     relayout();
@@ -874,31 +912,6 @@ for (const b of document.querySelectorAll("[data-copy]")) b.addEventListener("cl
   catch { const t = document.createElement("textarea"); t.value = b.dataset.copy; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch {} t.remove(); }
   toast("Tersalin");
 });
-
-// Cover gate
-const cover = DOC.cover;
-const coverNode = document.getElementById(`s-${cover.sectionId}`);
-canvas.style.setProperty("--cover-bg", DOC.sections[cover.sectionId].backgroundColor);
-const open = document.createElement("button");
-open.className = "open-btn";
-open.style.cssText = textStyle(cover.buttonStyle) + `background:${cover.buttonFill};font-weight:600;`;
-open.innerHTML = `<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>${esc(cover.buttonLabel)}`;
-open.onclick = () => {
-  const reveal = () => {
-    document.body.classList.remove("locked");
-    open.classList.add("gone");
-    coverNode.nextElementSibling?.scrollIntoView({ behavior: SOFT ? "auto" : "smooth" });
-  };
-  // Mode halus: tanpa gulir halus satu layar; sampul memudar ke isi (lihat ::view-transition dan .soft-open di CSS).
-  if (!SOFT) reveal();
-  else if (document.startViewTransition) document.startViewTransition(reveal).ready.catch(() => {});
-  else { reveal(); canvas.parentNode.classList.add("soft-open"); }
-  if (DOC.music) {
-    musicBtn.classList.add("show");
-    if (DOC.music.autoplayOnOpen) toggleMusic(true);
-  }
-};
-coverNode.appendChild(open);
 
 /*
  * Tata letak sampul: tombol tepat di bawah nama tamu. Bila sampul lebih tinggi dari layar, lengkung,
