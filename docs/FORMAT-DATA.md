@@ -79,13 +79,13 @@ Atribut pengikat hanya dibaca portal dan dibuang dari halaman klien. Di demo, at
 |---|---|
 | `data-isi="bride.fullName"` | Ganti teks elemen. Bisa juga templat: `data-isi="a.n. {gifts.accounts.0.holder}"`. Bila elemen punya anak elemen (ikon, `<br>`, `<span>`), hanya teks langsung pertamanya yang diganti |
 | `data-isi-attr='{"href":"{events.akad.mapsUrl}"}'` | Ganti atribut (JSON, nilainya templat) |
-| `data-isi-foto="gallery.0"` | Ganti foto di `src`, `srcset`, `content` (og:image), atau `href`, beserta `alt` (bila tidak kosong) dan titik fokus. Dengan cadangan, `data-isi-foto="gallery.4 \| cover"`, yang dipakai foto pertama yang ada |
+| `data-isi-foto="gallery.0"` | Ganti foto di `src`, `srcset`, `content` (og:image), atau `href`, beserta `alt` (bila tidak kosong) dan titik fokus. Dengan cadangan, `data-isi-foto="gallery.4 \| cover"`, yang dipakai foto pertama yang ada. Di dalam `<picture>`, `<source>` WebP diberi `data-isi-foto` yang sama dengan `<img>`-nya |
 | `data-isi-tampil="sections.story"` | Hapus elemen bila nilainya kosong atau false. Untuk slot daftar: `data-isi-tampil="gallery.5"`. Kebalikan: `"!demo"` |
 | `data-isi-salam="judul"` | Teks salam: `judul`, `sub`, `pembuka`, `penutup` |
 
 Aturan:
 
-- **Slot tetap.** Daftar (galeri, kisah, rekening) ditandai per butir dengan indeks, misalnya `gallery.3`. Bila data klien lebih sedikit, butir yang kosong dihapus. Bila tema menampilkan foto galeri dengan urutan berbeda dari data contoh, indeksnya mengikuti foto yang tampil (Biru Kabut menampilkan `galeri-6` di posisi keempat, jadi elemen itu bertanda `gallery.5`).
+- **Slot tetap.** Daftar (galeri, kisah, rekening) ditandai per butir dengan indeks, misalnya `gallery.3`. Bila data klien lebih sedikit, butir yang kosong dihapus. Bila tema menampilkan foto galeri dengan urutan berbeda dari data contoh, indeksnya mengikuti foto yang tampil (Biru Kabut menampilkan `galeri-6` di posisi keempat, jadi elemen itu bertanda `gallery.5`). Susunan galeri harus tetap utuh dengan foto yang lebih sedikit: Biru Kabut memilih susunan petaknya menurut jumlah foto (1–6, lewat `:has()`), jadi tidak ada sel kosong; satu foto di layar lebar menjadi satu petak di tengah.
 - **Foto tema selalu dari `foto/`.** Pengisi mengenali foto lewat jalur `foto/`, `foto/hd/`, `foto/webp/`. Foto hiasan (latar RSVP, penutup) diikat ke salah satu foto galeri dengan cadangan sampul (`gallery.4 | cover`), supaya undangan tetap bisa terbit walau galeri klien lebih sedikit. Bagian galerinya sendiri bertanda `data-isi-tampil="gallery"`, jadi hilang bila tidak ada foto sama sekali.
 - **Orang tua tidak lengkap.** Penyambung "& Ibu …" dibungkus dua `data-isi-tampil` bersarang (`bride.father`, lalu `bride.mother`), jadi hanya tampil bila ayah dan ibu sama-sama ada. `childOfFather`, `parents`, dan `family` sudah menyesuaikan sendiri bila salah satunya kosong.
 - **Skrip tema membaca `EVENT`**, bukan teks di halaman, dan tidak boleh menulis data contoh secara langsung. Contoh yang sudah diganti di Biru Kabut: zona waktu di tautan kalender, tanggal di pesan RSVP, jalur foto HD di lightbox.
@@ -112,11 +112,11 @@ Uji ini membuka tema di Chromium (Playwright) dan memeriksa lima hal:
 
 1. **Demo:** demo terbuka tanpa galat, dan blok `data-undangan` sama dengan `normalisasi(contoh-data.json)`.
 2. **Identik:** diisi data contoh, teks dan atribut halaman tidak berubah.
-3. **Bersih:** diisi data uji (Nadia & Raka, salam Kristiani, WIB, 2 momen kisah, 1 rekening), tidak tersisa satu pun data contoh di luar skrip.
-4. **Tampil:** hasilnya terbuka tanpa galat, nama dan tanggal baru terlihat, foto termuat, tautan kalender memakai data baru, dan contoh ucapan tidak memakai ungkapan islami.
-5. **Batas:** galeri 4, 3, dan 0 foto tetap bisa diterbitkan dan terbuka tanpa galat; tanpa ibu atau tanpa ayah tidak menyisakan "&"; tautan peta `javascript:`, titik fokus berisi CSS lain, dan nama berkas berisi jalur ditolak.
+3. **Bersih:** diisi data uji (Nadia & Raka, salam Kristiani, WIB, 2 momen kisah, 1 rekening), tidak tersisa satu pun data contoh di luar skrip, dan setiap `<source>` WebP menunjuk foto yang sama dengan `<img>`-nya.
+4. **Tampil:** hasilnya terbuka tanpa galat, nama dan tanggal baru terlihat, foto termuat, tautan kalender memakai data baru, contoh ucapan tidak memakai ungkapan islami, dan sesudah sampul dibuka ada tepat satu h1 berisi nama mempelai baru.
+5. **Batas:** galeri 0 sampai 6 foto tetap bisa diterbitkan dan terbuka tanpa galat, dan di lebar 390 dan 1280 setiap sel grid galeri terisi dan setiap petak ada di dalam kotak galeri; tanpa ibu atau tanpa ayah tidak menyisakan "&"; tautan peta `javascript:`, titik fokus berisi CSS lain, dan nama berkas berisi jalur ditolak.
 
-Hasil isian ditulis ke `uji-keluaran/` (diabaikan git), jadi bisa dibuka langsung di browser.
+Hasil isian ditulis ke `uji-keluaran/` (diabaikan git), jadi bisa dibuka langsung di browser. Dengan `--foto`, tangkapan layar sampul, halaman, dan galeri 1–6 foto disimpan ke folder itu.
 
 ## Status tema
 

@@ -141,7 +141,7 @@ html.motion .rv.in{opacity:1;transform:none}
 html.soft-motion .rv{transform:translateY(18px)}
 /* Foto "menjadi fokus": kabur ke tajam sekali saja ketika pertama terlihat. */
 html.motion .focus{opacity:0;transform:scale(1.08);filter:blur(14px);transition:opacity 1s ease,transform 1.8s var(--ease),filter 1.4s ease}
-html.motion .in > .focus{opacity:1;transform:none;filter:none}
+html.motion .in > .focus,html.motion .in > picture > .focus{opacity:1;transform:none;filter:none}
 /* Mode halus: tetap kabur ke tajam, tetapi tanpa zoom (sebagian foto, seperti galeri, selebar layar). */
 html.soft-motion .focus{transform:none}
 /* Foto latar bab: muncul dari kabut sambil mengecil pelan. */
@@ -317,6 +317,21 @@ html.motion .portrait.in .ring .st{stroke-dashoffset:0}
 .galeri{background:linear-gradient(var(--mist),var(--paper))}
 .grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:clamp(150px,42vw,230px);gap:12px;grid-template-areas:"a b" "a c" "e e" "d f"}
 @media (min-width:900px){.grid{grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:16px;grid-template-areas:"a b c d" "a e e f"}}
+/* Galeri klien yang kurang dari 6 foto: pengisi menghapus petak dari belakang (gallery.5 = e, lalu f, d, c, b), jadi
+   susunannya dipilih menurut jumlah petak, tetap dengan petak tinggi dan lebar, tanpa sel atau baris kosong.
+   Satu foto di layar lebar menjadi satu petak di tengah. Browser tanpa :has() tetap memakai susunan 6 foto. */
+.grid:has(> .gi:nth-child(5):last-child){grid-template-areas:"a b" "a c" "d f"}
+.grid:has(> .gi:nth-child(4):last-child){grid-template-areas:"a b" "a c" "d d"}
+.grid:has(> .gi:nth-child(3):last-child){grid-template-areas:"a b" "a c"}
+.grid:has(> .gi:nth-child(2):last-child){grid-template-areas:"a b" "a b"}
+.grid:has(> .gi:only-child){grid-template-areas:"a a" "a a"}
+@media (min-width:900px){
+  .grid:has(> .gi:nth-child(5):last-child){grid-template-areas:"a b c d" "a f f d"}
+  .grid:has(> .gi:nth-child(4):last-child){grid-template-areas:"a b b c" "a d d c"}
+  .grid:has(> .gi:nth-child(3):last-child){grid-template-areas:"a b b c" "a b b c"}
+  .grid:has(> .gi:nth-child(2):last-child){grid-template-areas:"a a b b" "a a b b"}
+  .grid:has(> .gi:only-child){grid-template-columns:1fr;max-width:calc(50% - 8px);margin:0 auto;grid-template-areas:"a" "a"}
+}
 .gi{position:relative;display:block;border:0;padding:0;border-radius:22px;overflow:hidden;cursor:zoom-in;background:var(--haze);box-shadow:0 18px 40px -26px rgba(39,48,58,.5);transition:transform .6s var(--ease),box-shadow .6s;-webkit-tap-highlight-color:transparent}
 .gi img{width:100%;height:100%;object-fit:cover}
 .gi .cap{position:absolute;left:10px;bottom:10px;padding:7px 12px;border-radius:999px;background:rgba(247,248,249,.78);font:500 var(--fs-label)/1 var(--f-t);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
@@ -450,7 +465,8 @@ html.lb-open{overflow:hidden}
 <!-- Sampul -->
 <header class="gate" id="gate" aria-label="Sampul undangan">
   <div class="g-bg">
-    <figure class="g-photo"><img data-isi-foto="cover" src="../foto/cover.jpg" srcset="../foto/cover.jpg 800w, ../foto/hd/cover.jpg 1073w" sizes="(min-width: 900px) 48vw, 100vw" alt="Laras dan Bima berjalan bergandengan tangan di jalan setapak" fetchpriority="high"></figure>
+    <!-- Foto sampul memenuhi layar (object-fit: cover), jadi di HP tegak lebar fotonya mengikuti tinggi layar: 67vh = tinggi × 800/1192. -->
+    <figure class="g-photo"><picture><source type="image/webp" data-isi-foto="cover" srcset="../foto/webp/cover-480.webp 480w, ../foto/webp/cover.webp 800w, ../foto/hd/cover.jpg 1073w" sizes="(min-width: 900px) 48vw, (max-aspect-ratio: 800/1192) 67vh, 100vw"><img data-isi-foto="cover" src="../foto/cover.jpg" srcset="../foto/cover.jpg 800w, ../foto/hd/cover.jpg 1073w" sizes="(min-width: 900px) 48vw, 100vw" alt="Laras dan Bima berjalan bergandengan tangan di jalan setapak" fetchpriority="high"></picture></figure>
     <div class="g-fog" aria-hidden="true"><i class="fog"></i><i class="fog rev"></i><i class="fog"></i></div>
     <span class="sprig g-corner l" data-sprig="divider" aria-hidden="true"></span><span class="sprig g-corner r" data-sprig="divider" aria-hidden="true"></span>
   </div>
@@ -471,6 +487,8 @@ html.lb-open{overflow:hidden}
 </header>
 
 <main id="main" tabindex="-1">
+  <!-- Judul halaman untuk pembaca layar; <h1> di sampul ikut hilang begitu sampul dibuka. -->
+  <h1 class="sr" data-isi="Undangan pernikahan {couple}">Undangan pernikahan Laras &amp; Bima</h1>
   <!-- Salam -->
   <section class="sec intro" aria-labelledby="h-salam">
     <div class="wrap narrow">
@@ -493,7 +511,7 @@ html.lb-open{overflow:hidden}
         <article class="person" aria-labelledby="n-bride">
           <figure class="portrait" data-io>
             <span class="glow" aria-hidden="true"></span>
-            <img class="focus" data-isi-foto="bride.photo" src="../foto/mempelai-wanita.jpg" alt="Laras, mempelai wanita" style="object-position:50% 22%" loading="lazy" decoding="async">
+            <picture><source type="image/webp" data-isi-foto="bride.photo" srcset="../foto/webp/mempelai-wanita-480.webp 480w, ../foto/webp/mempelai-wanita.webp 640w" sizes="(max-width: 378px) 66vw, 250px"><img class="focus" data-isi-foto="bride.photo" src="../foto/mempelai-wanita.jpg" alt="Laras, mempelai wanita" style="object-position:50% 22%" loading="lazy" decoding="async"></picture>
             <svg class="ring" viewBox="0 0 120 150" preserveAspectRatio="none" aria-hidden="true"><ellipse class="st" pathLength="1" cx="60" cy="75" rx="59" ry="74"/><ellipse class="st b" pathLength="1" cx="61.5" cy="74" rx="56" ry="73" transform="rotate(-3 60 75)"/></svg>
             <span class="sprig" data-sprig="small" aria-hidden="true"></span>
           </figure>
@@ -506,7 +524,7 @@ html.lb-open{overflow:hidden}
         <article class="person" aria-labelledby="n-groom">
           <figure class="portrait" data-io>
             <span class="glow" aria-hidden="true"></span>
-            <img class="focus" data-isi-foto="groom.photo" src="../foto/mempelai-pria.jpg" alt="Bima, mempelai pria" style="object-position:50% 24%" loading="lazy" decoding="async">
+            <picture><source type="image/webp" data-isi-foto="groom.photo" srcset="../foto/webp/mempelai-pria-480.webp 480w, ../foto/webp/mempelai-pria.webp 640w" sizes="(max-width: 378px) 66vw, 250px"><img class="focus" data-isi-foto="groom.photo" src="../foto/mempelai-pria.jpg" alt="Bima, mempelai pria" style="object-position:50% 24%" loading="lazy" decoding="async"></picture>
             <svg class="ring" viewBox="0 0 120 150" preserveAspectRatio="none" aria-hidden="true"><ellipse class="st" pathLength="1" cx="60" cy="75" rx="59" ry="74"/><ellipse class="st b" pathLength="1" cx="58.5" cy="74" rx="56" ry="73" transform="rotate(3 60 75)"/></svg>
             <span class="sprig" data-sprig="small" aria-hidden="true"></span>
           </figure>
@@ -531,19 +549,19 @@ html.lb-open{overflow:hidden}
       </header>
       <ol class="moments" data-io>
         <li class="moment" data-isi-tampil="story.0">
-          <figure class="m-ph" data-io><img class="focus" data-isi-foto="story.0.photo" src="../foto/galeri-1.jpg" alt="Laras dan Bima di jalan setapak berpohon kelapa" style="object-position:50% 62%" loading="lazy" decoding="async"></figure>
+          <figure class="m-ph" data-io><picture><source type="image/webp" data-isi-foto="story.0.photo" srcset="../foto/webp/galeri-1.webp"><img class="focus" data-isi-foto="story.0.photo" src="../foto/galeri-1.jpg" alt="Laras dan Bima di jalan setapak berpohon kelapa" style="object-position:50% 62%" loading="lazy" decoding="async"></picture></figure>
           <p class="yr rv" data-isi="story.0.year">2019</p>
           <h3 class="rv" data-isi="story.0.title">Bertemu</h3>
           <p class="txt rv" data-isi="story.0.text">Sebuah acara kampus mempertemukan dua orang yang sama-sama datang terlambat.</p>
         </li>
         <li class="moment" data-isi-tampil="story.1">
-          <figure class="m-ph" data-io><img class="focus" data-isi-foto="story.1.photo" src="../foto/galeri-3.jpg" alt="Laras dan Bima piknik di padang rumput" style="object-position:50% 60%" loading="lazy" decoding="async"></figure>
+          <figure class="m-ph" data-io><picture><source type="image/webp" data-isi-foto="story.1.photo" srcset="../foto/webp/galeri-3.webp"><img class="focus" data-isi-foto="story.1.photo" src="../foto/galeri-3.jpg" alt="Laras dan Bima piknik di padang rumput" style="object-position:50% 60%" loading="lazy" decoding="async"></picture></figure>
           <p class="yr rv" data-isi="story.1.year">2023</p>
           <h3 class="rv" data-isi="story.1.title">Bersama</h3>
           <p class="txt rv" data-isi="story.1.text">Dari obrolan singkat menjadi kebiasaan; dari kebiasaan menjadi rumah.</p>
         </li>
         <li class="moment" data-isi-tampil="story.2">
-          <figure class="m-ph" data-io><img class="focus" data-isi-foto="story.2.photo" src="../foto/galeri-4.jpg" alt="Tangan mempelai dengan cincin pernikahan" style="object-position:50% 45%" loading="lazy" decoding="async"></figure>
+          <figure class="m-ph" data-io><picture><source type="image/webp" data-isi-foto="story.2.photo" srcset="../foto/webp/galeri-4.webp"><img class="focus" data-isi-foto="story.2.photo" src="../foto/galeri-4.jpg" alt="Tangan mempelai dengan cincin pernikahan" style="object-position:50% 45%" loading="lazy" decoding="async"></picture></figure>
           <p class="yr rv" data-isi="story.2.year">2026</p>
           <h3 class="rv" data-isi="story.2.title">Selamanya</h3>
           <p class="txt rv" data-isi="story.2.text">Lamaran sederhana di hadapan keluarga, lalu kami memilih satu tanggal.</p>
@@ -604,12 +622,12 @@ html.lb-open{overflow:hidden}
         <h2 class="h2 rv" id="h-gal" style="--d:.1">Momen yang Kami Simpan</h2>
       </header>
       <div class="grid">
-        <button class="gi" style="grid-area:a" type="button" data-io data-isi-tampil="gallery.0" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.0.alt}"}' aria-label="Perbesar foto: Laras dan Bima di jalan setapak berpohon kelapa"><img class="focus" data-isi-foto="gallery.0" src="../foto/galeri-1.jpg" alt="" style="object-position:50% 70%" loading="lazy" decoding="async"><span class="cap" aria-hidden="true" data-isi-tampil="gallery.0.caption" data-isi="gallery.0.caption">Awal cerita</span></button>
-        <button class="gi" style="grid-area:b" type="button" data-io data-isi-tampil="gallery.1" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.1.alt}"}' aria-label="Perbesar foto: Laras dan Bima tertawa bersama"><img class="focus" data-isi-foto="gallery.1" src="../foto/galeri-2.jpg" alt="" style="object-position:50% 40%" loading="lazy" decoding="async"><span class="cap" aria-hidden="true" data-isi-tampil="gallery.1.caption" data-isi="gallery.1.caption">Tawa kita</span></button>
-        <button class="gi" style="grid-area:c" type="button" data-io data-isi-tampil="gallery.2" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.2.alt}"}' aria-label="Perbesar foto: Laras dan Bima piknik di padang rumput"><img class="focus" data-isi-foto="gallery.2" src="../foto/galeri-3.jpg" alt="" style="object-position:50% 65%" loading="lazy" decoding="async"><span class="cap" aria-hidden="true" data-isi-tampil="gallery.2.caption" data-isi="gallery.2.caption">Piknik sore</span></button>
-        <button class="gi" style="grid-area:e" type="button" data-io data-isi-tampil="gallery.5" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.5.alt}"}' aria-label="Perbesar foto: Laras dan Bima berjalan di sawah terasering saat senja"><img class="focus" data-isi-foto="gallery.5" src="../foto/galeri-6.jpg" alt="" style="object-position:50% 62%" loading="lazy" decoding="async"><span class="cap" aria-hidden="true" data-isi-tampil="gallery.5.caption" data-isi="gallery.5.caption">Pulang bersama</span></button>
-        <button class="gi" style="grid-area:d" type="button" data-io data-isi-tampil="gallery.3" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.3.alt}"}' aria-label="Perbesar foto: Tangan mempelai dengan cincin pernikahan"><img class="focus" data-isi-foto="gallery.3" src="../foto/galeri-4.jpg" alt="" style="object-position:50% 45%" loading="lazy" decoding="async"><span class="cap" aria-hidden="true" data-isi-tampil="gallery.3.caption" data-isi="gallery.3.caption">Cincin</span></button>
-        <button class="gi" style="grid-area:f" type="button" data-io data-isi-tampil="gallery.4" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.4.alt}"}' aria-label="Perbesar foto: Laras dan Bima di pelaminan"><img class="focus" data-isi-foto="gallery.4" src="../foto/galeri-5.jpg" alt="" style="object-position:50% 50%" loading="lazy" decoding="async"><span class="cap" aria-hidden="true" data-isi-tampil="gallery.4.caption" data-isi="gallery.4.caption">Hari bahagia</span></button>
+        <button class="gi" style="grid-area:a" type="button" data-io data-isi-tampil="gallery.0" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.0.alt}"}' aria-label="Perbesar foto: Laras dan Bima di jalan setapak berpohon kelapa"><picture><source type="image/webp" data-isi-foto="gallery.0" srcset="../foto/webp/galeri-1.webp"><img class="focus" data-isi-foto="gallery.0" src="../foto/galeri-1.jpg" alt="" style="object-position:50% 70%" loading="lazy" decoding="async"></picture><span class="cap" aria-hidden="true" data-isi-tampil="gallery.0.caption" data-isi="gallery.0.caption">Awal cerita</span></button>
+        <button class="gi" style="grid-area:b" type="button" data-io data-isi-tampil="gallery.1" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.1.alt}"}' aria-label="Perbesar foto: Laras dan Bima tertawa bersama"><picture><source type="image/webp" data-isi-foto="gallery.1" srcset="../foto/webp/galeri-2.webp"><img class="focus" data-isi-foto="gallery.1" src="../foto/galeri-2.jpg" alt="" style="object-position:50% 40%" loading="lazy" decoding="async"></picture><span class="cap" aria-hidden="true" data-isi-tampil="gallery.1.caption" data-isi="gallery.1.caption">Tawa kita</span></button>
+        <button class="gi" style="grid-area:c" type="button" data-io data-isi-tampil="gallery.2" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.2.alt}"}' aria-label="Perbesar foto: Laras dan Bima piknik di padang rumput"><picture><source type="image/webp" data-isi-foto="gallery.2" srcset="../foto/webp/galeri-3.webp"><img class="focus" data-isi-foto="gallery.2" src="../foto/galeri-3.jpg" alt="" style="object-position:50% 65%" loading="lazy" decoding="async"></picture><span class="cap" aria-hidden="true" data-isi-tampil="gallery.2.caption" data-isi="gallery.2.caption">Piknik sore</span></button>
+        <button class="gi" style="grid-area:e" type="button" data-io data-isi-tampil="gallery.5" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.5.alt}"}' aria-label="Perbesar foto: Laras dan Bima berjalan di sawah terasering saat senja"><picture><source type="image/webp" data-isi-foto="gallery.5" srcset="../foto/webp/galeri-6.webp"><img class="focus" data-isi-foto="gallery.5" src="../foto/galeri-6.jpg" alt="" style="object-position:50% 62%" loading="lazy" decoding="async"></picture><span class="cap" aria-hidden="true" data-isi-tampil="gallery.5.caption" data-isi="gallery.5.caption">Pulang bersama</span></button>
+        <button class="gi" style="grid-area:d" type="button" data-io data-isi-tampil="gallery.3" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.3.alt}"}' aria-label="Perbesar foto: Tangan mempelai dengan cincin pernikahan"><picture><source type="image/webp" data-isi-foto="gallery.3" srcset="../foto/webp/galeri-4.webp"><img class="focus" data-isi-foto="gallery.3" src="../foto/galeri-4.jpg" alt="" style="object-position:50% 45%" loading="lazy" decoding="async"></picture><span class="cap" aria-hidden="true" data-isi-tampil="gallery.3.caption" data-isi="gallery.3.caption">Cincin</span></button>
+        <button class="gi" style="grid-area:f" type="button" data-io data-isi-tampil="gallery.4" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.4.alt}"}' aria-label="Perbesar foto: Laras dan Bima di pelaminan"><picture><source type="image/webp" data-isi-foto="gallery.4" srcset="../foto/webp/galeri-5.webp"><img class="focus" data-isi-foto="gallery.4" src="../foto/galeri-5.jpg" alt="" style="object-position:50% 50%" loading="lazy" decoding="async"></picture><span class="cap" aria-hidden="true" data-isi-tampil="gallery.4.caption" data-isi="gallery.4.caption">Hari bahagia</span></button>
       </div>
       <p class="txt gal-note rv">Ketuk atau klik foto untuk memperbesar.</p>
     </div>
@@ -1005,11 +1023,13 @@ const lb = $("#lb"), lbImg = $("#lbImg"), items = $$(".gi");
 let cur = 0, opener = 0;
 function show(i, dir = 0) {
   cur = (i + items.length) % items.length;
-  const sd = items[cur].querySelector("img").getAttribute("src"), hd = sd.replace(/\/([^/]+)$/, "/hd/$1");
-  lbImg.src = sd;
+  const im = items[cur].querySelector("img"), sd = im.getAttribute("src"), hd = sd.replace(/\/([^/]+)$/, "/hd/$1");
+  // currentSrc: berkas yang sudah tampil di galeri (WebP bila didukung), jadi foto langsung muncul tanpa diunduh lagi; HD menyusul.
+  const kini = im.currentSrc || sd;
+  lbImg.src = kini;
   lbImg.alt = items[cur].getAttribute("aria-label").replace(/^Perbesar foto: /, "");
   const pre = new Image();
-  pre.onload = () => { if (lbImg.getAttribute("src") === sd) lbImg.src = hd; };
+  pre.onload = () => { if (lbImg.getAttribute("src") === kini) lbImg.src = hd; };
   pre.src = hd;
   $("#lbCap").textContent = lbImg.alt;
   $("#lbNo").textContent = `${cur + 1} / ${items.length}`;
@@ -1078,6 +1098,35 @@ async function sending(form, send) {
     form.removeAttribute("aria-busy");
   }
 }
+// Galat yang terikat ke kolomnya (cek di perangkat, atau err.kolom dari server): kolom diberi aria-invalid dan
+// aria-describedby ke pesan galat, lalu difokus. Hanya id pesan itu yang ditambah dan dibuang; id lain tetap. Tandanya
+// lepas bersama pesannya. Kolom server yang tidak ada di form ini (mis. telepon) cukup menjadi pesan form.
+const KOLOM = { nama: "name", telepon: "phone", kehadiran: "att", jumlah: "count", pesan: "msg" };
+const kolom = (form, k) => (typeof KOLOM[k] === "string" ? form.elements[KOLOM[k]] : null);
+const ditandai = new Map();
+function showErr(err, text, field) {
+  hideErr(err);
+  err.textContent = text;
+  err.hidden = false;
+  const els = (field instanceof RadioNodeList ? [...field] : field ? [field] : []).filter((el) => !el.disabled);
+  for (const el of els) {
+    el.setAttribute("aria-invalid", "true");
+    el.setAttribute("aria-describedby", `${el.getAttribute("aria-describedby") || ""} ${err.id}`.trim());
+  }
+  ditandai.set(err, els);
+  (els.find((el) => el.checked) || els[0])?.focus();
+  return els.length > 0;
+}
+function hideErr(err) {
+  err.hidden = true;
+  for (const el of ditandai.get(err) || []) {
+    el.removeAttribute("aria-invalid");
+    const ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter((id) => id && id !== err.id);
+    if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+    else el.removeAttribute("aria-describedby");
+  }
+  ditandai.delete(err);
+}
 const rsvpForm = $("#rsvpForm"), rsvpDone = $("#rsvpDone");
 const syncCount = () => {
   const no = rsvpForm.att.value === "Tidak hadir";
@@ -1097,18 +1146,16 @@ function showDone(r, focus) {
   }
 }
 // Pesan galat hilang begitu tamu memperbaiki isiannya.
-for (const ev of ["input", "change"]) rsvpForm.addEventListener(ev, () => { $("#rsvpErr").hidden = true; });
+for (const ev of ["input", "change"]) rsvpForm.addEventListener(ev, () => hideErr($("#rsvpErr")));
 rsvpForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const err = $("#rsvpErr");
   const name = rsvpForm.name.value.trim(), att = rsvpForm.att.value;
   if (!name || !att) {
-    err.textContent = !name ? "Mohon isi nama Anda." : "Mohon pilih kehadiran.";
-    err.hidden = false;
-    (!name ? rsvpForm.name : rsvpForm.att[0]).focus();
+    showErr(err, !name ? "Mohon isi nama Anda." : "Mohon pilih kehadiran.", !name ? rsvpForm.name : rsvpForm.att);
     return;
   }
-  err.hidden = true;
+  hideErr(err);
   const r = { name, att, count: att === "Hadir" ? Number(rsvpForm.count.value) : 0, at: Date.now() };
   if (ACARA.aktif) {
     const btn = rsvpForm.querySelector("[type=submit]"), fokus = document.activeElement === btn;
@@ -1122,9 +1169,8 @@ rsvpForm.addEventListener("submit", async (e) => {
         if (lost) $("#rsvpClosed").focus();
         return;
       }
-      err.textContent = x.message;
-      err.hidden = false;
-      if (fokus && document.activeElement === document.body) btn.focus();
+      // Galat untuk satu kolom: kolom itu yang difokus; selain itu fokus kembali ke tombol bila sempat hilang.
+      if (!showErr(err, x.message, kolom(rsvpForm, x.kolom)) && fokus && document.activeElement === document.body) btn.focus();
       return;
     }
   }
@@ -1207,22 +1253,22 @@ function announceWish(w) {
   clearTimeout(liveT);
   liveT = setTimeout(() => { live.textContent = ""; }, 6000);
 }
+// Seperti di RSVP, pesan galat hilang begitu isiannya diubah.
+for (const ev of ["input", "change"]) $("#wishForm").addEventListener(ev, () => hideErr($("#wishErr")));
 $("#wishForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = e.target, err = $("#wishErr");
   const name = f.name.value.trim(), msg = f.msg.value.trim();
   if (!name || !msg) {
-    err.textContent = !name ? "Mohon isi nama Anda." : "Mohon tulis ucapan Anda.";
-    err.hidden = false;
-    (!name ? f.name : f.msg).focus();
+    showErr(err, !name ? "Mohon isi nama Anda." : "Mohon tulis ucapan Anda.", !name ? f.name : f.msg);
     return;
   }
-  err.hidden = true;
+  hideErr(err);
   let baru;
   if (ACARA.aktif) {
     const btn = f.querySelector("[type=submit]"), fokus = document.activeElement === btn;
     try { baru = await sending(f, () => ACARA.kirimUcapan({ nama: name.slice(0, 80), pesan: msg.slice(0, 500) }, f)); }
-    catch (x) { err.textContent = x.message; err.hidden = false; return; }
+    catch (x) { showErr(err, x.message, kolom(f, x.kolom)); return; }
     finally { if (fokus && document.activeElement === document.body) btn.focus(); }
   } else {
     const mine = store.get("wishes", []);
