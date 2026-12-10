@@ -1,6 +1,6 @@
 # Review Konsistensi 10 Tema
 
-Hasil review 10 November 2026, diperbarui 12 November 2026 setelah catatan terbuka dikerjakan (putaran kedua). Setiap tema direview satu per satu untuk dua hal:
+Hasil review 10 November 2026, diperbarui 12 November 2026 setelah catatan terbuka dikerjakan (putaran kedua) dan 10 Desember 2026 setelah review kode dan UI/UX (putaran ketiga, lihat [Putaran ketiga](#putaran-ketiga-desember-2026)). Setiap tema direview satu per satu untuk dua hal:
 
 - **Konsisten di dalam tema:** tipografi, kapitalisasi teks, bahasa, format tanggal, warna, komponen berulang, dan perilaku.
 - **Konsisten antartema:** data contoh, metadata, parameter URL, dan fitur yang dijanjikan katalog di bagian "Di setiap desain".
@@ -76,8 +76,133 @@ Ini perbedaan isi atau konsep, bukan kesalahan. Dicatat supaya bisa diputuskan s
 7. **Form ucapan.** Garis Editorial tidak punya form ucapan sendiri; doa ditulis di kartu balasan.
 8. **Waktu ucapan.** Sebagian besar tema menulis waktu relatif ("2 jam yang lalu"); Amplop Linen menulis tanggal.
 9. **Kalender.** Semua tema membuat satu entri 09.00–21.30 WITA yang mencakup akad dan resepsi. Alternatifnya dua tombol, satu per acara.
-10. **`<h1>` setelah sampul dibuka.** Di Parallax & Sway dan Amplop Linen, `<h1>` hanya ada di sampul, sehingga halaman tanpa `<h1>` setelah sampul hilang.
+10. **`<h1>` setelah sampul dibuka.** Selesai pada putaran ketiga: kesepuluh tema kini punya `<h1>` yang terbaca setelah sampul dibuka. Sebelumnya `<h1>` hanya ada di sampul pada tujuh tema: Parallax & Sway dan Amplop Linen (tercatat di sini), serta Truntum Terakota, Edisi Monokrom, Biru Kabut, Kaca Patri, dan Kelopak Mimpi (ditemukan pada putaran ketiga).
 11. **Catatan kaki.** Enam tema menulis nama tema, data contoh, dan font. Garis Editorial, Parallax & Sway, Truntum Terakota, dan Amplop Linen tidak menyebut font.
+
+---
+
+## Putaran ketiga (Desember 2026)
+
+Review kode dan UI/UX kesepuluh tema pada 10 Desember 2026, dikerjakan di branch `claude/vigilant-cannon-ty2qco` dalam empat tahap:
+
+| Tahap | Isi |
+|---|---|
+| 0 | `acara.js`, penghubung tema dengan API undangan klien |
+| 1 | Lima perbaikan yang sama di semua tema, supaya undangan klien tidak gagal diam-diam |
+| 2 | Perbaikan khusus tiap tema dan target sentuh 44 px |
+| 3 | Pesan galat yang terikat ke isiannya, foto WebP, dan `<h1>` setelah sampul dibuka |
+
+Di tengah putaran, tanggal demo dipindah dari Sabtu, 12 Desember 2026 ke Minggu, 12 Desember 2027 (batas konfirmasi 5 Desember 2027), karena tanggal lama tinggal dua hari lagi. Jam, zona waktu, tempat, dan tahun di kisah tidak berubah. Tanggal 2026 di bagian lain dokumen ini mencatat keadaan saat bagian itu ditulis.
+
+### Standar baru
+
+| Hal | Standar | Sebelum | Sekarang |
+|---|---|---|---|
+| Jawaban API yang bukan JSON (halaman login Wi-Fi publik, proxy) | Dianggap gagal; bentuk jawaban diperiksa sebelum dipakai | `acara.js` menganggapnya berhasil: RSVP tampil "tercatat" padahal tidak tersimpan | Diperbaiki di `acara.js` |
+| `/acara.js` gagal dimuat di undangan klien | Setiap kiriman dan pemuatan ditolak dengan "Undangan belum termuat sempurna. Muat ulang halaman, lalu coba lagi." | 10 tema diam-diam memakai mode demo: RSVP tampil "tercatat" tanpa sampai ke server | Sama di 10 tema |
+| Daftar ucapan gagal dimuat | "Ucapan belum bisa dimuat." dan tombol "Coba lagi" di tempat jumlah ucapan, tanpa angka | 10 tema: toast singkat saat sampul masih tertutup, lalu "Memuat ucapan…" atau "(0)" selamanya | Sama di 10 tema |
+| Menunggu jawaban server | Tombol kirim bertuliskan "Mengirim…", form ber-`aria-busy`, Enter tidak mengirim dua kali | 10 tema: tombol nonaktif tanpa perubahan tampilan, sampai 15 detik | Sama di 10 tema |
+| `musik.mp3` gagal diunduh atau diputar | Tombol musik kembali mati; ketukan berikutnya mencoba lagi | 10 tema: tombol tertahan "memuat" | Sama di 10 tema, juga di demo |
+| Musik saat tab disembunyikan | Dijeda, lalu diputar lagi saat tab tampil bila tadinya berbunyi | Biru Kabut, Riviera Kobalt, Kaca Patri, Kelopak Mimpi (terus berbunyi) | Sama di 10 tema |
+| RSVP sesudah hari acara (undangan klien) | Mulai tengah malam sesudah hari acara terakhir menurut zona waktu acara, atau begitu server menjawab `rsvp_ditutup`: isian dinonaktifkan dan diredupkan, "Ubah Jawaban" disembunyikan, dan tampil "Konfirmasi kehadiran sudah ditutup. Terima kasih atas doa dan perhatian Anda." Form ucapan tetap terbuka | 10 tema: form tetap terbuka dan baru ditolak server setelah tamu mengisi | Sama di 10 tema; demo tidak pernah ditutup |
+| Target sentuh | Tombol, pil, isian, tab, dan tautan mandiri setinggi paling sedikit 44 px (tombol ikon juga selebar 44 px); ukuran huruf tidak berubah | 74 kontrol di bawah 44 px pada layar 390 px: Amplop Linen 19, Lengkung Sage 10, Truntum Terakota 10, Garis Editorial 8, Biru Kabut 6, Parallax & Sway 5, empat tema lain masing-masing 4 | 0 di 10 tema |
+| Pesan galat isian | Isian yang kosong atau ditolak server diberi `aria-invalid` dan `aria-describedby` ke pesannya, lalu difokus. Galat server menunjuk isian lewat kolom dari API; galat tanpa kolom hanya tampil sebagai pesan. Tanda hilang begitu isiannya diubah | 10 tema: pesan tidak terikat ke isian | Sama di 10 tema |
+| Foto | `<picture>` dengan WebP dan JPEG sebagai cadangan, `sizes` sesuai lebar tampil, preload sampul (bila ada) memakai WebP. Lightbox tetap membuka JPEG HD, dan latar CSS tetap JPEG | 8 tema hanya JPEG; Lengkung Sage dan Garis Editorial sudah WebP | Sama di 10 tema |
+| `<h1>` setelah sampul dibuka | Ada; khusus pembaca layar bila judul di sampul ikut tersembunyi | Tujuh tema (lihat butir 10 di atas) | Sama di 10 tema |
+
+### Perbaikan khusus per tema
+
+**Lengkung Sage**
+
+- Setelah sampul dibuka, fokus pindah ke nama mempelai, juga di mode halus.
+- Tombol pembuka disiapkan sebelum kode RSVP dan ucapan, sehingga galat di sana tidak menahan tamu di sampul.
+- Ucapan tersimpan yang rusak di perangkat dilewati.
+
+**Parallax & Sway**
+
+- Selama sampul tampil, isi di belakangnya inert; setelah dibuka, fokus pindah ke nama mempelai.
+- Undangan klien: semua ucapan terbaca lewat "Tampilkan lebih banyak", menggantikan pemuatan otomatis sampai 200 ucapan.
+- Lightbox: halaman di belakang foto tidak ikut tergulir, fokus kembali saat ditutup, dan geser yang dibatalkan browser mengembalikan foto ke tengah.
+- Panggung foto desktop: pergantian foto dari cache kembali memudar.
+- Ucapan tersimpan yang rusak di perangkat dilewati.
+
+**Garis Editorial**
+
+- Selama sampul tampil, isi di belakangnya inert.
+- Undangan klien: "Muat doa lainnya" membuka halaman doa berikutnya, jadi semua doa bisa dibaca.
+- Bila jawaban RSVP tercatat tetapi doanya gagal terkirim, jawaban tetap tampil terkirim dengan pesan terpisah dan tombol "Kirim ulang doa", juga setelah halaman dimuat ulang.
+- Amplop: kartu di dalamnya inert selama amplop tertutup, segel dan tombol "Buka amplop" memakai `aria-expanded`, dan fokus pindah ke tombol "Salin" pertama setelah dibuka.
+- Lightbox: halaman di belakang foto tidak ikut tergulir.
+
+**Truntum Terakota**
+
+- "Ubah Jawaban" membuka form yang sudah terisi jawaban tersimpan, juga setelah halaman dimuat ulang.
+- Bilah alamat HP yang muncul atau hilang tidak lagi mengatur ulang nama dan taburan bunga.
+
+**Edisi Monokrom**
+
+- Hitung mundur memakai `role="timer"`, jadi label aksesibelnya terbaca.
+- "Terima kasih" setelah RSVP kembali tampil besar.
+
+**Amplop Linen**
+
+- Prev/Next memakai `aria-disabled`, sehingga fokus tidak jatuh ke `<body>` di kartu 1 dan 9. Panah dengan tombol pengubah (mis. Alt+Panah kiri) dibiarkan untuk browser.
+- Nama tamu dari `?to=` dipotong per karakter, jadi emoji tidak terbelah.
+- Selama foto terbuka, kartu dan navigasi di belakangnya inert.
+- Pita dan charm di kartu Ucapan hanya berayun saat kartu itu aktif, dan diam di mode halus.
+- Tanggal di kepala halaman memakai tinta cap pos (`#5f5141`), kontras 4,9:1.
+- Tanggal ucapan contoh dihitung mundur dari hari ini, supaya tidak pernah jatuh setelah hari ini.
+
+**Biru Kabut**
+
+- Pengisi data (`alat/isi-undangan.js`) menolak tautan peta selain `https://`, serta nama berkas dan titik fokus foto yang salah bentuk, dengan pesan galat yang menyebut kolomnya.
+- `data-isi-foto` bisa memakai cadangan (`gallery.4 | cover`), dan bagian galeri hilang bila klien tidak punya foto galeri sama sekali.
+- Orang tua tidak lengkap: "& Ibu …" hanya tampil bila ayah dan ibu sama-sama ada.
+- Contoh ucapan di luar demo tanpa ungkapan keagamaan.
+- Galeri klien dengan 1 sampai 5 foto memilih susunan petaknya menurut jumlah foto (lewat `:has()`), tetap dengan petak tinggi dan lebar, tanpa sel kosong. Browser tanpa `:has()` tetap memakai susunan 6 foto.
+- `<source>` WebP diberi `data-isi-foto` yang sama dengan `<img>`-nya, dan judul `<h1>` setelah sampul diisi nama mempelai dari data. Sampul tetap menawarkan JPEG HD sebagai kandidat terbesar untuk HP berlayar rapat.
+- `node alat/uji-tema.cjs biru-kabut` punya tahap 5 "Batas": galeri 0 sampai 6 foto tanpa sel kosong di 390 dan 1280 px, orang tua tidak lengkap, dan data tidak sah. Tahap 3 dan 4 kini juga memeriksa bahwa `<source>` menunjuk foto yang sama dengan `<img>`-nya, dan bahwa ada tepat satu `<h1>` berisi nama mempelai baru.
+
+**Riviera Kobalt**
+
+- Nama panjang di "Terima kasih" dan di kartu ucapan dipatahkan, tidak lagi melebar keluar layar.
+- Pembaca layar hanya mengumumkan ucapan yang baru dikirim, bukan seluruh daftar yang dirender ulang.
+- Saat ukuran layar berubah, ubin dan garis pantai dibangun ulang sekali setelah ukurannya berhenti berubah.
+- Warna koral digelapkan sedikit (`#c24d2c`), kontras 4,7:1.
+
+**Kaca Patri**
+
+- Tanpa JavaScript, sampul disembunyikan dan isi undangan bisa digulir.
+- Pembuka tetap berjalan bila musik gagal disiapkan.
+- Kilau tombol ditahan selama tombolnya tidak tampak, termasuk "Lewati sampul" selama tersembunyi.
+- Angka hitung mundur yang sedang memudar disembunyikan dari pembaca layar.
+- Tombol musik mengikuti audio, juga bila musik diputar atau dijeda dari luar halaman (kontrol media).
+
+**Kelopak Mimpi**
+
+- `?motion=calm`: sampul memudar tanpa kuncup kelopak, dan kelopak tidak bergeser atau berputar saat digulir.
+- Lightbox di layar sentuh: tombol foto sebelumnya dan berikutnya tampil di bawah foto.
+- Tombol musik mengikuti audio, juga bila musik diputar atau dijeda dari luar halaman.
+- Catatan "Preview" juga tampil di blok "Terima kasih" RSVP.
+
+Di Biru Kabut, Riviera Kobalt, Kaca Patri, dan Kelopak Mimpi, seperti di Lengkung Sage, lightbox menampilkan foto yang sudah diunduh halaman (WebP) selagi foto HD dimuat, jadi foto yang sama tidak diunduh lagi sebagai JPEG.
+
+### Cara uji putaran ketiga
+
+- Chromium (Playwright) di 360×640, 390×844, dan 1280×800, dengan pembanding versi sebelum tiap tahap.
+- Undangan klien diuji dengan `<meta name="acara">` yang disisipkan dan API tiruan: jawaban sukses, galat ber-kolom, 403 `rsvp_ditutup`, jawaban bukan JSON, `/acara.js` yang gagal dimuat, `musik.mp3` yang tidak ada, dan jam yang dipatok sesudah hari acara.
+- Target sentuh diukur dengan `getBoundingClientRect` untuk setiap kontrol yang tampak di layar 390 px.
+- Foto: berkas yang benar-benar diunduh di 390 dan 1280 px (WebP, tanpa JPEG biasa), tinggi halaman sama dengan versi sebelumnya, dan tangkapan layar berdampingan.
+- `node alat/uji-tema.cjs biru-kabut` lulus.
+- Setelah semua tahap, kesepuluh tema dimuat ulang di 360, 390, dan 1280 px (sampul tertutup, `?open` dengan nama tamu 89 karakter, dan `?motion=calm` di Kelopak Mimpi). Tidak ada scroll horizontal, error konsol, foto rusak, atau jawaban 4xx, dan setelah sampul dibuka tepat satu `<h1>` terbaca.
+
+### Masih terbuka
+
+1. `og.jpg`, gambar pratinjau saat tautan dibagikan, masih bertuliskan "Sabtu, 12 Desember 2026" dengan skema warna lama. Sumbernya tidak ada di repo, jadi perlu dibuat ulang mengikuti token di `DESIGN.md`. Menunggu keputusan desain.
+2. Bila `/acara.js` gagal dimuat, catatan "Preview: data tersimpan di perangkat ini saja." tetap tampil di undangan klien, padahal kiriman ditolak.
+3. Garis Editorial: di desktop, foto polaroid panggung yang berganti saat digulir masih dipasang skrip sebagai JPEG, bukan WebP (di uji 1280 px: `cover.jpg` dan `galeri-4.jpg`). Lightbox-nya juga menampilkan JPEG biasa sebelum versi HD.
+4. Edisi Monokrom: undangan klien masih memuat ucapan otomatis sampai 200 sekaligus, tidak per halaman seperti Parallax & Sway dan Garis Editorial.
+5. Belum diuji: Safari dan iPhone asli, Firefox, dan pembaca layar sungguhan.
 
 ---
 

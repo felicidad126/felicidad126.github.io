@@ -65,7 +65,7 @@ HTML/               penerus alamat lama /HTML/ ke /brand/
 <nama-tema>/        satu folder per tema (lihat tabel di atas), berisi index.html dan musik.mp3
 foto/               foto contoh yang dipakai semua tema
   hd/               versi besar untuk tampilan layar penuh dan lightbox
-  webp/             versi WebP (dipakai Lengkung Sage dan Garis Editorial)
+  webp/             versi WebP, dipakai semua tema lewat <picture> (JPEG tetap cadangan dan untuk og:image)
 katalog/            gambar sampul tiap tema, og.jpg, dan sampul Kelopak Mimpi tanpa nama untuk pembuka katalog
 helonoia/           logo dan maskot Helonoia beserta generatornya, noi.webp (Noi untuk halaman 404), dan avatar.png (logo bulat Noi di kepala dan kaki katalog)
 licenses/           lisensi font yang disimpan di repo
@@ -123,6 +123,7 @@ Demo tema di katalog menyimpan RSVP dan ucapan di HP tamu saja (keterangan "Prev
 - RSVP (termasuk nomor WhatsApp) hanya bisa dibaca admin Helonoia, lewat portal admin atau perintah CLI. Portal untuk mempelai belum ada. Ucapan tampil untuk semua tamu undangan itu. Di Garis Editorial, doa di kartu balasan juga dikirim sebagai ucapan karena tema ini menampilkannya di bagian "Doa & ucapan".
 - Konfirmasi kehadiran ditutup mulai tengah malam sesudah hari acara terakhir, menurut zona waktu acara. Tema menghitungnya dari data acaranya sendiri, lalu menonaktifkan isian dan menampilkan keterangan bahwa konfirmasi sudah ditutup. Server menolak RSVP sesudah batas RSVP acara (tanpa batas: sesudah hari acara) dengan galat `rsvp_ditutup`, dan tema yang menerima galat itu langsung menutup form-nya. Form ucapan tetap terbuka. Demo tidak pernah ditutup.
 - Saat server atau jaringan bermasalah, tamu selalu diberi tahu. Jawaban server yang bukan JSON (misalnya halaman galat dari proxy) dianggap gagal, dan permintaan dibatalkan setelah 15 detik. Selama menunggu, tombol kirim bertuliskan "Mengirim…". Daftar ucapan yang gagal dimuat diganti keterangan dan tombol "Coba lagi". Bila `acara.js` sendiri gagal dimuat, tema tidak jatuh ke mode demo: setiap kiriman ditolak dengan pesan agar tamu memuat ulang halaman.
+- Galat isian dari server menyebut kolomnya (`err.kolom` di `acara.js`: `nama`, `telepon`, `kehadiran`, `jumlah`, atau `pesan`). Tema menandai isian itu dengan `aria-invalid` dan `aria-describedby` ke pesan galatnya, lalu memfokusnya. Kolom yang tidak ada di form hanya tampil sebagai pesan.
 - Server menghapus RSVP dan ucapan 90 hari setelah tanggal acara.
 - Mengubah alur RSVP atau ucapan di sebuah tema: pertahankan kedua jalur (dengan dan tanpa `ACARA.aktif`), dan uji keduanya.
 
