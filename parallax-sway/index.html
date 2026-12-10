@@ -102,7 +102,8 @@ a{color:inherit}
   .gate-photo .ph img{object-position:50% 66%}
   .gate-shade{background:linear-gradient(180deg,#151a3540 0%,#151a3566 30%,#151a35c2 58%,#151a35 88%)}
 }
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;font:500 14px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:16px 28px;transition:transform .3s,background .3s,box-shadow .3s}
+/* Area sentuh tombol paling sedikit 44px (min-height, isinya tetap di tengah); ukuran huruf tidak berubah. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;font:500 14px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:16px 28px;min-height:44px;transition:transform .3s,background .3s,box-shadow .3s}
 .btn svg{width:17px;height:17px;flex:none}
 .btn-gold{background:linear-gradient(135deg,#e6c47f,#c39a52);color:var(--ink);box-shadow:0 10px 30px #d6b06b40}
 .btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 36px #d6b06b59}
@@ -114,8 +115,9 @@ a{color:inherit}
 .btn:focus-visible,.music:focus-visible,.lb button:focus-visible,.person .ig:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .paper .btn:focus-visible,.cream .btn:focus-visible,.card .btn:focus-visible,.person .ig:focus-visible{outline-color:var(--gold-3)}
 .thanks .btn:focus-visible,.bank .btn:focus-visible{outline-color:var(--gold)}
-/* Fokus dari skrip (tabindex="-1"): jumlah ucapan, terima kasih RSVP, catatan RSVP ditutup. Tanpa garis fokus. */
-.count:focus,.thanks:focus,.note:focus{outline:none}
+/* Fokus dari skrip (tabindex="-1"): judul pembuka, jumlah ucapan, ucapan pertama yang baru dimuat, terima kasih RSVP,
+   catatan RSVP ditutup. Tanpa garis fokus. */
+.hero .names:focus,.count:focus,.wish:focus,.thanks:focus,.note:focus{outline:none}
 /* Denyut tombol: cahaya tambahan di ::before yang memudar masuk-keluar (opacity, berjalan di kompositor).
    Animasi box-shadow langsung membuat sampul digambar ulang setiap frame. */
 .gate .btn-gold{position:relative}
@@ -186,9 +188,9 @@ section{position:relative;overflow:hidden}
 .person h3{font:400 54px/1.1 var(--script);color:var(--night-2);margin:6px 0 0}
 .person .full{font:500 14px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-3);margin-top:4px}
 .person .par{font:400 19px/1.55 var(--serif);color:var(--muted);margin:10px auto 0;max-width:320px}
-.person .ig{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:500 12px/1 var(--sans);letter-spacing:.08em;color:var(--night-2);text-decoration:none;border-bottom:1px solid var(--gold-soft);padding-bottom:4px}
-/* Area sentuh tautan Instagram diperluas tanpa mengubah tampilannya. */
-.person .ig{position:relative}.person .ig::after{content:"";position:absolute;inset:-10px -8px}
+/* Area sentuh tautan Instagram setinggi 44px tanpa mengubah tampilannya: padding 15px atas-bawah diimbangi margin negatif,
+   dan garis bawahnya (1px, 4px di bawah teks) digambar sebagai latar, karena border-bottom akan ikut turun bersama padding. */
+.person .ig{display:inline-flex;align-items:center;gap:6px;margin:-3px 0 -10px;font:500 12px/1 var(--sans);letter-spacing:.08em;color:var(--night-2);text-decoration:none;padding:15px 0;background:linear-gradient(var(--gold-soft),var(--gold-soft)) 0 calc(100% - 10px)/100% 1px no-repeat}
 .person .ig svg{width:14px;height:14px}
 .amp{font:italic 400 72px/1 var(--serif);color:var(--gold);text-align:center;margin:10px 0 30px}
 
@@ -280,7 +282,7 @@ section{position:relative;overflow:hidden}
 .wish p{margin:4px 0 0;font:400 17px/1.55 var(--serif);color:var(--text)}
 .wish small{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
 .count{font:500 12px/1 var(--sans);letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:26px;text-align:left}
-.retry{display:flex;width:max-content;margin-top:14px;color:var(--night-2)}
+.retry,.more{display:flex;width:max-content;margin-top:14px;color:var(--night-2)}
 
 /* amplop */
 .bank{position:relative;margin-top:30px;padding:26px 24px;border-radius:20px;background:linear-gradient(135deg,var(--night-3),var(--night) 70%);color:var(--on-night);text-align:left;overflow:hidden;box-shadow:0 26px 50px -30px #151a35}
@@ -414,7 +416,7 @@ footer a{color:var(--gold)}
       <div class="hangers" data-hangers="hero"></div>
       <div class="kicker rv">Bismillahirrahmanirrahim</div>
       <div class="arch rv" data-rv="zoom" style="--d:.15s"><div class="ph"><img src="../foto/galeri-5.jpg" alt="Laras dan Bima di pelaminan" data-speed="0.14" style="object-position:50% 30%"></div></div>
-      <h2 class="names rv" style="--d:.25s">Laras <i>&amp;</i> Bima</h2>
+      <h2 class="names rv" style="--d:.25s" tabindex="-1">Laras <i>&amp;</i> Bima</h2>
     </section>
 
     <!-- Mempelai -->
@@ -551,6 +553,7 @@ footer a{color:var(--gold)}
       <div class="count" id="wCount" tabindex="-1"></div>
       <button class="btn btn-line retry" id="wRetry" type="button" hidden>Coba lagi</button>
       <div class="wishes" id="wList"></div>
+      <button class="btn btn-line more" id="wMore" type="button" hidden>Tampilkan lebih banyak</button>
     </section>
 
     <!-- Amplop -->
@@ -995,7 +998,9 @@ const stageIO = new IntersectionObserver((es) => {
     stageSrc = src;
     const next = stageImgs[1 - stageOn];
     const img = next.querySelector("img");
-    const swap = () => { stageImgs[stageOn].classList.remove("on"); next.classList.add("on"); stageOn = 1 - stageOn; };
+    // Foto dari cache sudah lengkap begitu src dipasang: swap() langsung dijalankan di bawah, dan onload dihapus supaya
+    // load yang tetap menyusul tidak menukar lapisan sekali lagi (tanpa itu, pergantian berikutnya tidak memudar).
+    const swap = () => { img.onload = null; stageImgs[stageOn].classList.remove("on"); next.classList.add("on"); stageOn = 1 - stageOn; };
     img.onload = () => { focusStage(img); swap(); };
     img.src = src;
     if (img.complete && img.naturalWidth) swap();
@@ -1021,8 +1026,13 @@ let fitRaf = 0;
 addEventListener("resize", () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitNames); });
 
 /* ---------- buka undangan ---------- */
+// Selama sampul tampil, isi undangan di belakangnya tidak bisa difokus atau dibacakan (Tab tidak lagi menggulir halaman
+// yang terkunci di balik sampul).
+const shell = $(".shell");
+shell.inert = true;
 function openInvite(instant) {
   document.body.classList.remove("locked");
+  shell.inert = false;
   $("#music").classList.add("show");
   fitNames();
   if (instant) { gate.classList.add("gone"); return; }
@@ -1030,7 +1040,12 @@ function openInvite(instant) {
   gate.classList.add("opening");
   setTimeout(() => gate.classList.add("gone"), SOFT ? 1100 : 1700);
 }
-$("#openBtn").addEventListener("click", () => { toggleMusic(true); openInvite(false); });
+$("#openBtn").addEventListener("click", () => {
+  toggleMusic(true);
+  openInvite(false);
+  // Fokus pindah ke judul pembuka (nama mempelai), tidak jatuh ke <body> saat sampul disembunyikan.
+  $(".hero .names").focus({ preventScroll: true });
+});
 
 /* ---------- musik: waltz kotak musik 3/4, berkas musik.mp3 ---------- */
 // Dulu dirender di browser setiap halaman dibuka, yang membebani HP tepat saat sampul tampil; sekarang direkam sekali
@@ -1103,10 +1118,13 @@ const Lightbox = (() => {
     const n = LB_ITEMS.findIndex((x) => x.src.endsWith(src.split("/").pop()));
     show(Math.max(0, n));
     lb.classList.add("open");
+    // Halaman di belakang foto tidak ikut tergulir (roda tetikus, PageDown, End); posisinya tetap saat foto ditutup.
+    // Dikunci lewat <body> seperti body.locked: overflow di <html> membuat panggung foto desktop (sticky) ikut bergeser.
+    document.body.style.overflow = "hidden";
     if (!lbHist) { history.pushState({ lb: 1 }, ""); lbHist = true; }
     $(".x", lb).focus();
   }
-  function close() { lb.classList.remove("open"); lastFocus?.focus?.(); if (lbHist) { lbHist = false; history.back(); } }
+  function close() { lb.classList.remove("open"); document.body.style.overflow = ""; start = null; lastFocus?.focus?.({ preventScroll: true }); if (lbHist) { lbHist = false; history.back(); } }
   // Tombol Back (Android/browser) menutup foto dulu, bukan meninggalkan undangan.
   let lbHist = false;
   addEventListener("popstate", () => { if (lbHist) { lbHist = false; close(); } });
@@ -1134,6 +1152,13 @@ const Lightbox = (() => {
     else if (dy > 110) close();
     else if (Math.abs(dx) + Math.abs(dy) < 6 && e.target === lb) close();
     else img.style.transform = "translate(-50%,-50%)";
+  });
+  // Geser dibatalkan browser (mis. sentuhan diambil alih sistem): foto kembali ke tengah dan status geser dihapus.
+  lb.addEventListener("pointercancel", () => {
+    if (!start) return;
+    start = null;
+    img.classList.add("anim");
+    img.style.transform = "translate(-50%,-50%)";
   });
   return { open };
 })();
@@ -1240,20 +1265,34 @@ function renderWishes() {
   const all = ACARA.aktif ? ACARA.ucapan : [...store.get("ps-wishes", []), ...SEED];
   $("#wCount").textContent = wishFailed ? "Ucapan belum bisa dimuat." : `${ACARA.aktif ? ACARA.jumlahUcapan : all.length} ucapan`;
   $("#wRetry").hidden = !wishFailed;
+  $("#wMore").hidden = wishFailed || !ACARA.adaLagi;
   $("#wList").innerHTML = all.map((w) => `<div class="wish"><b>${esc(w.name)}</b>${w.att ? `<span class="badge">${esc(w.att)}</span>` : ""}<p>${esc(w.msg)}</p><small>${ago(w.at)}</small></div>`).join("");
 }
 renderWishes();
-// Daftar ucapan tema ini bergulir dan menampilkan semuanya: muat sampai 200 ucapan terbaru. Dipakai saat halaman dibuka,
-// lewat "Coba lagi", dan setelah ucapan terkirim selagi daftar gagal dimuat (ucapan yang terkirim dari halaman ini tetap
-// di urutan teratas). Selesai begitu halaman pertama termuat; halaman berikutnya menyusul.
+// Halaman pertama ucapan dari server: saat halaman dibuka, lewat "Coba lagi", dan setelah ucapan terkirim selagi daftar
+// gagal dimuat (ucapan yang terkirim dari halaman ini tetap di urutan teratas). Halaman berikutnya lewat "Tampilkan lebih
+// banyak", jadi semua ucapan bisa dibaca; jumlah di atas daftar selalu total dari server.
 async function loadWishes() {
   try { await ACARA.muatUcapan(); wishFailed = false; } catch { wishFailed = true; }
   renderWishes();
-  if (wishFailed) return;
-  (async () => {
-    while (ACARA.adaLagi && ACARA.ucapan.length < 200) { await ACARA.muatLagi(); renderWishes(); }
-  })().catch(() => toast("Ucapan belum bisa dimuat. Muat ulang halaman untuk mencoba lagi."));
 }
+// "Tampilkan lebih banyak": halaman berikutnya ditambahkan di bawah daftar, daftar bergulir ke ucapan pertama yang baru dan
+// fokus pindah ke sana (tombolnya hilang setelah semua termuat). Gagal: pesan singkat, tombol tetap ada untuk dicoba lagi.
+$("#wMore").addEventListener("click", async () => {
+  const b = $("#wMore"), list = $("#wList"), first = ACARA.ucapan.length, focused = document.activeElement === b;
+  b.disabled = true;
+  b.textContent = "Memuat…";
+  try { await ACARA.muatLagi(); } catch (x) { toast(x.message); }
+  b.disabled = false;
+  b.textContent = "Tampilkan lebih banyak";
+  renderWishes();
+  const w = $$(".wish", list)[first];
+  if (w) {
+    list.scrollTop += w.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    w.tabIndex = -1;
+    w.focus({ preventScroll: true });
+  } else if (focused) (b.hidden ? $("#wCount") : b).focus();
+});
 if (ACARA.aktif) {
   $("#wCount").textContent = "Memuat ucapan…";
   loadWishes();
