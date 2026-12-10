@@ -471,7 +471,9 @@ html.calm .music.tuck{transform:none}
 @media (hover:none){#lbPrev,#lbNext{top:auto;bottom:max(18px,env(safe-area-inset-bottom));translate:none}}
 html.lb-open{overflow:hidden}
 </style>
-<noscript><style>.gate{display:none}body.locked{overflow:auto;height:auto}.rv,.split .w,.ph img{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}.ph{filter:drop-shadow(0 22px 26px rgba(74,51,64,.22))}.music{display:none}</style></noscript>
+<!-- Tanpa skrip, tinggi foto mempelai mengikuti rasio berkas yang dimuat. WebP 480 px (480×716) sedikit lebih tinggi daripada
+     JPEG (640×954), jadi rasionya dipatok ke JPEG supaya tata letak tidak bergeser. -->
+<noscript><style>.gate{display:none}body.locked{overflow:auto;height:auto}.rv,.split .w,.ph img{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}.ph{filter:drop-shadow(0 22px 26px rgba(74,51,64,.22))}.music{display:none}.person img{aspect-ratio:640/954}</style></noscript>
 <script src="/acara.js"></script>
 </head>
 <body class="locked">
@@ -514,7 +516,7 @@ html.lb-open{overflow:hidden}
     </div>
     <div class="g-ph">
       <div class="ph-wrap">
-        <div class="ph" data-mk="b"><img src="../foto/cover.jpg" alt="Laras dan Bima berjalan bergandengan tangan di jalan setapak" fetchpriority="high" style="object-position:50% 56%"></div>
+        <div class="ph" data-mk="b"><picture><source type="image/webp" srcset="../foto/webp/cover-480.webp 480w, ../foto/webp/cover.webp 800w" sizes="(min-aspect-ratio: 5/4) and (min-width: 640px) and (min-height: 852px) 608px, (min-aspect-ratio: 5/4) and (min-width: 640px) calc(78vh - 56px), (min-width: 520px) 448px, calc(100vw - 72px)"><img src="../foto/cover.jpg" alt="Laras dan Bima berjalan bergandengan tangan di jalan setapak" fetchpriority="high" style="object-position:50% 56%"></picture></div>
         <div class="petals" data-set="gateFront" aria-hidden="true"></div>
       </div>
     </div>
@@ -528,6 +530,9 @@ html.lb-open{overflow:hidden}
 <div class="bloom" id="bloom" aria-hidden="true" hidden><div class="bl-bg"></div><div class="bl-c"></div></div>
 
 <main id="main" tabindex="-1">
+  <!-- Judul halaman setelah sampul hilang (h1 di sampul ikut tersembunyi); tampil hanya untuk pembaca layar. -->
+  <h1 class="sr">Undangan pernikahan Laras &amp; Bima</h1>
+
   <!-- Salam -->
   <section class="sec salam" aria-labelledby="h-salam">
     <div class="petals" data-set="salam" aria-hidden="true"></div>
@@ -544,7 +549,7 @@ html.lb-open{overflow:hidden}
       <header class="hd"><p class="kick rv">Mempelai</p><h2 id="h-couple" class="rv" style="--rd:.1s">Dua Kelopak, <em>Satu Bunga</em></h2></header>
       <div class="pair">
         <article class="person">
-          <div class="ph rv" data-mk="b"><img src="../foto/mempelai-wanita.jpg" alt="Larasati Pramesti memegang buket bunga putih" loading="lazy" style="object-position:50% 20%"></div>
+          <div class="ph rv" data-mk="b"><picture><source type="image/webp" srcset="../foto/webp/mempelai-wanita-480.webp 480w, ../foto/webp/mempelai-wanita.webp 640w" sizes="(min-width: 446px) 330px, 74vw"><img src="../foto/mempelai-wanita.jpg" alt="Larasati Pramesti memegang buket bunga putih" loading="lazy" style="object-position:50% 20%"></picture></div>
           <p class="kick rv">Mempelai Wanita</p>
           <p class="nick rv" aria-hidden="true">Laras</p>
           <h3 class="rv">Larasati Pramesti</h3>
@@ -553,7 +558,7 @@ html.lb-open{overflow:hidden}
         </article>
         <p class="amp rv" aria-hidden="true">&amp;</p>
         <article class="person">
-          <div class="ph rv" data-mk="br"><img src="../foto/mempelai-pria.jpg" alt="Bima Arya Nugraha berdiri di jalan setapak berpohon" loading="lazy" style="object-position:50% 22%"></div>
+          <div class="ph rv" data-mk="br"><picture><source type="image/webp" srcset="../foto/webp/mempelai-pria-480.webp 480w, ../foto/webp/mempelai-pria.webp 640w" sizes="(min-width: 446px) 330px, 74vw"><img src="../foto/mempelai-pria.jpg" alt="Bima Arya Nugraha berdiri di jalan setapak berpohon" loading="lazy" style="object-position:50% 22%"></picture></div>
           <p class="kick rv">Mempelai Pria</p>
           <p class="nick rv" aria-hidden="true">Bima</p>
           <h3 class="rv">Bima Arya Nugraha</h3>
@@ -571,21 +576,21 @@ html.lb-open{overflow:hidden}
       <header class="hd"><p class="kick rv">Kisah Kami</p><h2 id="h-story" class="rv" style="--rd:.1s">Kelopak demi <em>Kelopak</em></h2></header>
       <ol class="chs">
         <li class="ch">
-          <div class="ph rv" data-mk="c"><img src="../foto/galeri-1.jpg" alt="Laras dan Bima di jalan setapak berpohon kelapa" loading="lazy" style="object-position:50% 62%"></div>
+          <div class="ph rv" data-mk="c"><picture><source type="image/webp" srcset="../foto/webp/galeri-1.webp"><img src="../foto/galeri-1.jpg" alt="Laras dan Bima di jalan setapak berpohon kelapa" loading="lazy" style="object-position:50% 62%"></picture></div>
           <div class="txt">
             <p class="yr rv">2019</p><h3 class="rv" style="--rd:.1s">Bertemu</h3>
             <p class="t rv" style="--rd:.2s">Sebuah acara kampus mempertemukan dua orang yang sama-sama datang terlambat. Kursi yang tersisa hanya dua, bersebelahan di barisan paling belakang.</p>
           </div>
         </li>
         <li class="ch">
-          <div class="ph rv" data-mk="d"><img src="../foto/galeri-3.jpg" alt="Laras dan Bima berpiknik di padang rumput" loading="lazy" style="object-position:50% 58%"></div>
+          <div class="ph rv" data-mk="d"><picture><source type="image/webp" srcset="../foto/webp/galeri-3.webp"><img src="../foto/galeri-3.jpg" alt="Laras dan Bima berpiknik di padang rumput" loading="lazy" style="object-position:50% 58%"></picture></div>
           <div class="txt">
             <p class="yr rv">2023</p><h3 class="rv" style="--rd:.1s">Bersama</h3>
             <p class="t rv" style="--rd:.2s">Dari obrolan singkat menjadi kebiasaan; dari kebiasaan menjadi rumah. Kami belajar menunggu, belajar mengalah, dan belajar pulang.</p>
           </div>
         </li>
         <li class="ch">
-          <div class="ph rv" data-mk="b"><img src="../foto/galeri-4.jpg" alt="Tangan Laras dan Bima dengan cincin di atas buket mawar putih" loading="lazy" style="object-position:50% 40%"></div>
+          <div class="ph rv" data-mk="b"><picture><source type="image/webp" srcset="../foto/webp/galeri-4.webp"><img src="../foto/galeri-4.jpg" alt="Tangan Laras dan Bima dengan cincin di atas buket mawar putih" loading="lazy" style="object-position:50% 40%"></picture></div>
           <div class="txt">
             <p class="yr rv">2026</p><h3 class="rv" style="--rd:.1s">Selamanya</h3>
             <p class="t rv" style="--rd:.2s">Lamaran sederhana di hadapan keluarga, lalu kami memilih satu tanggal: Minggu, 12 Desember 2027.</p>
@@ -652,12 +657,12 @@ html.lb-open{overflow:hidden}
     <div class="wrap">
       <header class="hd"><p class="kick rv">Galeri</p><h2 id="h-gal" class="rv" style="--rd:.1s">Taman <em>Kenangan</em></h2></header>
       <div class="grid">
-        <button class="gi g1" type="button" aria-label="Perbesar foto: Laras dan Bima di jalan setapak berpohon kelapa"><span class="ph rv" data-mk="c"><img src="../foto/galeri-1.jpg" alt="" loading="lazy" style="object-position:50% 62%"></span></button>
-        <button class="gi g2" type="button" aria-label="Perbesar foto: Laras dan Bima tertawa berdekatan"><span class="ph rv" data-mk="d" style="--rd:.08s"><img src="../foto/galeri-2.jpg" alt="" loading="lazy"></span></button>
-        <button class="gi g3" type="button" aria-label="Perbesar foto: Piknik sore di padang rumput"><span class="ph rv" data-mk="br" style="--rd:.16s"><img src="../foto/galeri-3.jpg" alt="" loading="lazy"></span></button>
-        <button class="gi g4" type="button" aria-label="Perbesar foto: Berjalan di sawah terasering saat senja"><span class="ph rv" data-mk="a"><img src="../foto/galeri-6.jpg" alt="" loading="lazy"></span></button>
-        <button class="gi g5" type="button" aria-label="Perbesar foto: Cincin pernikahan di atas buket mawar putih"><span class="ph rv" data-mk="b" style="--rd:.08s"><img src="../foto/galeri-4.jpg" alt="" loading="lazy"></span></button>
-        <button class="gi g6" type="button" aria-label="Perbesar foto: Laras dan Bima di depan pelaminan bunga putih"><span class="ph rv" data-mk="d" style="--rd:.16s"><img src="../foto/galeri-5.jpg" alt="" loading="lazy"></span></button>
+        <button class="gi g1" type="button" aria-label="Perbesar foto: Laras dan Bima di jalan setapak berpohon kelapa"><span class="ph rv" data-mk="c"><picture><source type="image/webp" srcset="../foto/webp/galeri-1.webp"><img src="../foto/galeri-1.jpg" alt="" loading="lazy" style="object-position:50% 62%"></picture></span></button>
+        <button class="gi g2" type="button" aria-label="Perbesar foto: Laras dan Bima tertawa berdekatan"><span class="ph rv" data-mk="d" style="--rd:.08s"><picture><source type="image/webp" srcset="../foto/webp/galeri-2.webp"><img src="../foto/galeri-2.jpg" alt="" loading="lazy"></picture></span></button>
+        <button class="gi g3" type="button" aria-label="Perbesar foto: Piknik sore di padang rumput"><span class="ph rv" data-mk="br" style="--rd:.16s"><picture><source type="image/webp" srcset="../foto/webp/galeri-3.webp"><img src="../foto/galeri-3.jpg" alt="" loading="lazy"></picture></span></button>
+        <button class="gi g4" type="button" aria-label="Perbesar foto: Berjalan di sawah terasering saat senja"><span class="ph rv" data-mk="a"><picture><source type="image/webp" srcset="../foto/webp/galeri-6.webp"><img src="../foto/galeri-6.jpg" alt="" loading="lazy"></picture></span></button>
+        <button class="gi g5" type="button" aria-label="Perbesar foto: Cincin pernikahan di atas buket mawar putih"><span class="ph rv" data-mk="b" style="--rd:.08s"><picture><source type="image/webp" srcset="../foto/webp/galeri-4.webp"><img src="../foto/galeri-4.jpg" alt="" loading="lazy"></picture></span></button>
+        <button class="gi g6" type="button" aria-label="Perbesar foto: Laras dan Bima di depan pelaminan bunga putih"><span class="ph rv" data-mk="d" style="--rd:.16s"><picture><source type="image/webp" srcset="../foto/webp/galeri-5.webp"><img src="../foto/galeri-5.jpg" alt="" loading="lazy"></picture></span></button>
       </div>
       <p class="hint rv">Ketuk foto untuk memperbesar.</p>
     </div>
@@ -737,7 +742,7 @@ html.lb-open{overflow:hidden}
     <div class="dome" aria-hidden="true"><div class="glow"></div><svg viewBox="0 0 1000 500" preserveAspectRatio="none"><path class="rib" d="M500 250C430 330 300 420 120 500"/><path class="rib" d="M500 250C470 340 410 430 330 500"/><path class="rib" d="M500 250C530 340 590 430 670 500"/><path class="rib" d="M500 250C570 330 700 420 880 500"/><ellipse class="rib" cx="500" cy="250" rx="150" ry="62"/><ellipse class="rib" cx="500" cy="250" rx="300" ry="135"/><ellipse class="rib" cx="500" cy="250" rx="460" ry="214"/></svg></div>
     <div class="petals" data-set="closing" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="ph rv" data-mk="a"><img src="../foto/galeri-5.jpg" alt="Laras dan Bima di depan pelaminan bunga putih" loading="lazy" style="object-position:50% 45%"></div>
+      <div class="ph rv" data-mk="a"><picture><source type="image/webp" srcset="../foto/webp/galeri-5.webp"><img src="../foto/galeri-5.jpg" alt="Laras dan Bima di depan pelaminan bunga putih" loading="lazy" style="object-position:50% 45%"></picture></div>
       <p class="rv">Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
       <p class="wass rv" style="--rd:.1s">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
       <p class="kick rv" style="--rd:.15s">Kami yang Berbahagia</p>
@@ -884,7 +889,9 @@ $$(".ph[data-mk]").forEach((ph) => {
   const url = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120' preserveAspectRatio='none'><path d='${d}'/></svg>`)}")`;
   m.className = "pm";
   m.style.webkitMaskImage = m.style.maskImage = url;
-  m.append(ph.querySelector("img"));
+  // Foto dipindah bersama <picture>-nya, supaya versi WebP tetap dipakai.
+  const img = ph.querySelector("img");
+  m.append(img.closest("picture") || img);
   ph.prepend(m);
   // Bayangan: bentuk kelopak yang sama, di bawah foto.
   const sh = document.createElement("span");
@@ -1196,7 +1203,9 @@ let cur = 0, opener = 0;
 let lbHist = false;
 function show(i, dir = 0) {
   cur = (i + items.length) % items.length;
-  const sd = items[cur].querySelector("img").getAttribute("src"), hd = sd.replace("../foto/", "../foto/hd/");
+  // Selagi foto HD (JPEG, dari src) dimuat, tampil foto yang sudah diunduh halaman (currentSrc: WebP bila didukung),
+  // supaya foto yang sama tidak diunduh lagi sebagai JPEG.
+  const im = items[cur].querySelector("img"), hd = im.getAttribute("src").replace("../foto/", "../foto/hd/"), sd = im.currentSrc || im.getAttribute("src");
   lbImg.src = sd;
   lbImg.alt = items[cur].getAttribute("aria-label").replace(/^Perbesar foto: /, "");
   const pre = new Image();
@@ -1267,6 +1276,39 @@ function pending(form) {
     if (focused) btn.focus({ preventScroll: true });
   };
 }
+// Galat isian: kolom yang salah (kosong, atau err.kolom dari server) diberi aria-invalid dan aria-describedby ke pesan
+// galat, lalu difokus. Galat tanpa kolom yang dikenal (koneksi, server) tetap galat seluruh form, tanpa aria-invalid.
+const FIELD = new Map([["nama", "name"], ["telepon", "phone"], ["kehadiran", "att"], ["jumlah", "count"], ["pesan", "msg"]]);
+const marked = (err) => [...err.closest("form").querySelectorAll(`[aria-describedby~="${err.id}"]`)];
+function showErr(err, text, kolom) {
+  hideErr(err);
+  err.textContent = text;
+  err.hidden = false;
+  const c = FIELD.has(kolom) ? err.closest("form").elements[FIELD.get(kolom)] : null;
+  const els = (c instanceof RadioNodeList ? [...c] : c ? [c] : []).filter((el) => !el.disabled);
+  for (const el of els) {
+    el.setAttribute("aria-invalid", "true");
+    el.setAttribute("aria-describedby", `${el.getAttribute("aria-describedby") || ""} ${err.id}`.trim());
+  }
+  // Pilihan kehadiran: fokus ke pilihan yang tercentang, atau pilihan pertama.
+  (els.find((el) => el.checked) || els[0])?.focus();
+}
+// Pesan disembunyikan: tanda di kolomnya ikut dilepas (id lain di aria-describedby tetap).
+function hideErr(err) {
+  err.hidden = true;
+  for (const el of marked(err)) {
+    const ids = el.getAttribute("aria-describedby").split(/\s+/).filter((id) => id && id !== err.id);
+    if (ids.length) el.setAttribute("aria-describedby", ids.join(" ")); else el.removeAttribute("aria-describedby");
+    el.removeAttribute("aria-invalid");
+  }
+}
+// Pesan galat hilang begitu tamu mengubah kolom yang salah; galat seluruh form hilang saat isian mana pun diubah.
+function watchErr(err) {
+  for (const ev of ["input", "change"]) err.closest("form").addEventListener(ev, (e) => {
+    const m = marked(err);
+    if (!m.length || m.includes(e.target)) hideErr(err);
+  });
+}
 const rsvpForm = $("#rsvpForm"), rsvpDone = $("#rsvpDone");
 const syncCount = () => {
   const no = rsvpForm.att.value === "Tidak hadir";
@@ -1291,7 +1333,7 @@ function showDone(r, focus) {
 function closeRsvp(focus) {
   for (const el of rsvpForm.elements) el.disabled = true;
   rsvpForm.classList.add("tutup");
-  $("#rsvpErr").hidden = true;
+  hideErr($("#rsvpErr"));
   const note = $("#rsvpTutup"), edit = $("#rsvpEdit");
   edit.hidden = true;
   // Jawaban tamu sedang tampil: catatan dipindah ke tempat tombol "Ubah Jawaban".
@@ -1299,19 +1341,17 @@ function closeRsvp(focus) {
   note.hidden = false;
   if (focus) note.focus();
 }
-// Pesan galat hilang begitu tamu memperbaiki isiannya.
-for (const ev of ["input", "change"]) rsvpForm.addEventListener(ev, () => { $("#rsvpErr").hidden = true; });
+watchErr($("#rsvpErr"));
 rsvpForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const err = $("#rsvpErr");
   const name = rsvpForm.name.value.trim(), att = rsvpForm.att.value;
   if (!name || !att) {
-    err.textContent = !name ? "Mohon isi nama Anda." : "Mohon pilih kehadiran.";
-    err.hidden = false;
-    (!name ? rsvpForm.name : rsvpForm.att[0]).focus();
+    if (!name) showErr(err, "Mohon isi nama Anda.", "nama");
+    else showErr(err, "Mohon pilih kehadiran.", "kehadiran");
     return;
   }
-  err.hidden = true;
+  hideErr(err);
   const r = { name: name.slice(0, 80), att, count: att === "Hadir" ? Number(rsvpForm.count.value) : 0, at: Date.now() };
   if (ACARA.aktif) {
     const restore = pending(rsvpForm);
@@ -1321,7 +1361,7 @@ rsvpForm.addEventListener("submit", async (e) => {
       restore();
       // Menurut server konfirmasi sudah ditutup (hari acara lewat): form ditutup, bukan sekadar pesan galat.
       if (x.kode === "rsvp_ditutup") closeRsvp(rsvpForm.contains(document.activeElement));
-      else { err.textContent = x.message; err.hidden = false; }
+      else showErr(err, x.message, x.kolom);
       return;
     }
     restore();
@@ -1416,22 +1456,23 @@ $("#wMore").addEventListener("click", async () => {
   }
   renderWishes();
 });
+watchErr($("#wishErr"));
 $("#wishForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const fm = e.target, err = $("#wishErr");
   const name = fm.name.value.trim(), msg = fm.msg.value.trim();
   if (!name || !msg) {
-    err.textContent = !name ? "Mohon isi nama Anda." : "Mohon tulis ucapan Anda.";
-    err.hidden = false;
-    (!name ? fm.name : fm.msg).focus();
+    if (!name) showErr(err, "Mohon isi nama Anda.", "nama");
+    else showErr(err, "Mohon tulis ucapan Anda.", "pesan");
     return;
   }
-  err.hidden = true;
+  hideErr(err);
   if (ACARA.aktif) {
     const restore = pending(fm);
+    // restore() dulu, baru galat: kolom yang salah menurut server mendapat fokus, bukan tombol kirim.
     try { await ACARA.kirimUcapan({ nama: name.slice(0, 80), pesan: msg.slice(0, 500) }, fm); }
-    catch (x) { err.textContent = x.message; err.hidden = false; return; }
-    finally { restore(); }
+    catch (x) { restore(); showErr(err, x.message, x.kolom); return; }
+    restore();
   } else {
     const mine = savedWishes();
     mine.unshift({ name: name.slice(0, 80), msg: msg.slice(0, 500), at: Date.now() });
