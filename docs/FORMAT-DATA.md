@@ -1,6 +1,6 @@
 # Format data undangan
 
-> **Status:** portal admin belum dibuat; baru ada rencananya di [`RENCANA-MENGUNDANG.md`](RENCANA-MENGUNDANG.md). Dokumen ini menjelaskan kontrak yang disiapkan untuk portal itu. Yang sudah jalan hanya sisi tema: format data, penanda `data-isi…`, [`alat/isi-undangan.js`](../alat/isi-undangan.js), dan uji tema. Kata "portal" di bawah berarti portal yang direncanakan.
+> **Status:** portal admin sudah berjalan di `https://invitation.helonoia.com/admin/` (repo [`mengundang-api`](https://github.com/felicidad126/mengundang-api)), tetapi baru mengelola acara, RSVP, dan ucapan. Fitur yang memakai dokumen ini, yaitu mengisi tema dengan data klien, pratinjau, dan menerbitkan undangan, belum ada di portal; rencananya di [`RENCANA-MENGUNDANG.md`](RENCANA-MENGUNDANG.md). Yang sudah jalan hanya sisi tema: format data, penanda `data-isi…`, [`alat/isi-undangan.js`](../alat/isi-undangan.js), dan uji tema. Kata "portal" di bawah berarti fitur isi data yang direncanakan itu.
 
 Supaya portal admin kelak bisa membuat undangan klien dari tema mana pun, setiap tema membaca datanya dari satu format yang sama. Dokumen ini menjelaskan format itu, cara tema ditandai, dan cara mengujinya.
 
