@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1f4d3a">
 <title>Laras &amp; Bima · Kaca Patri</title>
-<meta name="description" content="Undangan pernikahan Laras &amp; Bima, Sabtu 12 Desember 2026, Denpasar, Bali.">
+<meta name="description" content="Undangan pernikahan Laras &amp; Bima, Minggu 12 Desember 2027, Denpasar, Bali.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Undangan Pernikahan Laras &amp; Bima">
-<meta property="og:description" content="Sabtu, 12 Desember 2026 · Denpasar, Bali">
+<meta property="og:description" content="Minggu, 12 Desember 2027 · Denpasar, Bali">
 <meta property="og:image" content="https://invitation.helonoia.com/foto/cover.jpg">
 <!-- Kaca Patri: cahaya pagi yang jatuh melalui kaca berwarna jendela orsi (jendela kayu berkisi khas Persia era Safawi–Qajar,
      seperti di Masjid Nasir al-Mulk, Shiraz). Dinding plester gading, kisi kayu walnut, kaca hijau tua, merah beri, biru teal,
@@ -301,7 +301,10 @@ html.sda:not(.soft) main .light{animation:sway linear both;animation-timeline:--
 .g-foot{grid-area:foot;display:flex;flex-direction:column;align-items:inherit;gap:clamp(6px,1.3svh,12px)}
 .g-date{font:400 clamp(16px,2.4svh,19px)/1.35 var(--f-d);color:var(--ink)}
 .g-date i{font-style:italic;color:var(--teal)}
-.g-date .nw{white-space:nowrap}
+/* Satu kolom (ponsel): tanggal dan kota di dua baris, seperti tema lain, supaya baris kedua tidak diawali "·".
+   Berdampingan dengan jendela: satu baris dengan pemisah "·" (lihat @media di bawah). */
+.g-date .nw{display:block}
+.g-date .sep{display:none}
 .g-to{display:flex;flex-direction:column;align-items:inherit;gap:2px}
 .g-to-l{font-size:var(--fs-small);color:var(--ink)}
 .g-guest{font:500 clamp(22px,3.4svh,29px)/1.2 var(--f-d);color:var(--ink);overflow-wrap:anywhere;max-width:22ch}
@@ -313,6 +316,8 @@ html.sda:not(.soft) main .light{animation:sway linear both;animation-timeline:--
   .g-head{align-self:end;align-items:flex-start}
   .g-foot{align-self:start;align-items:flex-start}
   .g-to{align-items:flex-start}
+  .g-date .nw{display:inline;white-space:nowrap}
+  .g-date .sep{display:inline}
   .g-names{font-size:clamp(34px,min(6.4vw,12.5svh),104px)}
   .g-win .win{height:min(calc(100svh - 44px),860px)}
   .g-l1{--lx:36%;--ly:66%;--lw:clamp(360px,48vw,800px);--lo:.4}
@@ -568,7 +573,7 @@ html.lb-open{overflow:hidden}
       </div>
     </div>
     <div class="g-foot">
-      <p class="g-date">Sabtu, 12&nbsp;Desember&nbsp;2026 <span class="nw">· <i>Denpasar, Bali</i></span></p>
+      <p class="g-date">Minggu, 12&nbsp;Desember&nbsp;2027 <span class="nw"><span class="sep">· </span><i>Denpasar, Bali</i></span></p>
       <div class="g-to"><p class="g-to-l">Kepada Yth. Bapak/Ibu/Saudara/i</p><p class="g-guest" id="guest">Tamu Undangan</p></div>
       <button class="btn" id="openBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10z"/><path d="M12 4v17M5 14h14"/></svg>Buka Undangan</button>
     </div>
@@ -640,7 +645,7 @@ html.lb-open{overflow:hidden}
         <li class="ch rv">
           <figure class="medal"><img src="../foto/galeri-4.jpg" alt="Tangan Laras dan Bima dengan cincin di atas buket mawar putih" loading="lazy" style="object-position:50% 40%"></figure>
           <p class="yr">2026</p><h3>Selamanya</h3>
-          <p class="t">Lamaran sederhana di hadapan keluarga, lalu kami memilih satu tanggal: Sabtu, 12&nbsp;Desember&nbsp;2026.</p>
+          <p class="t">Lamaran sederhana di hadapan keluarga, lalu kami memilih satu tanggal: Minggu, 12&nbsp;Desember&nbsp;2027.</p>
         </li>
       </ol>
     </div>
@@ -652,7 +657,7 @@ html.lb-open{overflow:hidden}
     <div class="light l-a" aria-hidden="true"></div>
     <div class="wrap">
       <p class="kick rv">Simpan Tanggalnya</p>
-      <h2 id="h-date" class="rv" style="--rd:.1s"><span class="d-day">Sabtu</span><span class="d-num">12 · 12 · 2026</span></h2>
+      <h2 id="h-date" class="rv" style="--rd:.1s"><span class="d-day">Minggu</span><span class="d-num">12 · 12 · 2027</span></h2>
       <div class="count rv" id="count" style="--rd:.2s" role="timer" aria-label="Hitung mundur menuju akad nikah">
         <div class="tile t1"><b data-u="d"></b><small>Hari</small></div>
         <div class="tile t2"><b data-u="h"></b><small>Jam</small></div>
@@ -673,7 +678,7 @@ html.lb-open{overflow:hidden}
           <div class="fan-mini draw" data-fan="41"></div>
           <p class="kick">Pagi</p>
           <h3>Akad Nikah</h3>
-          <p class="ev-date">Sabtu, 12 Desember 2026</p>
+          <p class="ev-date">Minggu, 12 Desember 2027</p>
           <p class="ev-time">09.00 – 10.30 <small>WITA</small></p>
           <p class="ev-venue">Rumah Keluarga Mempelai Wanita</p>
           <p class="ev-addr">Jl. Contoh Raya No. 1, Denpasar, Bali</p>
@@ -683,7 +688,7 @@ html.lb-open{overflow:hidden}
           <div class="fan-mini draw" data-fan="43"></div>
           <p class="kick">Malam</p>
           <h3>Resepsi</h3>
-          <p class="ev-date">Sabtu, 12 Desember 2026</p>
+          <p class="ev-date">Minggu, 12 Desember 2027</p>
           <p class="ev-time">19.00 – 21.30 <small>WITA</small></p>
           <p class="ev-venue">Gedung Serbaguna Contoh</p>
           <p class="ev-addr">Jl. Contoh Kedua No. 2, Denpasar, Bali</p>
@@ -718,7 +723,7 @@ html.lb-open{overflow:hidden}
   <section class="sec rsvp" id="rsvp" aria-labelledby="h-rsvp">
     <div class="light l-a" aria-hidden="true"></div>
     <div class="wrap">
-      <header class="hd"><p class="kick rv">Konfirmasi Kehadiran</p><h2 id="h-rsvp" class="rv" style="--rd:.1s">Akankah Anda <em>Hadir?</em></h2><p class="lead rv" style="--rd:.2s">Mohon kabari kami paling lambat <b>5 Desember 2026</b>, agar kami dapat menyiapkan tempat untuk Anda.</p></header>
+      <header class="hd"><p class="kick rv">Konfirmasi Kehadiran</p><h2 id="h-rsvp" class="rv" style="--rd:.1s">Akankah Anda <em>Hadir?</em></h2><p class="lead rv" style="--rd:.2s">Mohon kabari kami paling lambat <b>5 Desember 2027</b>, agar kami dapat menyiapkan tempat untuk Anda.</p></header>
       <div class="card rv">
         <div class="band draw" data-band="57" aria-hidden="true"></div>
         <form id="rsvpForm" novalidate>
@@ -800,7 +805,7 @@ html.lb-open{overflow:hidden}
 </main>
 
 <footer class="foot">
-  <p class="foot-mark">Laras &amp; Bima <span class="nw">· 12 · 12 · 2026</span></p>
+  <p class="foot-mark">Laras &amp; Bima <span class="nw">· 12 · 12 · 2027</span></p>
   <p>Tema <b>Kaca Patri</b> · cahaya pagi melalui kaca berwarna jendela orsi. Nama, tanggal, alamat, dan rekening adalah data contoh; foto contoh dibuat dengan AI.</p>
   <p>Font Playfair Display &amp; Spectral, SIL Open Font License 1.1.</p>
 </footer>
@@ -817,7 +822,7 @@ html.lb-open{overflow:hidden}
 </dialog>
 
 <script>
-const EVENT = {"bride":{"name":"Laras","fullName":"Larasati Pramesti","parents":"Putri dari Bapak Wiryo Hadi & Ibu Sekar Arum","instagram":"laras.contoh"},"groom":{"name":"Bima","fullName":"Bima Arya Nugraha","parents":"Putra dari Bapak Arif Hidayat & Ibu Siti Aminah","instagram":"bima.contoh"},"events":{"akad":{"startsAt":"2026-12-12T09:00:00+08:00","endsAt":"2026-12-12T10:30:00+08:00","timezone":"Asia/Makassar","venue":"Rumah Keluarga Mempelai Wanita","address":"Jl. Contoh Raya No. 1, Denpasar, Bali","lat":-8.65,"lng":115.2167},"resepsi":{"startsAt":"2026-12-12T19:00:00+08:00","timezone":"Asia/Makassar","endsAt":"2026-12-12T21:30:00+08:00","venue":"Gedung Serbaguna Contoh","address":"Jl. Contoh Kedua No. 2, Denpasar, Bali","lat":-8.66,"lng":115.21}}};
+const EVENT = {"bride":{"name":"Laras","fullName":"Larasati Pramesti","parents":"Putri dari Bapak Wiryo Hadi & Ibu Sekar Arum","instagram":"laras.contoh"},"groom":{"name":"Bima","fullName":"Bima Arya Nugraha","parents":"Putra dari Bapak Arif Hidayat & Ibu Siti Aminah","instagram":"bima.contoh"},"events":{"akad":{"startsAt":"2027-12-12T09:00:00+08:00","endsAt":"2027-12-12T10:30:00+08:00","timezone":"Asia/Makassar","venue":"Rumah Keluarga Mempelai Wanita","address":"Jl. Contoh Raya No. 1, Denpasar, Bali","lat":-8.65,"lng":115.2167},"resepsi":{"startsAt":"2027-12-12T19:00:00+08:00","timezone":"Asia/Makassar","endsAt":"2027-12-12T21:30:00+08:00","venue":"Gedung Serbaguna Contoh","address":"Jl. Contoh Kedua No. 2, Denpasar, Bali","lat":-8.66,"lng":115.21}}};
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const html = document.documentElement;
@@ -1193,7 +1198,7 @@ const syncCount = () => {
 rsvpForm.addEventListener("change", syncCount);
 function showDone(r, focus) {
   $("#rsvpMsg").textContent = r.att === "Hadir"
-    ? `${r.name}, kehadiran Anda tercatat untuk ${r.count} orang. Sampai jumpa pada 12 Desember 2026.`
+    ? `${r.name}, kehadiran Anda tercatat untuk ${r.count} orang. Sampai jumpa pada 12 Desember 2027.`
     : `${r.name}, terima kasih telah mengabari kami. Doa dan restu Anda sangat berarti.`;
   rsvpForm.hidden = true;
   rsvpDone.hidden = false;

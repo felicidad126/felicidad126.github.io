@@ -31,7 +31,7 @@ Contoh lengkap: [`alat/contoh-data.json`](../alat/contoh-data.json) (data contoh
 | `rsvpDeadline` | `YYYY-MM-DD`. Server menutup RSVP di akhir hari ini menurut zona acara |
 | `photoBase` | Folder foto. Demo: `../foto/`. Klien: `/u/<slug>/foto/` |
 | `bride`, `groom` | `name` (panggilan), `fullName`, `child` ("Putri", "Putri kedua"), `father`, `mother` (lengkap dengan "Bapak"/"Ibu", boleh "(Alm.)"), `instagram` (tanpa @, opsional), `photo` |
-| `events.akad`, `events.resepsi` | Acara pertama dan kedua. `label` ("Akad Nikah", "Pemberkatan", "Resepsi"), `startsAt`/`endsAt` (ISO dengan offset zona, mis. `2026-12-12T09:00:00+08:00`), `timezone` (`Asia/Jakarta`, `Asia/Makassar`, `Asia/Jayapura`), `venue`, `address`, `mapsUrl` (atau `lat`/`lng`) |
+| `events.akad`, `events.resepsi` | Acara pertama dan kedua. `label` ("Akad Nikah", "Pemberkatan", "Resepsi"), `startsAt`/`endsAt` (ISO dengan offset zona, mis. `2027-12-12T09:00:00+08:00`), `timezone` (`Asia/Jakarta`, `Asia/Makassar`, `Asia/Jayapura`), `venue`, `address`, `mapsUrl` (atau `lat`/`lng`) |
 | `cover` | Foto sampul |
 | `story` | Maksimal 3 momen: `year`, `title`, `text`, `photo` |
 | `gallery` | Foto galeri, urutannya sama dengan di undangan: `file`, `alt`, `caption` (opsional) |
@@ -59,13 +59,13 @@ webp/<file>-480.webp  WebP 480 px (sampul dan foto mempelai)
 | Kunci | Contoh |
 |---|---|
 | `couple`, `coupleAnd` | "Laras & Bima", "Laras dan Bima" |
-| `date.long`, `date.short`, `date.dayName`, `date.day`, `date.month`, `date.year`, `date.monthYear` | "Sabtu, 12 Desember 2026", "12 Desember 2026", "Sabtu", "12", "Desember", "2026", "Desember 2026" |
-| `date.dots`, `date.dotsSpaced` | "12.12.2026", "12 · 12 · 2026" |
+| `date.long`, `date.short`, `date.dayName`, `date.day`, `date.month`, `date.year`, `date.monthYear` | "Minggu, 12 Desember 2027", "12 Desember 2027", "Minggu", "12", "Desember", "2027", "Desember 2027" |
+| `date.dots`, `date.dotsSpaced` | "12.12.2027", "12 · 12 · 2027" |
 | `zone.short`, `zone.long` | "WITA", "Waktu Indonesia Tengah" |
-| `rsvpDeadlineLong` | "5 Desember 2026" |
+| `rsvpDeadlineLong` | "5 Desember 2027" |
 | `bride.parents`, `bride.childOfFather`, `bride.family` | "Putri dari Bapak Wiryo Hadi & Ibu Sekar Arum", "Putri dari Bapak Wiryo Hadi", "Keluarga Bapak Wiryo Hadi & Ibu Sekar Arum" |
 | `bride.instagramHandle`, `bride.instagramUrl` | "@laras.contoh", "https://instagram.com/laras.contoh" |
-| `events.akad.dateLong`, `.timeRange`, `.timeRangeZone`, `.zone`, `.mapsUrl` | "Sabtu, 12 Desember 2026", "09.00 – 10.30", "09.00 – 10.30 WITA", "WITA", tautan Google Maps |
+| `events.akad.dateLong`, `.timeRange`, `.timeRangeZone`, `.zone`, `.mapsUrl` | "Minggu, 12 Desember 2027", "09.00 – 10.30", "09.00 – 10.30 WITA", "WITA", tautan Google Maps |
 | `gifts.accounts.0.numberDisplay`, `.copyWhat` | "1234 5678 90", "Nomor rekening" atau "Nomor dompet digital" |
 | `gifts.address.copy` | "Larasati Pramesti, Jl. Contoh Raya No. 1, Denpasar, Bali" |
 

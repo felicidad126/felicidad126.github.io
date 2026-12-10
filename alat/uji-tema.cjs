@@ -25,7 +25,7 @@ const CONTOH = JSON.parse(fs.readFileSync(path.join(__dirname, "contoh-data.json
 const UJI = JSON.parse(fs.readFileSync(path.join(__dirname, "uji-data.json"), "utf8"));
 const LARANGAN = [
   "Laras", "Bima", "Pramesti", "Wiryo", "Sekar Arum", "Arif Hidayat", "Siti Aminah", "laras.contoh", "bima.contoh",
-  "Denpasar", "Contoh Raya", "Contoh Kedua", "Serbaguna", "Rumah Keluarga", "Desember 2026", "2026-12", "12.12.2026",
+  "Denpasar", "Contoh Raya", "Contoh Kedua", "Serbaguna", "Rumah Keluarga", "Desember 2027", "2027-12", "12.12.2027",
   "WITA", "Makassar", "1234", "0812", "-8.65", "115.21", "data contoh", "Assalamu", "Wassalamu", "Allah SWT",
   "Bertemu", "Selamanya", "Awal cerita", "Tawa kita",
 ];
@@ -176,7 +176,7 @@ async function ujiTema(browser, base, tema) {
     await page.waitForTimeout(800);
     const teks = await page.evaluate(() => document.body.innerText.replace(/\s+/g, " "));
     for (const t of HARUS_TAMPIL) if (!teks.includes(t)) gagal.push(`tampil: "${t}" tidak terlihat`);
-    for (const t of ["Laras", "Denpasar", "Desember 2026"]) if (teks.includes(t)) gagal.push(`tampil: masih terlihat "${t}"`);
+    for (const t of ["Laras", "Denpasar", "Desember 2027"]) if (teks.includes(t)) gagal.push(`tampil: masih terlihat "${t}"`);
     const rusak = await page.evaluate(() => Array.from(document.images).filter((im) => im.complete && im.currentSrc && !im.naturalWidth).map((im) => im.currentSrc));
     gagal.push(...rusak.map((s) => `tampil: foto gagal dimuat ${s}`));
     const kalender = await page.evaluate(() => { const a = document.querySelector('a[href*="calendar.google.com"]'); return a ? decodeURIComponent(a.href) : ""; });

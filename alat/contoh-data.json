@@ -4,7 +4,7 @@
   "eventType": "wedding",
   "greeting": "islami",
   "city": "Denpasar, Bali",
-  "rsvpDeadline": "2026-12-05",
+  "rsvpDeadline": "2027-12-05",
   "photoBase": "../foto/",
   "bride": {
     "name": "Laras",
@@ -27,8 +27,8 @@
   "events": {
     "akad": {
       "label": "Akad Nikah",
-      "startsAt": "2026-12-12T09:00:00+08:00",
-      "endsAt": "2026-12-12T10:30:00+08:00",
+      "startsAt": "2027-12-12T09:00:00+08:00",
+      "endsAt": "2027-12-12T10:30:00+08:00",
       "timezone": "Asia/Makassar",
       "venue": "Rumah Keluarga Mempelai Wanita",
       "address": "Jl. Contoh Raya No. 1, Denpasar, Bali",
@@ -37,8 +37,8 @@
     },
     "resepsi": {
       "label": "Resepsi",
-      "startsAt": "2026-12-12T19:00:00+08:00",
-      "endsAt": "2026-12-12T21:30:00+08:00",
+      "startsAt": "2027-12-12T19:00:00+08:00",
+      "endsAt": "2027-12-12T21:30:00+08:00",
       "timezone": "Asia/Makassar",
       "venue": "Gedung Serbaguna Contoh",
       "address": "Jl. Contoh Kedua No. 2, Denpasar, Bali",
