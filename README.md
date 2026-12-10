@@ -41,6 +41,7 @@ Font yang tidak ditandai "disimpan di repo" dimuat dari Google Fonts. Semua font
 |---|---|---|
 | `?to=Nama%20Tamu` | Menampilkan nama tamu di sampul dan mengisi form RSVP | Semua tema |
 | `?motion=full` | Animasi penuh, mengabaikan setelan kurangi-animasi di perangkat | Semua tema dan halaman brand |
+| `?motion=calm` | Gerak lebih tenang: sampul memudar tanpa kuncup kelopak, dan kelopak tidak bergeser atau berputar saat digulir | Hanya Kelopak Mimpi |
 | `?open` | Langsung membuka undangan, melewati sampul | Semua tema |
 | `?tema=<folder>` | Memilih tema yang ditampilkan di bilah demo. Parameter lain (`to`, `motion`, `open`) diteruskan ke tema | Hanya `demo/` |
 
@@ -107,6 +108,8 @@ Perangkat bisa meminta situs mengurangi gerak (`prefers-reduced-motion`). Di iPh
 
 - **Mode halus** (Lengkung Sage, Parallax & Sway, Garis Editorial, Truntum Terakota, Edisi Monokrom, Amplop Linen, Biru Kabut, Kaca Patri): animasi kecil tetap jalan (memudar, kilau, ornamen melayang dan berayun kecil, garis tergambar, hitung mundur). Gerak besar dimatikan atau diganti memudar: parallax, efek kemiringan HP dan kursor, zoom besar, dan geser jauh, termasuk saat sampul dibuka.
 - **Selalu penuh** (Kelopak Mimpi, Riviera Kobalt): setelan perangkat diabaikan, seperti undangan pesaing. Untuk kembali mengikuti setelan perangkat, lihat komentar di skrip `<head>` tema itu.
+
+Pemilik undangan Kelopak Mimpi yang ingin gerak lebih tenang bisa memakai `?motion=calm`. Parameter ini juga tidak melihat setelan perangkat. Saat dibuka, sampul cukup memudar lewat cahaya, tanpa kuncup kelopak yang membesar memenuhi layar. Kelopak juga tidak bergeser dan berputar mengikuti gulir, tetapi tetap mengikuti kursor atau kemiringan HP.
 
 `?motion=full` memaksa animasi penuh di semua tema. Katalog menawarkan tombol "Tampilkan dengan animasi penuh" untuk demo di perangkat dengan setelan ini.
 

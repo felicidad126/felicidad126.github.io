@@ -24,12 +24,16 @@
 // undangan pesaing: browser bisa meminta kurangi gerak walau pemilik HP tidak merasa menyalakannya, dan undangan
 // lalu tampil datar. Jalur .calm / !FULL di bawah sementara tidak terpakai; untuk kembali mengikuti setelan perangkat,
 // ganti `full` dengan: !matchMedia("(prefers-reduced-motion: reduce)").matches || new URLSearchParams(location.search).get("motion") === "full".
+// ?motion=calm (pilihan pemilik undangan, juga tanpa melihat setelan perangkat; bukan jalur .calm): saat dibuka, sampul
+// cukup memudar lewat cahaya tanpa kuncup kelopak yang membesar memenuhi layar, dan kelopak tidak bergeser serta berputar
+// mengikuti gulir (tanpa .sda dan tanpa parallax gulir skrip, lihat PAR_Y). Gerak lain tetap sama, termasuk kelopak
+// yang mengikuti kursor atau kemiringan HP. ?motion=full (atau tanpa parameter) tetap beranimasi penuh.
 (() => {
-  const full = true;
+  const full = true, calm = new URLSearchParams(location.search).get("motion") === "calm";
   document.documentElement.classList.add(full ? "motion" : "calm");
   // .sda: browser menjalankan animasi terikat gulir (animation-timeline), sehingga parallax gulir kelopak dihitung
   // compositor, bukan skrip tiap frame. Tanpa dukungan (iOS lama), parallax dihitung skrip seperti sebelumnya.
-  if (full && typeof CSS !== "undefined" && CSS.supports("animation-timeline: view()")) document.documentElement.classList.add("sda");
+  if (full && !calm && typeof CSS !== "undefined" && CSS.supports("animation-timeline: view()")) document.documentElement.classList.add("sda");
 })();
 </script>
 <style>
@@ -69,7 +73,7 @@ h2 em,.salam h2 small,.wass{word-spacing:.16em}
 .btn:active{transform:translateY(1px) scale(.98)}
 .btn svg{width:18px;height:18px;flex:none}
 .btn.line{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 1px currentColor}
-.btn.sm{min-height:42px;padding:10px 20px;font-size:12px}
+.btn.sm{min-height:44px;padding:10px 20px;font-size:12px}
 /* Kilau sampanye metalik yang lewat sesekali di tombol utama. */
 .btn:not(.line)::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(232,211,166,.0) 36%,rgba(244,228,194,.55) 48%,rgba(232,211,166,.0) 60%,transparent 66%);transform:translateX(-110%);pointer-events:none}
 html.motion .btn:not(.line)::after{animation:glint 7s 2.6s ease-in-out infinite}
@@ -463,7 +467,8 @@ html.calm .music.tuck{transform:none}
 #lbX{top:max(14px,env(safe-area-inset-top));right:14px}
 #lbPrev{left:12px;top:50%;translate:0 -50%}
 #lbNext{right:12px;top:50%;translate:0 -50%}
-@media (hover:none){#lbPrev,#lbNext{display:none}}
+/* Layar sentuh: tombol pindah foto di bawah, supaya tidak menutupi foto (geser kiri/kanan tetap bisa). */
+@media (hover:none){#lbPrev,#lbNext{top:auto;bottom:max(18px,env(safe-area-inset-bottom));translate:none}}
 html.lb-open{overflow:hidden}
 </style>
 <noscript><style>.gate{display:none}body.locked{overflow:auto;height:auto}.rv,.split .w,.ph img{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}.ph{filter:drop-shadow(0 22px 26px rgba(74,51,64,.22))}.music{display:none}</style></noscript>
@@ -527,7 +532,7 @@ html.lb-open{overflow:hidden}
   <section class="sec salam" aria-labelledby="h-salam">
     <div class="petals" data-set="salam" aria-hidden="true"></div>
     <div class="wrap">
-      <h2 id="h-salam" class="rv">Assalamu'alaikum<small>Warahmatullahi Wabarakatuh</small></h2>
+      <h2 id="h-salam" class="rv">Assalamu'alaikum <small>Warahmatullahi Wabarakatuh</small></h2>
       <p class="rv" style="--rd:.15s">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir di hari pernikahan kami, dan menjadi bagian dari taman kecil kebahagiaan yang kami rawat bersama.</p>
     </div>
   </section>
@@ -683,6 +688,7 @@ html.lb-open{overflow:hidden}
           <h3>Terima kasih</h3>
           <p id="rsvpMsg" role="status"></p>
           <button class="btn line sm" type="button" id="rsvpEdit">Ubah Jawaban</button>
+          <p class="note" data-catatan="rsvp">Preview: data tersimpan di perangkat ini saja.</p>
         </div>
       </div>
     </div>
@@ -765,6 +771,8 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const html = document.documentElement;
 const params = new URLSearchParams(location.search);
 const FULL = html.classList.contains("motion");
+// ?motion=calm: pembuka tanpa kuncup kelopak dan kelopak tanpa parallax gulir (lihat skrip di <head>).
+const CALM = params.get("motion") === "calm";
 // Layar sentuh (HP/tablet): beberapa efek blur yang tidak bisa dijalankan compositor dilewati.
 const COARSE = matchMedia("(pointer: coarse)").matches;
 const f = (v) => Math.round(v * 10) / 10;
@@ -955,7 +963,8 @@ if (SDA) {
 function paint() {
   praf = 0;
   cx += (tx - cx) * .09; cy += (ty - cy) * .09;
-  if (SDA) {
+  // ?motion=calm memakai jalur ini juga: hanya kursor/kemiringan HP, tanpa parallax gulir.
+  if (SDA || CALM) {
     for (const box of VIS) for (const el of box.children) {
       const k = +el.dataset.k || 1, x = f(cx * k * 18), y = f(cy * k * 14);
       // Hanya ditulis bila berubah: tiap tulisan menghitung ulang style kelopak itu.
@@ -1004,8 +1013,8 @@ function listenTilt() {
 // iPhone tidak mengirim apa pun, jadi di iPhone kelopak tetap melayang dan mengikuti gulir, hanya tidak mengikuti
 // kemiringan. Ada atau tidaknya requestPermission tidak dipakai untuk menebak perangkat: Chrome baru juga memilikinya.
 if (FULL) {
-  // Dengan html.sda posisi gulir tidak dipakai skrip (parallax gulir sudah di compositor).
-  if (!SDA) {
+  // Dengan html.sda posisi gulir tidak dipakai skrip (parallax gulir sudah di compositor); ?motion=calm tanpa parallax gulir.
+  if (!SDA && !CALM) {
     addEventListener("scroll", kickPaint, { passive: true });
     addEventListener("resize", kickPaint);
   }
@@ -1040,7 +1049,9 @@ if (params.has("open")) {
 }
 function openInvite() {
   gate.style.pointerEvents = "none";
-  Music.play();
+  // Langsung dari ketukan, supaya iPhone mengizinkan musik. Bila musik gagal (atau skripnya terhenti sebelum Music siap),
+  // undangan tetap terbuka tanpa musik, bukan tertahan di sampul.
+  try { Music.play(); } catch {}
   if (!FULL) {
     scrollTo(0, 0);
     unlock();
@@ -1059,9 +1070,10 @@ function openInvite() {
     el.animate([{ opacity: 1 }, { opacity: 0, transform: `translate3d(${f(dx * .7)}px,${f(dy * .7)}px,0) rotate(${dx > 0 ? 30 : -30}deg)` }], { duration: 1100, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
   });
   // 2. Kuncup: tujuh kelopak (sudut dan ukuran tak beraturan, bukan bentuk bintang) tumbuh di tengah.
+  //    ?motion=calm: tanpa kuncup; sampul cukup memudar ke cahaya, lalu cahaya memudar ke undangan.
   const c = $(".bl-c", bloom), U = Math.min(W, H);
   const B = [["b", "blush", -150, .62], ["a", "lilac", -98, .56], ["c", "peach", -44, .6], ["b", "mauve", 6, .52], ["a", "champ", 58, .58], ["d", "blush", 112, .5], ["c", "lilac", 166, .56]];
-  c.innerHTML = B.map(([k, col, , s]) => `<div class="bp" style="--w:${f(U * s)}px">${petalSvg(k, col, col === "champ", !COARSE)}</div>`).join("");
+  if (!CALM) c.innerHTML = B.map(([k, col, , s]) => `<div class="bp" style="--w:${f(U * s)}px">${petalSvg(k, col, col === "champ", !COARSE)}</div>`).join("");
   bloom.hidden = false;
   const bg = $(".bl-bg", bloom);
   bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, delay: 380, easing: "ease", fill: "forwards" });
@@ -1350,12 +1362,18 @@ const ago = (t) => {
   for (const [u, n] of [["day", 86400], ["hour", 3600], ["minute", 60]]) if (Math.abs(s) >= n) return rtf.format(Math.round(s / n), u);
   return "baru saja";
 };
+// Ucapan yang tersimpan di perangkat ini (demo). Data rusak (bukan daftar, atau entri tanpa nama dan ucapan, mis. null)
+// dilewati, supaya tidak menghentikan skrip.
+const savedWishes = () => {
+  const v = store.get("wishes", []);
+  return Array.isArray(v) ? v.filter((w) => typeof w?.name === "string" && typeof w.msg === "string") : [];
+};
 let shown = 5;
 // Undangan klien: wishFail = daftar ucapan gagal dimuat (jumlah diganti pesan dan tombol "Coba lagi"); wishLoad = pemuatan
 // yang sedang berjalan. Selama itu jumlah tidak diperbarui: 0, atau 1 setelah tamu mengirim ucapan, menyesatkan.
 let wishFail = false, wishLoad = null;
 function renderWishes(fresh) {
-  const all = ACARA.aktif ? ACARA.ucapan : [...store.get("wishes", []), ...SEED];
+  const all = ACARA.aktif ? ACARA.ucapan : [...savedWishes(), ...SEED];
   $("#wList").replaceChildren(...all.slice(0, shown).map((w, i) => {
     const li = document.createElement("li");
     li.className = "wish";
@@ -1415,7 +1433,7 @@ $("#wishForm").addEventListener("submit", async (e) => {
     catch (x) { err.textContent = x.message; err.hidden = false; return; }
     finally { restore(); }
   } else {
-    const mine = store.get("wishes", []);
+    const mine = savedWishes();
     mine.unshift({ name: name.slice(0, 80), msg: msg.slice(0, 500), at: Date.now() });
     store.set("wishes", mine.slice(0, 30));
   }
@@ -1464,13 +1482,22 @@ var Music = (() => {
     musicBtn.setAttribute("aria-label", on ? "Jeda musik" : "Putar musik");
   }
   audio.addEventListener("waiting", () => busy(!audio.paused));
-  audio.addEventListener("playing", () => busy(false));
+  // Tombol mengikuti audio, juga bila diputar atau dijeda dari luar halaman (kontrol media, headset dicabut).
+  audio.addEventListener("playing", () => { setUi(true); busy(false); });
+  audio.addEventListener("pause", () => { setUi(false); busy(false); });
   // Berkas gagal diunduh atau tidak bisa diputar, juga di tengah lagu: tombol kembali mati; ketukan berikutnya mencoba lagi.
   audio.addEventListener("error", off);
   musicBtn.addEventListener("click", () => {
     // Ketukan saat musik menyala, atau saat masih memuat, mematikan/membatalkannya.
     if (!audio.paused) { audio.pause(); setUi(false); busy(false); return; }
     start();
+  });
+  // Tab disembunyikan (pindah aplikasi, layar dikunci): musik dijeda. Saat tab tampil lagi, musik diputar lagi hanya bila
+  // tadinya berbunyi atau sedang dimuat.
+  let resume = false;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { resume = !audio.paused; if (resume) audio.pause(); }
+    else if (resume) { resume = false; start(); }
   });
   return { play: start };
 })();

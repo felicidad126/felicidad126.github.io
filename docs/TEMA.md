@@ -161,7 +161,8 @@ Tema kesepuluh, di subfolder [`kelopak-mimpi/`](../kelopak-mimpi/): **taman kelo
 
 - Lihat: https://felicidad126.github.io/kelopak-mimpi/
 - Dengan nama tamu: https://felicidad126.github.io/kelopak-mimpi/?to=Nama%20Tamu
-- Selalu beranimasi penuh, juga di perangkat dengan setelan kurangi-animasi.
+- Gerak lebih tenang (sampul memudar tanpa kuncup kelopak, kelopak tanpa parallax gulir): https://felicidad126.github.io/kelopak-mimpi/?motion=calm
+- Selalu beranimasi penuh, juga di perangkat dengan setelan kurangi-animasi, kecuali dengan `?motion=calm`.
 
 Font Italiana, Urbanist, dan Ephesis dimuat dari Google Fonts, berlisensi SIL Open Font License 1.1.
 
