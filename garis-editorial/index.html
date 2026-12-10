@@ -1048,13 +1048,36 @@ function doaBelum(galat) {
   $("#rDoa").hidden = galat === null || !reply.classList.contains("sent");
   if (galat !== null) $("#rDoaMsg").textContent = `Jawaban Anda tercatat, tetapi doa belum terkirim. ${galat}`.trim();
 }
+// Galat isian di kartu: pesannya di #rErr. Kolom yang salah (pilihan kehadiran: kelompoknya) diberi aria-invalid dan
+// aria-describedby ke pesan itu, lalu difokus. Galat server menyebut kolomnya (x.kolom); galat tanpa kolom yang ada di
+// kartu ini (mis. gagal terhubung) hanya tampil sebagai pesan. pesan null: pesan disembunyikan dan tandanya dilepas.
+const KOLOM = new Map([["nama", "#rName"], ["kehadiran", "#reply .chips"], ["jumlah", "#rPax"], ["pesan", "#rMsg"]]);
+function galatIsian(pesan, kolom) {
+  for (const n of $$("[aria-invalid]", reply)) {
+    n.removeAttribute("aria-invalid");
+    const ids = (n.getAttribute("aria-describedby") || "").split(/\s+/).filter((id) => id && id !== "rErr");
+    if (ids.length) n.setAttribute("aria-describedby", ids.join(" ")); else n.removeAttribute("aria-describedby");
+  }
+  $("#rErr").hidden = pesan === null;
+  if (pesan === null) return;
+  $("#rErr").textContent = pesan;
+  const n = kolom && $(kolom);
+  if (!n) return;
+  n.setAttribute("aria-invalid", "true");
+  n.setAttribute("aria-describedby", [n.getAttribute("aria-describedby"), "rErr"].filter(Boolean).join(" "));
+  (n.matches(".chips") ? $(":checked", n) || $("input", n) : n).focus();
+}
+// Kolom yang ditandai salah diubah: pesannya hilang.
+const ubahKolom = (e) => { if (e.target.closest("[aria-invalid]")) galatIsian(null); };
+reply.addEventListener("input", ubahKolom);
+reply.addEventListener("change", ubahKolom);
 reply.addEventListener("submit", async (e) => {
   e.preventDefault();
   // Masih menunggu server: Enter atau kiriman lain tidak mengirim dua kali.
   if (reply.getAttribute("aria-busy")) return;
   const name = $("#rName").value.trim();
-  $("#rErr").hidden = !!name;
-  if (!name) { $("#rErr").textContent = "Mohon tulis nama Anda di kartu."; $("#rName").focus(); return; }
+  if (!name) { galatIsian("Mohon tulis nama Anda di kartu.", "#rName"); return; }
+  galatIsian(null);
   const r = { name, att: reply.att.value, pax: $("#rPax").value, msg: $("#rMsg").value.trim(), at: Date.now() };
   let doaBaru = false, doaGagal = null;
   if (ACARA.aktif) {
@@ -1072,7 +1095,7 @@ reply.addEventListener("submit", async (e) => {
         if (diKartu) $("#rClosed").focus();
         return;
       }
-      $("#rErr").textContent = x.message; $("#rErr").hidden = false;
+      galatIsian(x.message, KOLOM.get(x.kolom));
       return;
     }
     // Di tema ini doa di kartu balasan juga tampil di bagian "Doa & ucapan" (sekali per isi doa). Doa yang gagal
@@ -1124,7 +1147,7 @@ function closeRsvp() {
   reply.classList.add("closed");
   $$("input,select,textarea,button", reply).forEach((n) => (n.disabled = true));
   $("#rEdit").hidden = true;
-  $("#rErr").hidden = true;
+  galatIsian(null);
   $("#rDoa").hidden = true;
   $("#rClosed").hidden = false;
 }
