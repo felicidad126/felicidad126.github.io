@@ -75,7 +75,7 @@ p,h1,h2,h3,figure,blockquote{margin:0}
 .btn svg{width:17px;height:17px;flex:none}
 .btn-ink{background:var(--ink);color:var(--paper);box-shadow:0 14px 30px -14px rgba(39,48,58,.6)}
 .btn-line{background:rgba(255,255,255,.5);color:var(--ink);border-color:rgba(77,106,135,.45)}
-.btn.sm{min-height:42px;padding:11px 20px;font-size:var(--fs-label)}
+.btn.sm{min-height:44px;padding:11px 20px;font-size:var(--fs-label)}
 @media (hover:hover){.btn:hover{transform:translateY(-2px)}.btn-ink:hover{box-shadow:0 18px 34px -14px rgba(39,48,58,.7)}.btn-line:hover{background:rgba(255,255,255,.85)}}
 .btn:active{transform:translateY(1px)}
 .btn:focus-visible{outline-offset:4px;border-radius:999px}
@@ -267,7 +267,7 @@ html.motion .portrait.in .ring .st{stroke-dashoffset:0}
 .person .kick{color:var(--deep)}
 .pn{font:400 clamp(28px,7vw,40px)/1.2 var(--f-d);margin:8px 0 10px;color:var(--ink);text-wrap:balance}
 .c-amp{font:400 clamp(84px,22vw,120px)/.8 var(--f-s);color:var(--deep);margin:4px 0 0}
-.ig{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 16px;border-radius:999px;border:1px solid rgba(77,106,135,.35);background:rgba(255,255,255,.55);font-size:var(--fs-small);color:var(--deep);text-decoration:none;transition:background-color .3s}
+.ig{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid rgba(77,106,135,.35);background:rgba(255,255,255,.55);font-size:var(--fs-small);color:var(--deep);text-decoration:none;transition:background-color .3s}
 .ig svg{width:16px;height:16px}
 @media (hover:hover){.ig:hover{background:#fff}}
 @media (min-width:900px){
@@ -488,6 +488,7 @@ html.lb-open{overflow:hidden}
         <p class="kick rv">Mempelai</p>
         <h2 class="h2 rv" id="h-couple" style="--d:.1">Kami yang Berbahagia</h2>
       </header>
+      <!-- Orang tua tidak lengkap: "& Ibu …" (di sini dan di keluarga penutup) hanya tampil bila ayah dan ibu sama-sama ada, lewat dua data-isi-tampil bersarang. -->
       <div class="couple">
         <article class="person" aria-labelledby="n-bride">
           <figure class="portrait" data-io>
@@ -498,7 +499,7 @@ html.lb-open{overflow:hidden}
           </figure>
           <p class="kick rv">Mempelai Wanita</p>
           <h3 class="pn rv" id="n-bride" data-isi="bride.fullName">Larasati Pramesti</h3>
-          <p class="txt rv" data-isi="bride.childOfFather">Putri dari Bapak Wiryo Hadi<br><span data-isi="&amp; {bride.mother}">&amp; Ibu Sekar Arum</span></p>
+          <p class="txt rv" data-isi="bride.childOfFather">Putri dari Bapak Wiryo Hadi<span data-isi-tampil="bride.father"><span data-isi-tampil="bride.mother" data-isi="&amp; {bride.mother}"><br>&amp; Ibu Sekar Arum</span></span></p>
           <a class="ig rv" data-isi-tampil="bride.instagram" data-isi-attr='{"href": "{bride.instagramUrl}"}' data-isi="bride.instagramHandle" href="https://instagram.com/laras.contoh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>@laras.contoh</a>
         </article>
         <p class="c-amp rv" aria-hidden="true">&amp;</p>
@@ -511,7 +512,7 @@ html.lb-open{overflow:hidden}
           </figure>
           <p class="kick rv">Mempelai Pria</p>
           <h3 class="pn rv" id="n-groom" data-isi="groom.fullName">Bima Arya Nugraha</h3>
-          <p class="txt rv" data-isi="groom.childOfFather">Putra dari Bapak Arif Hidayat<br><span data-isi="&amp; {groom.mother}">&amp; Ibu Siti Aminah</span></p>
+          <p class="txt rv" data-isi="groom.childOfFather">Putra dari Bapak Arif Hidayat<span data-isi-tampil="groom.father"><span data-isi-tampil="groom.mother" data-isi="&amp; {groom.mother}"><br>&amp; Ibu Siti Aminah</span></span></p>
           <a class="ig rv" data-isi-tampil="groom.instagram" data-isi-attr='{"href": "{groom.instagramUrl}"}' data-isi="groom.instagramHandle" href="https://instagram.com/bima.contoh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>@bima.contoh</a>
         </article>
       </div>
@@ -595,7 +596,7 @@ html.lb-open{overflow:hidden}
   <div class="seam" aria-hidden="true"><div class="drift"><i class="fog rev"></i></div></div>
 
   <!-- Galeri -->
-  <section class="sec galeri" aria-labelledby="h-gal">
+  <section class="sec galeri" aria-labelledby="h-gal" data-isi-tampil="gallery">
     <div class="wrap">
       <header class="head">
         <span class="sprig" data-sprig="divider" data-io aria-hidden="true"></span>
@@ -616,7 +617,7 @@ html.lb-open{overflow:hidden}
 
   <!-- Konfirmasi kehadiran -->
   <section class="chapter rsvp-ch" id="rsvp" aria-labelledby="h-rsvp">
-    <div class="bgp" data-io aria-hidden="true"><img class="emerge" data-isi-foto="gallery.2" src="../foto/hd/galeri-3.jpg" alt="" style="object-position:50% 62%" loading="lazy" decoding="async"></div>
+    <div class="bgp" data-io aria-hidden="true"><img class="emerge" data-isi-foto="gallery.2 | cover" src="../foto/hd/galeri-3.jpg" alt="" style="object-position:50% 62%" loading="lazy" decoding="async"></div>
     <div class="glass panel rv">
       <span class="sprig" data-sprig="small" aria-hidden="true"></span>
       <p class="kick">Konfirmasi Kehadiran</p>
@@ -695,14 +696,14 @@ html.lb-open{overflow:hidden}
 
   <!-- Penutup -->
   <section class="sec closing" aria-labelledby="h-close">
-    <div class="close-ph" data-io aria-hidden="true"><img class="emerge" data-isi-foto="gallery.4" src="../foto/hd/galeri-5.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="close-ph" data-io aria-hidden="true"><img class="emerge" data-isi-foto="gallery.4 | cover" src="../foto/hd/galeri-5.jpg" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap close-in">
       <span class="sprig" data-sprig="divider" data-io aria-hidden="true"></span>
       <p class="lead rv">Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
       <p class="kick rv">Terima Kasih</p>
       <h2 class="close-names rv" id="h-close" aria-label="Laras dan Bima" data-isi-attr='{"aria-label": "{coupleAnd}"}'><span data-isi="bride.name">Laras</span><span class="amp">&amp;</span><span data-isi="groom.name">Bima</span></h2>
       <p class="txt rv" data-isi-salam="penutup">Wassalamu’alaikum Warahmatullahi Wabarakatuh.</p>
-      <p class="fam rv">Kami yang berbahagia,<span>Keluarga <span class="nw" data-isi="bride.father">Bapak Wiryo Hadi</span> &amp; <span class="nw" data-isi="bride.mother">Ibu Sekar Arum</span></span><span>Keluarga <span class="nw" data-isi="groom.father">Bapak Arif Hidayat</span> &amp; <span class="nw" data-isi="groom.mother">Ibu Siti Aminah</span></span></p>
+      <p class="fam rv">Kami yang berbahagia,<span data-isi-tampil="bride.family">Keluarga <span class="nw" data-isi="bride.father">Bapak Wiryo Hadi</span><span data-isi-tampil="bride.father"><span data-isi-tampil="bride.mother"> &amp; </span></span><span class="nw" data-isi="bride.mother">Ibu Sekar Arum</span></span><span data-isi-tampil="groom.family">Keluarga <span class="nw" data-isi="groom.father">Bapak Arif Hidayat</span><span data-isi-tampil="groom.father"><span data-isi-tampil="groom.mother"> &amp; </span></span><span class="nw" data-isi="groom.mother">Ibu Siti Aminah</span></span></p>
     </div>
   </section>
 </main>
@@ -1160,10 +1161,12 @@ $("#rsvpEdit").addEventListener("click", () => {
 if (ACARA.aktif && Date.now() >= rsvpEnd) closeRsvp();
 
 /* ---------- Ucapan ---------- */
+// Contoh ucapan untuk demo dan pratinjau. Agama klien belum tentu sama dengan demo (salam islami), jadi di luar demo
+// ucapannya tanpa ungkapan keagamaan.
 const SEED = [
-  { name: "Rani & Keluarga", msg: "Selamat menempuh hidup baru! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.", at: Date.now() - 2 * 3600e3 },
+  { name: "Rani & Keluarga", msg: EVENT.demo ? "Selamat menempuh hidup baru! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah." : "Selamat menempuh hidup baru! Semoga selalu rukun dan bahagia sampai tua.", at: Date.now() - 2 * 3600e3 },
   { name: "Dimas", msg: "Bahagia selalu untuk kalian berdua. Sampai jumpa di hari bahagia!", at: Date.now() - 26 * 3600e3 },
-  { name: "Tante Wulan", msg: "Barakallahu lakuma. Maaf belum bisa datang, doa terbaik dari Surabaya.", at: Date.now() - 3 * 86400e3 },
+  { name: "Tante Wulan", msg: EVENT.demo ? "Barakallahu lakuma. Maaf belum bisa datang, doa terbaik dari Surabaya." : "Selamat berbahagia! Maaf belum bisa datang, doa terbaik dari Surabaya.", at: Date.now() - 3 * 86400e3 },
 ];
 const rtf = new Intl.RelativeTimeFormat("id", { numeric: "auto" });
 const ago = (t) => {
@@ -1303,6 +1306,13 @@ var Music = (() => {
     // Ketukan saat musik menyala, atau saat masih memuat, mematikan/membatalkannya.
     if (!audio.paused) { audio.pause(); setUi(false); return; }
     start();
+  });
+  // Tab disembunyikan (pindah aplikasi, layar dikunci): musik dijeda, dan diputar lagi saat tamu kembali hanya bila
+  // tadinya berbunyi.
+  let lanjut = false;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { if (!audio.paused) { lanjut = true; audio.pause(); } }
+    else if (lanjut) { lanjut = false; start(); }
   });
   return { play: start };
 })();

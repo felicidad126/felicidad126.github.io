@@ -9,6 +9,8 @@
  *   2. Identik: diisi dengan data contoh, teks dan atribut halaman tidak berubah (alt dan aria-label hanya dicatat).
  *   3. Bersih: diisi dengan uji-data.json, tidak tersisa data contoh (Laras, Denpasar, ...) di luar skrip.
  *   4. Tampil: hasil isian terbuka tanpa galat, sampul bisa dibuka, nama dan tanggal baru tampil, foto termuat.
+ *   5. Batas: galeri 4, 3, dan 0 foto tetap bisa terbit dan terbuka tanpa galat; orang tua yang tidak lengkap tidak
+ *      menyisakan "&"; data yang tidak sah (tautan peta bukan https, titik fokus, nama berkas foto) ditolak.
  * Hasil isian ditulis ke uji-keluaran/ (diabaikan git). Dengan --foto, tangkapan layar HP disimpan ke folder itu.
  * Butuh Playwright (sudah terpasang di lingkungan pengembangan).
  */
@@ -176,13 +178,98 @@ async function ujiTema(browser, base, tema) {
     await page.waitForTimeout(800);
     const teks = await page.evaluate(() => document.body.innerText.replace(/\s+/g, " "));
     for (const t of HARUS_TAMPIL) if (!teks.includes(t)) gagal.push(`tampil: "${t}" tidak terlihat`);
-    for (const t of ["Laras", "Denpasar", "Desember 2027"]) if (teks.includes(t)) gagal.push(`tampil: masih terlihat "${t}"`);
+    // Termasuk contoh ucapan islami: data uji bersalam kristiani, jadi pratinjaunya harus memakai contoh ucapan netral.
+    for (const t of ["Laras", "Denpasar", "Desember 2027", "sakinah", "Barakallahu"]) if (teks.includes(t)) gagal.push(`tampil: masih terlihat "${t}"`);
     const rusak = await page.evaluate(() => Array.from(document.images).filter((im) => im.complete && im.currentSrc && !im.naturalWidth).map((im) => im.currentSrc));
     gagal.push(...rusak.map((s) => `tampil: foto gagal dimuat ${s}`));
     const kalender = await page.evaluate(() => { const a = document.querySelector('a[href*="calendar.google.com"]'); return a ? decodeURIComponent(a.href) : ""; });
     if (kalender && !/Nadia/.test(kalender)) gagal.push(`tampil: tautan kalender belum memakai data baru: ${kalender.slice(0, 160)}`);
     gagal.push(...galat.map((g) => `tampil: ${g}`));
     await page.close();
+  }
+
+  // 5. Batas
+  {
+    const ubah = (fn) => { const d = JSON.parse(JSON.stringify(UJI)); fn(d); return d; };
+    const galeri = [4, 3, 0].map((n) => ({ n, data: ubah((d) => { d.gallery = d.gallery.slice(0, n); }) }));
+    const ortu = [
+      { nama: "tanpa ibu mempelai wanita", ada: UJI.bride.father, data: ubah((d) => { delete d.bride.mother; }) },
+      { nama: "tanpa ayah mempelai pria", ada: UJI.groom.mother, data: ubah((d) => { delete d.groom.father; }) },
+    ];
+    const tolak = [
+      { nama: "tautan peta javascript:", kunci: "mapsUrl", data: ubah((d) => { d.events.akad.mapsUrl = "javascript:alert(1)"; }) },
+      { nama: "titik fokus berisi CSS lain", kunci: "titik fokus", data: ubah((d) => { d.cover.focus = "50% 50%;position:fixed;inset:0;z-index:99"; }) },
+      { nama: "nama berkas foto berisi jalur", kunci: "nama berkas", data: ubah((d) => { d.gallery[1].file = "../galeri-2"; }) },
+    ];
+    const halaman = await browser.newPage();
+    await halaman.goto(`${base}/alat/`);
+    await halaman.addScriptTag({ path: LIB });
+    const hasil = await halaman.evaluate(({ html, galeri, ortu, tolak, folderTema }) => {
+      const out = { gagal: [], html: {} };
+      const teks = (doc) => {
+        const c = doc.documentElement.cloneNode(true);
+        c.querySelectorAll("script,style,template,noscript").forEach((n) => n.remove());
+        return c.textContent.replace(/\s+/g, " ");
+      };
+      const ambil = (o, j) => j.split(".").reduce((x, k) => (x == null ? x : x[k]), o);
+      const pola = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      for (const { n, data } of galeri) {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        // Penanda uji (bukan atribut pengikat, jadi tidak dibuang pengisi): slot galeri, bagiannya, dan foto bercadangan.
+        for (const el of doc.querySelectorAll("[data-isi-tampil]")) {
+          const m = /^gallery\.(\d+)$/.exec(el.getAttribute("data-isi-tampil").trim());
+          if (m) { el.setAttribute("data-uji-slot", m[1]); el.closest("section")?.setAttribute("data-uji-galeri", ""); }
+        }
+        for (const el of doc.querySelectorAll("[data-isi-foto*='|']")) el.setAttribute("data-uji-foto", el.getAttribute("data-isi-foto"));
+        try { IsiUndangan.isiDokumen(doc, data); } catch (e) { out.gagal.push(`galeri ${n} foto: ${e.message}`); continue; }
+        for (const el of doc.querySelectorAll("[data-uji-slot]")) {
+          if (+el.getAttribute("data-uji-slot") >= n) out.gagal.push(`galeri ${n} foto: slot gallery.${el.getAttribute("data-uji-slot")} masih ada`);
+        }
+        if (!n && doc.querySelector("[data-uji-galeri]")) out.gagal.push("galeri 0 foto: bagian galeri yang kosong masih ada");
+        const v = IsiUndangan.normalisasi(data);
+        for (const el of doc.querySelectorAll("[data-uji-foto]")) {
+          const f = el.getAttribute("data-uji-foto").split("|").map((j) => ambil(v, j.trim())).find((x) => x && x.file);
+          const alamat = el.getAttribute("src") || el.getAttribute("content") || "";
+          if (!alamat.includes(`/${f.file}.`)) out.gagal.push(`galeri ${n} foto: "${el.getAttribute("data-uji-foto")}" memakai ${alamat}, seharusnya ${f.file}`);
+        }
+        out.html[n] = IsiUndangan.isiHtml(html, data, { folderTema });
+      }
+      for (const k of ortu) {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        try { IsiUndangan.isiDokumen(doc, k.data); } catch (e) { out.gagal.push(`${k.nama}: ${e.message}`); continue; }
+        const t = teks(doc);
+        if (!t.includes(k.ada)) out.gagal.push(`${k.nama}: "${k.ada}" tidak tampil`);
+        const m = new RegExp(`${pola(k.ada)}\\s*&|&\\s*${pola(k.ada)}|(dari|Keluarga)\\s*&`).exec(t);
+        if (m) out.gagal.push(`${k.nama}: "&" tanpa pasangan … ${t.slice(Math.max(0, m.index - 50), m.index + 60)}`);
+      }
+      for (const k of tolak) {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        try { IsiUndangan.isiDokumen(doc, k.data); out.gagal.push(`${k.nama}: tidak ditolak`); }
+        catch (e) { if (!e.message.includes(k.kunci)) out.gagal.push(`${k.nama}: galatnya tidak menyebut ${k.kunci}: ${e.message}`); }
+      }
+      return out;
+    }, { html: asli, galeri, ortu, tolak, folderTema: `/${tema}/` });
+    await halaman.close();
+    gagal.push(...hasil.gagal.map((g) => `batas: ${g}`));
+    // Galeri yang lebih sedikit juga harus terbuka tanpa galat (skrip galeri dan lightbox).
+    for (const n in hasil.html) {
+      const folder = `${tema}-galeri-${n}`;
+      fs.mkdirSync(path.join(REPO, "uji-keluaran", folder), { recursive: true });
+      fs.writeFileSync(path.join(REPO, "uji-keluaran", folder, "index.html"), hasil.html[n]);
+      const { page, galat } = await bukaHalaman(browser, `${base}/uji-keluaran/${folder}/`);
+      const tombol = page.locator("#openBtn, #open, #openInv, button:has-text('Buka Undangan')").first();
+      if (await tombol.count()) await tombol.click().catch(() => {});
+      await page.waitForTimeout(1500);
+      const tinggi = await page.evaluate(() => document.documentElement.scrollHeight);
+      for (let y = 0; y < tinggi; y += 900) {
+        await page.evaluate((yy) => window.scrollTo(0, yy), y);
+        await page.waitForTimeout(150);
+      }
+      await page.waitForTimeout(500);
+      const rusak = await page.evaluate(() => Array.from(document.images).filter((im) => im.complete && im.currentSrc && !im.naturalWidth).map((im) => im.currentSrc));
+      gagal.push(...rusak.map((s) => `batas, galeri ${n} foto: foto gagal dimuat ${s}`), ...galat.map((g) => `batas, galeri ${n} foto: ${g}`));
+      await page.close();
+    }
   }
   return { gagal, catatan };
 }

@@ -18,7 +18,7 @@ const html = IsiUndangan.isiHtml(htmlTema, dataKlien, {
 });
 ```
 
-Di Node, berikan parser lewat `opsi.parse` (misalnya `linkedom`). Bila ada data yang dirujuk tema tapi tidak ada, fungsi ini melempar galat. Undangan tidak pernah terbit dengan isi setengah jadi.
+Di Node, berikan parser lewat `opsi.parse` (misalnya `linkedom`). Bila ada data yang dirujuk tema tapi tidak ada, atau data yang tidak sah (tautan peta bukan `https://`, nama berkas atau titik fokus foto yang salah bentuk), fungsi ini melempar galat. Undangan tidak pernah terbit dengan isi setengah jadi.
 
 ## Data (versi 1)
 
@@ -31,7 +31,7 @@ Contoh lengkap: [`alat/contoh-data.json`](../alat/contoh-data.json) (data contoh
 | `rsvpDeadline` | `YYYY-MM-DD`. Server menutup RSVP di akhir hari ini menurut zona acara |
 | `photoBase` | Folder foto. Demo: `../foto/`. Klien: `/u/<slug>/foto/` |
 | `bride`, `groom` | `name` (panggilan), `fullName`, `child` ("Putri", "Putri kedua"), `father`, `mother` (lengkap dengan "Bapak"/"Ibu", boleh "(Alm.)"), `instagram` (tanpa @, opsional), `photo` |
-| `events.akad`, `events.resepsi` | Acara pertama dan kedua. `label` ("Akad Nikah", "Pemberkatan", "Resepsi"), `startsAt`/`endsAt` (ISO dengan offset zona, mis. `2027-12-12T09:00:00+08:00`), `timezone` (`Asia/Jakarta`, `Asia/Makassar`, `Asia/Jayapura`), `venue`, `address`, `mapsUrl` (atau `lat`/`lng`) |
+| `events.akad`, `events.resepsi` | Acara pertama dan kedua. `label` ("Akad Nikah", "Pemberkatan", "Resepsi"), `startsAt`/`endsAt` (ISO dengan offset zona, mis. `2027-12-12T09:00:00+08:00`), `timezone` (`Asia/Jakarta`, `Asia/Makassar`, `Asia/Jayapura`), `venue`, `address`, `mapsUrl` (harus `https://`; atau `lat`/`lng`) |
 | `cover` | Foto sampul |
 | `story` | Maksimal 3 momen: `year`, `title`, `text`, `photo` |
 | `gallery` | Foto galeri, urutannya sama dengan di undangan: `file`, `alt`, `caption` (opsional) |
@@ -41,7 +41,7 @@ Contoh lengkap: [`alat/contoh-data.json`](../alat/contoh-data.json) (data contoh
 | `music` | Belum dipakai; disiapkan untuk lagu pilihan klien. Musik tema diputar dari `<audio id="musik" src="musik.mp3">`, jadi lagu klien kelak cukup mengganti `src` elemen itu |
 | `demo` | `true` hanya untuk data contoh di tema |
 
-**Foto** ditulis sebagai `{ "file": "galeri-1", "alt": "…", "focus": "50% 30%" }`. `file` adalah nama tanpa ekstensi. Setiap foto harus ada dalam empat versi di `photoBase`, sama seperti folder [`foto/`](../foto/):
+**Foto** ditulis sebagai `{ "file": "galeri-1", "alt": "…", "focus": "50% 30%" }`. `file` adalah nama tanpa ekstensi, hanya huruf, angka, `-`, dan `_`. Setiap foto harus ada dalam empat versi di `photoBase`, sama seperti folder [`foto/`](../foto/):
 
 ```
 <file>.jpg          biasa
@@ -50,7 +50,7 @@ webp/<file>.webp    WebP
 webp/<file>-480.webp  WebP 480 px (sampul dan foto mempelai)
 ```
 
-`focus` (opsional) menjadi `object-position`. Tanpa `focus`, posisi bawaan tema yang dipakai. Tanpa `alt`, dibuat otomatis ("Foto Laras dan Bima 3").
+`focus` (opsional) menjadi `object-position`, selalu dua persen dipisah satu spasi (`"50% 30%"`). Tanpa `focus`, posisi bawaan tema yang dipakai. Tanpa `alt`, dibuat otomatis ("Foto Laras dan Bima 3").
 
 ### Turunan
 
@@ -79,14 +79,15 @@ Atribut pengikat hanya dibaca portal dan dibuang dari halaman klien. Di demo, at
 |---|---|
 | `data-isi="bride.fullName"` | Ganti teks elemen. Bisa juga templat: `data-isi="a.n. {gifts.accounts.0.holder}"`. Bila elemen punya anak elemen (ikon, `<br>`, `<span>`), hanya teks langsung pertamanya yang diganti |
 | `data-isi-attr='{"href":"{events.akad.mapsUrl}"}'` | Ganti atribut (JSON, nilainya templat) |
-| `data-isi-foto="gallery.0"` | Ganti foto di `src`, `srcset`, `content` (og:image), atau `href`, beserta `alt` (bila tidak kosong) dan titik fokus |
+| `data-isi-foto="gallery.0"` | Ganti foto di `src`, `srcset`, `content` (og:image), atau `href`, beserta `alt` (bila tidak kosong) dan titik fokus. Dengan cadangan, `data-isi-foto="gallery.4 \| cover"`, yang dipakai foto pertama yang ada |
 | `data-isi-tampil="sections.story"` | Hapus elemen bila nilainya kosong atau false. Untuk slot daftar: `data-isi-tampil="gallery.5"`. Kebalikan: `"!demo"` |
 | `data-isi-salam="judul"` | Teks salam: `judul`, `sub`, `pembuka`, `penutup` |
 
 Aturan:
 
 - **Slot tetap.** Daftar (galeri, kisah, rekening) ditandai per butir dengan indeks, misalnya `gallery.3`. Bila data klien lebih sedikit, butir yang kosong dihapus. Bila tema menampilkan foto galeri dengan urutan berbeda dari data contoh, indeksnya mengikuti foto yang tampil (Biru Kabut menampilkan `galeri-6` di posisi keempat, jadi elemen itu bertanda `gallery.5`).
-- **Foto tema selalu dari `foto/`.** Pengisi mengenali foto lewat jalur `foto/`, `foto/hd/`, `foto/webp/`. Foto hiasan (latar RSVP, penutup) diikat ke salah satu foto galeri.
+- **Foto tema selalu dari `foto/`.** Pengisi mengenali foto lewat jalur `foto/`, `foto/hd/`, `foto/webp/`. Foto hiasan (latar RSVP, penutup) diikat ke salah satu foto galeri dengan cadangan sampul (`gallery.4 | cover`), supaya undangan tetap bisa terbit walau galeri klien lebih sedikit. Bagian galerinya sendiri bertanda `data-isi-tampil="gallery"`, jadi hilang bila tidak ada foto sama sekali.
+- **Orang tua tidak lengkap.** Penyambung "& Ibu …" dibungkus dua `data-isi-tampil` bersarang (`bride.father`, lalu `bride.mother`), jadi hanya tampil bila ayah dan ibu sama-sama ada. `childOfFather`, `parents`, dan `family` sudah menyesuaikan sendiri bila salah satunya kosong.
 - **Skrip tema membaca `EVENT`**, bukan teks di halaman, dan tidak boleh menulis data contoh secara langsung. Contoh yang sudah diganti di Biru Kabut: zona waktu di tautan kalender, tanggal di pesan RSVP, jalur foto HD di lightbox.
 - **Catatan "data contoh"** di catatan kaki dibungkus `<span data-isi-tampil="demo">`, supaya hilang di undangan klien.
 - Bagian yang bisa dimatikan dari portal (`sections.countdown`) harus aman bila elemennya tidak ada. Skrip tema perlu memeriksanya lebih dulu.
@@ -107,12 +108,13 @@ Untuk `islami`, teks salam tema dipakai apa adanya. Untuk salam lain, teksnya di
 node alat/uji-tema.cjs biru-kabut --foto /tmp/foto-uji
 ```
 
-Uji ini membuka tema di Chromium (Playwright) dan memeriksa empat hal:
+Uji ini membuka tema di Chromium (Playwright) dan memeriksa lima hal:
 
 1. **Demo:** demo terbuka tanpa galat, dan blok `data-undangan` sama dengan `normalisasi(contoh-data.json)`.
 2. **Identik:** diisi data contoh, teks dan atribut halaman tidak berubah.
 3. **Bersih:** diisi data uji (Nadia & Raka, salam Kristiani, WIB, 2 momen kisah, 1 rekening), tidak tersisa satu pun data contoh di luar skrip.
-4. **Tampil:** hasilnya terbuka tanpa galat, nama dan tanggal baru terlihat, foto termuat, dan tautan kalender memakai data baru.
+4. **Tampil:** hasilnya terbuka tanpa galat, nama dan tanggal baru terlihat, foto termuat, tautan kalender memakai data baru, dan contoh ucapan tidak memakai ungkapan islami.
+5. **Batas:** galeri 4, 3, dan 0 foto tetap bisa diterbitkan dan terbuka tanpa galat; tanpa ibu atau tanpa ayah tidak menyisakan "&"; tautan peta `javascript:`, titik fokus berisi CSS lain, dan nama berkas berisi jalur ditolak.
 
 Hasil isian ditulis ke `uji-keluaran/` (diabaikan git), jadi bisa dibuka langsung di browser.
 

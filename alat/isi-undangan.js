@@ -55,6 +55,9 @@
   const POLA_DOMPET = /dompet|dana\b|ovo\b|gopay|shopeepay|linkaja|e-?wallet/i;
   // Foto tema selalu diambil dari folder foto/ dengan tiga versi: <nama>.jpg, hd/<nama>.jpg, webp/<nama>[-480].webp.
   const POLA_FOTO = /^(.*?)foto\/(hd\/|webp\/)?([A-Za-z0-9_-]+?)(-480)?\.(jpe?g|webp|png)$/;
+  // Data klien yang masuk ke atribut src/srcset dan style: hanya bentuk yang aman, selain itu ditolak.
+  const POLA_BERKAS = /^[A-Za-z0-9_-]+$/;
+  const POLA_FOKUS = /^\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%$/;
 
   const salin = (o) => JSON.parse(JSON.stringify(o == null ? {} : o));
   const teks = (s) => (s == null ? "" : String(s)).trim();
@@ -88,12 +91,18 @@
   // "1234567890" → "1234 5678 90"
   const kelompok = (n) => teks(n).replace(/\s+/g, "").replace(/(.{4})(?=.)/g, "$1 ");
 
-  function foto(f, altBawaan) {
+  function foto(f, altBawaan, jalur) {
     if (!f) return null;
     const o = typeof f === "string" ? { file: f } : salin(f);
     if (!o.file) return null;
+    if (!POLA_BERKAS.test(o.file)) throw new Error(`Foto "${jalur}": nama berkas "${o.file}" tidak sah (hanya huruf, angka, - dan _, tanpa ekstensi)`);
+    if (o.focus && !POLA_FOKUS.test(o.focus)) throw new Error(`Foto "${jalur}": titik fokus "${o.focus}" tidak sah (contoh: "50% 30%")`);
     o.alt = teks(o.alt) || altBawaan;
     return o;
+  }
+  // Tautan dari data klien masuk ke href: hanya https, bukan javascript:, data:, dan sejenisnya.
+  function https(url) {
+    try { return new URL(url).protocol === "https:"; } catch { return false; }
   }
 
   function normalisasi(input) {
@@ -121,7 +130,7 @@
       p.instagram = teks(p.instagram).replace(/^@/, "");
       p.instagramHandle = p.instagram ? `@${p.instagram}` : "";
       p.instagramUrl = p.instagram ? `https://instagram.com/${encodeURIComponent(p.instagram)}` : "";
-      p.photo = foto(p.photo, p.fullName);
+      p.photo = foto(p.photo, p.fullName, `${k}.photo`);
     }
     d.couple = dua(d.bride.name, d.groom.name);
     d.coupleAnd = d.bride.name && d.groom.name ? `${d.bride.name} dan ${d.groom.name}` : d.couple;
@@ -144,7 +153,9 @@
       e.timeRangeZone = e.timeRange ? `${e.timeRange} ${z.short}` : "";
       e.venue = teks(e.venue);
       e.address = teks(e.address);
-      if (!teks(e.mapsUrl)) {
+      e.mapsUrl = teks(e.mapsUrl);
+      if (e.mapsUrl && !https(e.mapsUrl)) throw new Error(`Tautan peta "events.${k}.mapsUrl" tidak sah: ${e.mapsUrl} (harus diawali https://)`);
+      if (!e.mapsUrl) {
         e.mapsUrl = typeof e.lat === "number" && typeof e.lng === "number"
           ? `https://www.google.com/maps/search/?api=1&query=${e.lat},${e.lng}`
           : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([e.venue, e.address].filter(Boolean).join(", "))}`;
@@ -159,17 +170,17 @@
     const batas = tanggal(d.rsvpDeadline);
     d.rsvpDeadlineLong = batas ? batas.short : "";
 
-    d.cover = foto(d.cover, d.coupleAnd ? `Foto ${d.coupleAnd}` : "Foto sampul");
+    d.cover = foto(d.cover, d.coupleAnd ? `Foto ${d.coupleAnd}` : "Foto sampul", "cover");
     d.gallery = (Array.isArray(d.gallery) ? d.gallery : []).map((g, i) => {
-      const o = foto(g, `Foto ${d.coupleAnd || "galeri"} ${i + 1}`);
+      const o = foto(g, `Foto ${d.coupleAnd || "galeri"} ${i + 1}`, `gallery.${i}`);
       if (o) o.caption = teks(o.caption);
       return o;
     }).filter(Boolean);
-    d.story = (Array.isArray(d.story) ? d.story : []).map((s) => ({
+    d.story = (Array.isArray(d.story) ? d.story : []).map((s, i) => ({
       year: teks(s.year),
       title: teks(s.title),
       text: teks(s.text),
-      photo: foto(s.photo, teks(s.title) || "Kisah kami"),
+      photo: foto(s.photo, teks(s.title) || "Kisah kami", `story.${i}.photo`),
     }));
 
     const g = (d.gifts = d.gifts || {});
@@ -265,10 +276,12 @@
     }
 
     // 4. Foto: src/srcset/content/href yang menunjuk ke foto/ diganti, beserta alt dan titik fokus.
+    //    "gallery.4 | cover" berarti foto pertama yang ada, untuk foto hiasan yang harus tetap terisi walau galeri sedikit.
     const dasarFoto = opsi.folderTema ? rebase(v.photoBase, opsi.folderTema) : v.photoBase;
     for (const el of semua("[data-isi-foto]")) {
-      const f = ambil(v, el.getAttribute("data-isi-foto").trim());
-      if (!f || !f.file) throw new Error(`Foto "${el.getAttribute("data-isi-foto")}" tidak ada`);
+      const jalur = el.getAttribute("data-isi-foto");
+      const f = jalur.split("|").map((j) => ambil(v, j.trim())).find((x) => x && x.file);
+      if (!f) throw new Error(`Foto "${jalur}" tidak ada`);
       el.removeAttribute("data-isi-foto");
       for (const a of ["src", "srcset", "content", "href"]) {
         const lama = el.getAttribute(a);
