@@ -80,12 +80,12 @@ main:focus,.done:focus,.wcount:focus,.note:focus{outline:none}
 .btn svg{width:16px;height:16px;flex:none}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--paper)}
-.btn.sm{min-height:42px;padding:0 20px;font-size:11px}
+.btn.sm{min-height:44px;padding:0 20px;font-size:11px}
 /* Kiriman ke server sedang berjalan (undangan klien): tombol kirim nonaktif bertuliskan "Mengirim…". */
 form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
-.lnk{display:inline-flex;gap:8px;align-items:center;font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;padding-bottom:6px;border-bottom:1px solid currentColor}
-/* Area sentuh tautan peta diperluas tanpa mengubah tampilannya. */
-.lnk{position:relative}.lnk::after{content:"";position:absolute;inset:-12px -8px}
+/* Tautan peta setinggi 44 px (area sentuh) tanpa mengubah tampilan dan tata letaknya: garis bawahnya digambar sebagai latar
+   6 px di bawah teks (bukan border di tepi bawah kotak), dan padding atas-bawahnya diimbangi margin negatif. */
+.lnk{display:inline-flex;gap:8px;align-items:center;font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;padding:12px 0 20px;margin:-12px 0 -13px;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 13px)/100% 1px no-repeat}
 
 /* ---------- Foto: monokrom perak, berwarna saat sampai di tengah layar ---------- */
 .ph{position:relative;overflow:hidden;margin:0;background:var(--paper-3)}
@@ -363,9 +363,11 @@ textarea.inp{min-height:110px;resize:vertical}
 .row2{display:grid;gap:0 20px}
 #countFld[hidden]+.fld{grid-column:1/-1}
 .err{margin:0 0 14px;font-size:15px;font-weight:500;color:var(--err)}
-/* Undangan klien sesudah hari acara: catatan di bawah keterangan batas waktu, di atas form yang dinonaktifkan. */
+/* Undangan klien sesudah hari acara: catatan di bawah keterangan batas waktu, di atas form yang dinonaktifkan dan diredupkan. */
 #rsvpClosed{margin:-12px 0 26px}
-.done-h{margin:0;font:italic 400 clamp(40px,6vw,64px)/1 var(--serif);color:var(--ink)}
+#rsvpForm.closed .fld,#rsvpForm.closed [type="submit"]{opacity:.55}
+/* .done .done-h, bukan .done-h saja: .done p (untuk pesan di bawahnya) lebih spesifik dan mengecilkan judulnya ke 16 px. */
+.done .done-h{margin:0;font:italic 400 clamp(40px,6vw,64px)/1 var(--serif);color:var(--ink)}
 .done p{margin:16px 0 24px;font-size:16px}
 @media (min-width:860px){
   .rsvp-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center}
@@ -451,6 +453,8 @@ textarea.inp{min-height:110px;resize:vertical}
 <div class="bars" id="bars" aria-hidden="true" hidden><i></i><i></i><div class="tcard"><b>Laras &amp; Bima</b><span>12 · 12 · 2027</span></div></div>
 
 <main id="main" tabindex="-1">
+  <!-- Judul halaman untuk pembaca layar; <h1> di sampul ikut hilang begitu sampul dibuka. -->
+  <h1 class="sr">Undangan pernikahan Laras &amp; Bima</h1>
   <!-- ============ Salam ============ -->
   <section class="sec" id="salam" aria-labelledby="h-salam">
     <div class="wrap narrow center">
@@ -536,7 +540,7 @@ textarea.inp{min-height:110px;resize:vertical}
         <p class="std-n"><span class="odo" data-v="12"></span></p>
         <p class="std-m rv" style="--d:.3s"><em>Desember</em> <span class="odo" data-v="2027"></span></p>
       </div>
-      <div class="cd rv" id="cd" style="--d:.2s" aria-label="Hitung mundur menuju akad nikah">
+      <div class="cd rv" id="cd" style="--d:.2s" role="timer" aria-label="Hitung mundur menuju akad nikah">
         <div><b data-u="d"></b><small>Hari</small></div>
         <div><b data-u="h"></b><small>Jam</small></div>
         <div><b data-u="m"></b><small>Menit</small></div>
@@ -1301,10 +1305,11 @@ $("#rsvpEdit").addEventListener("click", () => {
 showRsvp(store.get("rsvp", null));
 // Undangan klien: konfirmasi kehadiran ditutup mulai tengah malam sesudah tanggal acara terakhir, menurut zona waktu acara itu
 // (data contoh: 13 Desember 2027 pukul 00.00 WITA), atau begitu server menolaknya (rsvp_ditutup). Demo tidak pernah ditutup.
-// Semua isian dinonaktifkan dan "Ubah jawaban" disembunyikan; jawaban yang sudah terkirim tetap tampil.
+// Semua isian dinonaktifkan dan diredupkan, "Ubah jawaban" disembunyikan; jawaban yang sudah terkirim tetap tampil.
 function closeRsvp() {
   const had = rsvpForm.contains(document.activeElement);
   for (const el of rsvpForm.elements) el.disabled = true;
+  rsvpForm.classList.add("closed");
   $("#rsvpEdit").hidden = true;
   $("#rsvpClosed").hidden = false;
   if (had) $("#rsvpClosed").focus();
