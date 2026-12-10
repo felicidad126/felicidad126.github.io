@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="../foto/cover.jpg">
+<link rel="preload" as="image" type="image/webp" imagesrcset="../foto/webp/cover-480.webp 480w, ../foto/webp/cover.webp 800w" imagesizes="(orientation: landscape) and (max-height: 500px) calc(75vh - 48px), (max-height: 580px) 22.5vh, (max-height: 700px) 28.5vh, (min-height: 978px) 323px, 33vh" fetchpriority="high">
 <!-- Kelas gerak dipasang sedini mungkin supaya keadaan awal animasi tidak sempat berkedip. Perangkat yang meminta kurangi
      gerak mendapat mode halus (.soft): animasi tetap berjalan, hanya gerak besar yang diganti. ?motion=full memaksa animasi penuh. -->
 <script>{const r=document.documentElement;r.classList.add("js","motion");if(new URLSearchParams(location.search).get("motion")!=="full"&&matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("soft")}</script>
@@ -525,7 +525,7 @@ footer a{color:var(--ink)}
   <div class="sky" data-sky="gate" aria-hidden="true"></div>
   <div class="gate-in">
     <div class="kicker gi" style="--gd:.05s">Undangan Pernikahan</div>
-    <div class="frame" style="--bd:.15s;--ld:.3s;--pd:.25s"><div class="ph"><img src="../foto/cover.jpg" alt="Laras dan Bima berjalan bergandengan tangan" fetchpriority="high" style="object-position:50% 40%"></div></div>
+    <div class="frame" style="--bd:.15s;--ld:.3s;--pd:.25s"><div class="ph"><picture><source type="image/webp" srcset="../foto/webp/cover-480.webp 480w, ../foto/webp/cover.webp 800w" sizes="(orientation: landscape) and (max-height: 500px) calc(75vh - 48px), (max-height: 580px) 22.5vh, (max-height: 700px) 28.5vh, (min-height: 978px) 323px, 33vh"><img src="../foto/cover.jpg" alt="Laras dan Bima berjalan bergandengan tangan" fetchpriority="high" style="object-position:50% 40%"></picture></div></div>
     <h1 class="names" style="--nd:.5s">Laras <i>&amp;</i> Bima</h1>
     <div class="kicker date gi" style="--gd:.85s">Minggu, 12 Desember 2027</div>
     <div class="divider" style="--bd:.85s" aria-hidden="true"></div>
@@ -537,7 +537,7 @@ footer a{color:var(--ink)}
 <div class="shell">
   <aside class="stage" aria-hidden="true">
     <div class="sky" data-sky="stage"></div>
-    <div class="frame" style="--bd:.5s;--ld:.55s;--pd:.6s"><div class="ph"><img src="../foto/cover.jpg" alt="" loading="lazy" style="object-position:50% 40%"></div></div>
+    <div class="frame" style="--bd:.5s;--ld:.55s;--pd:.6s"><div class="ph"><picture><source type="image/webp" srcset="../foto/webp/cover-480.webp 480w, ../foto/webp/cover.webp 800w" sizes="(min-height: 934px) 420px, 45vh"><img src="../foto/cover.jpg" alt="" loading="lazy" style="object-position:50% 40%"></picture></div></div>
     <div class="names" style="--nd:.85s">Laras <i>&amp;</i> Bima</div>
     <div class="kicker gi" style="--gd:1.15s">12 · 12 · 2027 · Denpasar</div>
   </aside>
@@ -549,7 +549,7 @@ footer a{color:var(--ink)}
     <!-- Pembuka -->
     <section class="hero sec tera" aria-labelledby="h-hero">
       <div class="kicker rv">Bismillahirrahmanirrahim</div>
-      <div class="ph zoom rv" style="--d:.1s" data-cap="Hari H"><img src="../foto/galeri-5.jpg" alt="Laras dan Bima di pelaminan" style="object-position:50% 30%"></div>
+      <div class="ph zoom rv" style="--d:.1s" data-cap="Hari H"><picture><source type="image/webp" srcset="../foto/webp/galeri-5.webp"><img src="../foto/galeri-5.jpg" alt="Laras dan Bima di pelaminan" style="object-position:50% 30%"></picture></div>
       <h2 class="names rv" id="h-hero" style="--d:.25s;--nd:.4s">Laras <i>&amp;</i> Bima</h2>
       <div class="cue" aria-hidden="true"><svg><use href="#tr-s"/></svg></div>
     </section>
@@ -563,7 +563,7 @@ footer a{color:var(--ink)}
 
       <div class="person">
         <div class="pic">
-          <div class="frame rv"><div class="ph zoom" data-cap="Laras"><img src="../foto/mempelai-wanita.jpg" alt="Laras, mempelai wanita" style="object-position:50% 25%" loading="lazy"></div></div>
+          <div class="frame rv"><div class="ph zoom" data-cap="Laras"><picture><source type="image/webp" srcset="../foto/webp/mempelai-wanita-480.webp 480w, ../foto/webp/mempelai-wanita.webp 640w" sizes="(min-width: 540px) 339px, calc(74vw - 60px)"><img src="../foto/mempelai-wanita.jpg" alt="Laras, mempelai wanita" style="object-position:50% 25%" loading="lazy"></picture></div></div>
           <div class="side rv" style="--d:.2s">Mempelai Wanita</div>
         </div>
         <h3 class="rv">Laras</h3>
@@ -576,7 +576,7 @@ footer a{color:var(--ink)}
 
       <div class="person r">
         <div class="pic">
-          <div class="frame rv"><div class="ph zoom" data-cap="Bima"><img src="../foto/mempelai-pria.jpg" alt="Bima, mempelai pria" style="object-position:50% 25%" loading="lazy"></div></div>
+          <div class="frame rv"><div class="ph zoom" data-cap="Bima"><picture><source type="image/webp" srcset="../foto/webp/mempelai-pria-480.webp 480w, ../foto/webp/mempelai-pria.webp 640w" sizes="(min-width: 540px) 339px, calc(74vw - 60px)"><img src="../foto/mempelai-pria.jpg" alt="Bima, mempelai pria" style="object-position:50% 25%" loading="lazy"></picture></div></div>
           <div class="side rv" style="--d:.2s">Mempelai Pria</div>
         </div>
         <h3 class="rv">Bima</h3>
@@ -616,12 +616,12 @@ footer a{color:var(--ink)}
       <div class="kicker rv">Galeri</div>
       <h2 class="title rv" id="h-gallery" style="--d:.1s">Momen <em>Kami</em></h2>
       <div class="grid">
-        <figure class="g rv"><div class="ph zoom" data-cap="Awal cerita"><img src="../foto/galeri-1.jpg" alt="Laras dan Bima di jalan setapak berpohon kelapa" style="object-position:50% 70%" loading="lazy"></div><figcaption>Awal cerita</figcaption></figure>
-        <figure class="g rv" style="--d:.08s"><div class="ph zoom" data-cap="Tawa kita"><img src="../foto/galeri-2.jpg" alt="Laras dan Bima tertawa bersama" style="object-position:50% 40%" loading="lazy"></div><figcaption>Tawa kita</figcaption></figure>
-        <figure class="g rv" style="--d:.16s"><div class="ph zoom" data-cap="Piknik sore"><img src="../foto/galeri-3.jpg" alt="Laras dan Bima piknik di padang rumput" style="object-position:50% 60%" loading="lazy"></div><figcaption>Piknik sore</figcaption></figure>
-        <figure class="g rv"><div class="ph zoom" data-cap="Cincin"><img src="../foto/galeri-4.jpg" alt="Tangan mempelai dengan cincin pernikahan" loading="lazy"></div><figcaption>Cincin</figcaption></figure>
-        <figure class="g rv" style="--d:.08s"><div class="ph zoom" data-cap="Hari H"><img src="../foto/galeri-5.jpg" alt="Laras dan Bima di pelaminan" style="object-position:50% 35%" loading="lazy"></div><figcaption>Hari H</figcaption></figure>
-        <figure class="g rv"><div class="ph zoom" data-cap="Pulang bersama"><img src="../foto/galeri-6.jpg" alt="Laras dan Bima berjalan di sawah terasering saat senja" loading="lazy"></div><figcaption>Pulang bersama</figcaption></figure>
+        <figure class="g rv"><div class="ph zoom" data-cap="Awal cerita"><picture><source type="image/webp" srcset="../foto/webp/galeri-1.webp"><img src="../foto/galeri-1.jpg" alt="Laras dan Bima di jalan setapak berpohon kelapa" style="object-position:50% 70%" loading="lazy"></picture></div><figcaption>Awal cerita</figcaption></figure>
+        <figure class="g rv" style="--d:.08s"><div class="ph zoom" data-cap="Tawa kita"><picture><source type="image/webp" srcset="../foto/webp/galeri-2.webp"><img src="../foto/galeri-2.jpg" alt="Laras dan Bima tertawa bersama" style="object-position:50% 40%" loading="lazy"></picture></div><figcaption>Tawa kita</figcaption></figure>
+        <figure class="g rv" style="--d:.16s"><div class="ph zoom" data-cap="Piknik sore"><picture><source type="image/webp" srcset="../foto/webp/galeri-3.webp"><img src="../foto/galeri-3.jpg" alt="Laras dan Bima piknik di padang rumput" style="object-position:50% 60%" loading="lazy"></picture></div><figcaption>Piknik sore</figcaption></figure>
+        <figure class="g rv"><div class="ph zoom" data-cap="Cincin"><picture><source type="image/webp" srcset="../foto/webp/galeri-4.webp"><img src="../foto/galeri-4.jpg" alt="Tangan mempelai dengan cincin pernikahan" loading="lazy"></picture></div><figcaption>Cincin</figcaption></figure>
+        <figure class="g rv" style="--d:.08s"><div class="ph zoom" data-cap="Hari H"><picture><source type="image/webp" srcset="../foto/webp/galeri-5.webp"><img src="../foto/galeri-5.jpg" alt="Laras dan Bima di pelaminan" style="object-position:50% 35%" loading="lazy"></picture></div><figcaption>Hari H</figcaption></figure>
+        <figure class="g rv"><div class="ph zoom" data-cap="Pulang bersama"><picture><source type="image/webp" srcset="../foto/webp/galeri-6.webp"><img src="../foto/galeri-6.jpg" alt="Laras dan Bima berjalan di sawah terasering saat senja" loading="lazy"></picture></div><figcaption>Pulang bersama</figcaption></figure>
       </div>
       <p class="hint rv">Ketuk foto untuk memperbesar.</p>
     </section>
@@ -692,7 +692,7 @@ footer a{color:var(--ink)}
 
     <!-- Penutup -->
     <section class="closing" aria-labelledby="h-close">
-      <div class="ph rv"><img src="../foto/galeri-6.jpg" alt="Laras dan Bima berjalan di sawah terasering saat senja" loading="lazy"></div>
+      <div class="ph rv"><picture><source type="image/webp" srcset="../foto/webp/galeri-6.webp"><img src="../foto/galeri-6.jpg" alt="Laras dan Bima berjalan di sawah terasering saat senja" loading="lazy"></picture></div>
       <div class="body">
         <div class="divider rv" aria-hidden="true"></div>
         <h2 class="kicker rv" id="h-close">Terima Kasih</h2>
@@ -730,7 +730,8 @@ const $$ = (q, el = document) => [...el.querySelectorAll(q)];
 // HP: tirai foto memakai jendela .cv yang digeser (lihat CSS .cv-on), bukan clip-path yang digambar ulang tiap frame.
 if (matchMedia("(pointer: coarse)").matches) {
   root.classList.add("cv-on");
-  for (const img of $$(".ph > img")) { const w = document.createElement("span"); w.className = "cv"; img.before(w); w.append(img); }
+  // Foto WebP: <picture> yang dibungkus utuh, karena <img> harus tetap anak langsung <picture>.
+  for (const foto of $$(".ph > img, .ph > picture")) { const w = document.createElement("span"); w.className = "cv"; foto.before(w); w.append(foto); }
 }
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 // Undangan klien (<meta name="acara">): RSVP dan ucapan dikirim ke server lewat /acara.js;
@@ -1140,13 +1141,49 @@ function sibuk(form) {
     if (fokus && [document.body, btn].includes(document.activeElement)) btn.focus();
   };
 }
+// Galat isian: pesannya di elemen galat form (err). Kolom yang salah (pilihan kehadiran: kelompoknya) diberi aria-invalid
+// dan aria-describedby ke pesan itu, dan kolom pertama difokus. Galat server menyebut kolomnya (x.kolom, lihat KOLOM_RSVP
+// dan KOLOM_UCAPAN); galat tanpa kolom di form itu (mis. gagal terhubung) hanya tampil sebagai pesan.
+// pesan null: pesan disembunyikan dan semua tanda dilepas.
+function galatIsian(err, pesan, ...kolom) {
+  for (const n of $$("[aria-invalid]", err.closest("form"))) lepasTanda(n, err);
+  err.hidden = pesan === null;
+  if (pesan === null) return;
+  err.textContent = pesan;
+  kolom = kolom.filter(Boolean);
+  for (const n of kolom) {
+    n.setAttribute("aria-invalid", "true");
+    n.setAttribute("aria-describedby", [n.getAttribute("aria-describedby"), err.id].filter(Boolean).join(" "));
+  }
+  const n = kolom[0];
+  if (n) (n.matches(".chips") ? $(":checked", n) || $("input", n) : n).focus();
+}
+function lepasTanda(n, err) {
+  n.removeAttribute("aria-invalid");
+  const ids = (n.getAttribute("aria-describedby") || "").split(/\s+/).filter((id) => id && id !== err.id);
+  if (ids.length) n.setAttribute("aria-describedby", ids.join(" ")); else n.removeAttribute("aria-describedby");
+}
+const KOLOM_RSVP = new Map([["nama", $("#rName")], ["kehadiran", $("#rsvpForm .chips")], ["jumlah", $("#rPax")], ["telepon", $("#rPhone")]]);
+const KOLOM_UCAPAN = new Map([["nama", $("#wName")], ["pesan", $("#wMsg")]]);
+// Kolom yang ditandai salah diubah: tandanya dilepas, dan pesannya hilang bila tidak ada lagi kolom yang ditandai.
+for (const form of [rsvpForm, $("#wishForm")]) {
+  const err = $(".err", form);
+  const ubah = (e) => {
+    const n = e.target.closest("[aria-invalid]");
+    if (!n) return;
+    lepasTanda(n, err);
+    if (!$("[aria-invalid]", form)) err.hidden = true;
+  };
+  form.addEventListener("input", ubah);
+  form.addEventListener("change", ubah);
+}
 rsvpForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (rsvpForm.getAttribute("aria-busy")) return;
   const name = $("#rName").value.trim();
   const rErr = $("#rErr");
-  rErr.hidden = !!name;
-  if (!name) { rErr.textContent = "Nama wajib diisi."; $("#rName").focus(); return; }
+  if (!name) { galatIsian(rErr, "Nama wajib diisi.", $("#rName")); return; }
+  galatIsian(rErr, null);
   const r = { name, att: rsvpForm.att.value, pax: $("#rPax").value, phone: $("#rPhone").value.trim() };
   if (ACARA.aktif) {
     const selesai = sibuk(rsvpForm);
@@ -1162,7 +1199,7 @@ rsvpForm.addEventListener("submit", async (e) => {
         if (diForm) $("#rsvpClosed").focus();
         return;
       }
-      rErr.textContent = x.message; rErr.hidden = false; return;
+      galatIsian(rErr, x.message, KOLOM_RSVP.get(x.kolom)); return;
     }
     selesai();
   }
@@ -1177,7 +1214,7 @@ function closeRsvp() {
   rsvpForm.closest(".reply").classList.add("closed");
   $$("input,select,textarea,button", rsvpForm).forEach((n) => (n.disabled = true));
   $("#rsvpEdit").hidden = true;
-  $("#rErr").hidden = true;
+  galatIsian($("#rErr"), null);
   $("#rsvpClosed").hidden = false;
 }
 if (ACARA.aktif && Date.now() >= RSVP_TUTUP) closeRsvp();
@@ -1233,12 +1270,12 @@ $("#wishForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   if ($("#wishForm").getAttribute("aria-busy")) return;
   const name = $("#wName").value.trim(), msg = $("#wMsg").value.trim(), err = $("#wErr");
-  err.hidden = !!(name && msg);
-  if (!name || !msg) { err.textContent = "Nama dan ucapan wajib diisi."; return; }
+  if (!name || !msg) { galatIsian(err, "Nama dan ucapan wajib diisi.", !name && $("#wName"), !msg && $("#wMsg")); return; }
+  galatIsian(err, null);
   if (ACARA.aktif) {
     const selesai = sibuk($("#wishForm"));
     try { await ACARA.kirimUcapan({ nama: name, pesan: msg }, $("#wishForm")); }
-    catch (x) { selesai(); err.textContent = x.message; err.hidden = false; return; }
+    catch (x) { selesai(); galatIsian(err, x.message, KOLOM_UCAPAN.get(x.kolom)); return; }
     selesai();
   } else {
     const mine = store.get("tt-wishes", []);
