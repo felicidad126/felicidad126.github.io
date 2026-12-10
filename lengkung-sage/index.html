@@ -101,8 +101,9 @@ svg.sprig{width:100%;height:100%;display:block}
 .form .pill{align-self:stretch;margin-top:auto;padding:calc(14*var(--s))}
 .wish{border-top:1px solid #c2a87855;padding:calc(14*var(--s)) 0}
 .wish b{font-family:"f-lora";font-size:1.05em}
-.wish:focus{outline:none}
+.wish:focus,.wcount:focus,.done:focus,.form .note:focus{outline:none}
 .more{display:flex;width:max-content;margin:calc(14*var(--s)) auto 0}
+.retry{margin-bottom:calc(12*var(--s))}
 .wish small{color:var(--muted);display:block;font-size:max(var(--min-label,0px),calc(11*var(--s)));margin-top:calc(4*var(--s))}
 .gift{display:flex;flex-direction:column;gap:calc(14*var(--s))}
 .bank{position:relative;background:linear-gradient(135deg,var(--forest),var(--sage));color:var(--cream);border-radius:calc(var(--r-card)*var(--s));padding:calc(22*var(--s));overflow:hidden}
@@ -114,6 +115,9 @@ svg.sprig{width:100%;height:100%;display:block}
 .giftaddr .pill{display:flex;width:max-content;margin:calc(12*var(--s)) auto 0}
 .form .err{margin:0;color:var(--danger);font-weight:500;font-size:max(var(--min-body,0px),calc(13*var(--s)))}
 .form .note{margin:calc(-4*var(--s)) 0 0;text-align:center;color:var(--muted);font-size:max(var(--min-label,0px),calc(11*var(--s)))}
+/* Undangan klien menunggu jawaban server: tombol kirim memudar. Konfirmasi ditutup: isian dan tombol kirim memudar. */
+.form[aria-busy="true"] .pill.solid{opacity:.6;cursor:progress}
+.form.closed>label,.form.closed>.pill{opacity:.55}
 /* RSVP terkirim: isian diganti ucapan terima kasih di kotak yang sama */
 .form.sent>:not(.done),.form:not(.sent) .done{display:none}
 .done{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:calc(12*var(--s));text-align:center}
@@ -305,11 +309,11 @@ function widget(e) {
         else input = `<input type="${f.type === "email" ? "email" : "text"}" ${attrs} placeholder="${esc(f.label)}"${f.system === "name" ? ` autocomplete="name" value="${esc(GUEST_FULL)}"` : ""}>`;
         return `<label><span>${esc(f.label)}${req}</span>${input}</label>`;
       };
-      return `<form class="w form" style="${base}" data-form="${esc(e.formId)}" novalidate>${form.fields.map(field).join("")}<p class="err" role="alert" hidden></p><button class="pill solid">Kirim Konfirmasi</button><p class="note" data-catatan="rsvp">Preview: data tersimpan di perangkat ini saja.</p><div class="done" role="status"><b>Terima kasih</b><p></p><button class="pill" type="button">Ubah Jawaban</button></div></form>`;
+      return `<form class="w form" style="${base}" data-form="${esc(e.formId)}" novalidate>${form.fields.map(field).join("")}<p class="err" role="alert" hidden></p><button class="pill solid">Kirim Konfirmasi</button><p class="note" data-catatan="rsvp">Preview: data tersimpan di perangkat ini saja.</p><div class="done" role="status" tabindex="-1"><b>Terima kasih</b><p></p><button class="pill" type="button">Ubah Jawaban</button></div></form>`;
     }
     case "widget-greeting":
       return `<div class="greet"><form class="w form" style="${base};min-height:0" data-greet novalidate><label><span>Nama <em>*</em></span><input name="name" maxlength="80" autocomplete="name" placeholder="Nama Anda" value="${esc(GUEST_FULL)}"></label><label><span>Ucapan <em>*</em></span><textarea name="msg" maxlength="500" placeholder="Tulis doa dan ucapan"></textarea></label><p class="err" role="alert" hidden></p><button class="pill solid">Kirim Ucapan</button><p class="note" data-catatan="ucapan">Preview: data tersimpan di perangkat ini saja.</p></form>
-        <div class="w" style="${base};margin-top:${s(18)}"><p class="wcount"></p><div class="wlist"></div><button class="pill more" type="button" hidden>Tampilkan lebih banyak</button></div></div>`;
+        <div class="w" style="${base};margin-top:${s(18)}"><p class="wcount" tabindex="-1"></p><button class="pill retry" type="button" hidden>Coba lagi</button><div class="wlist"></div><button class="pill more" type="button" hidden>Tampilkan lebih banyak</button></div></div>`;
     case "widget-gift": {
       const card = (label, shown, name, raw) => `<div class="bank"><div style="opacity:.75;font-size:${fontSize(12, "label")};letter-spacing:${s(2)};text-transform:uppercase">${label}</div><div class="no">${shown}</div><div>a.n. ${esc(name)}</div><button class="pill" type="button" data-copy="${raw}">Salin Nomor</button></div>`;
       const acct = e.showAccounts ? card("Bank Contoh", "1234 5678 90", EVENT.bride.fullName, "1234567890") + card("Dompet Digital", "0812 3456 7890", EVENT.groom.fullName, "081234567890") : "";
@@ -654,7 +658,22 @@ window.__lightbox = Lightbox;
 
 // RSVP, ucapan, dan salin nomor. Demo: data tersimpan di perangkat ini saja. Undangan klien
 // (<meta name="acara">): RSVP dan ucapan dikirim ke server lewat /acara.js.
-const ACARA = window.Acara ?? { aktif: false, kunci: (k) => k };
+// Undangan klien (<meta name="acara">) tetapi /acara.js gagal dimuat: jangan diam-diam jatuh ke mode demo.
+// Cadangan ini menolak setiap kiriman dan pemuatan dengan pesan yang bisa ditampilkan ke tamu.
+const ACARA = window.Acara ?? (() => {
+  const slug = (document.querySelector('meta[name="acara"]')?.content || "").trim();
+  if (!slug) return { aktif: false, kunci: (k) => k };
+  const gagal = async () => { throw new Error("Undangan belum termuat sempurna. Muat ulang halaman, lalu coba lagi."); };
+  return {
+    aktif: true, slug, ucapan: [], jumlahUcapan: 0, adaLagi: false,
+    kunci: (k) => `acara:${slug}:${k}`,
+    kehadiran: (label) => {
+      const t = String(label || "").toLowerCase();
+      return /tidak|berhalangan|maaf/.test(t) ? "tidak" : /ragu|belum|mungkin/.test(t) ? "ragu" : "hadir";
+    },
+    kirimRsvp: gagal, muatUcapan: gagal, muatLagi: gagal, kirimUcapan: gagal,
+  };
+})();
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(ACARA.kunci(k))) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(ACARA.kunci(k), JSON.stringify(v)); } catch {} },
@@ -669,11 +688,26 @@ function toast(msg) {
   clearTimeout(toast.t);
   toast.t = setTimeout(() => toastNode.classList.remove("show"), 2200);
 }
+// Undangan klien menunggu jawaban server (bisa sampai 15 detik): tombol kirim nonaktif berlabel "Mengirim…" dan form
+// ditandai aria-busy. Label asalnya disimpan di data-label.
+function setBusy(form, on) {
+  const btn = form.querySelector(".pill.solid");
+  btn.disabled = on;
+  if (on) { btn.dataset.label = btn.textContent; btn.textContent = "Mengirim…"; form.setAttribute("aria-busy", "true"); }
+  else { btn.textContent = btn.dataset.label; form.removeAttribute("aria-busy"); }
+}
+// Konfirmasi kehadiran undangan klien ditutup mulai tengah malam setelah tanggal acara terakhir, menurut zona waktu acara
+// itu sendiri (dari startsAt, mis. +08:00). Server juga menolak RSVP sesudahnya (galat "rsvp_ditutup"). Demo tidak ditutup.
+const RSVP_CLOSE = (() => {
+  const last = Object.values(EVENT.events).map((ev) => ev.startsAt).sort((a, b) => new Date(a) - new Date(b)).pop();
+  return +new Date(`${last.slice(0, 10)}T00:00:00${last.slice(19)}`) + 864e5;
+})();
 
 for (const form of document.querySelectorAll("form[data-form]")) {
   const def = DOC.forms[form.dataset.form];
   const sys = (k) => def.fields.find((f) => f.system === k);
   const err = form.querySelector(".err");
+  const btn = form.querySelector(".pill.solid"), done = form.querySelector(".done"), edit = done.querySelector("button");
   const key = `sage-rsvp-${def.id}`;
   // "Tidak hadir" (pilihan kedua) menyembunyikan isian jumlah tamu dan melewati validasinya.
   const att = form.elements[sys("attendance").id], paxLabel = form.elements[sys("pax").id].closest("label");
@@ -699,37 +733,63 @@ for (const form of document.querySelectorAll("form[data-form]")) {
     if (f.type === "number" && v && !(Number.isInteger(+v) && +v >= min && +v <= max)) return `${f.label} antara ${min} dan ${max}.`;
     return "";
   };
+  // Konfirmasi ditutup: semua isian dan tombol kirim nonaktif, "Ubah Jawaban" disembunyikan, dan catatan penutup tampil
+  // di bawah tombol kirim, atau di bawah ucapan terima kasih bila jawaban sudah terkirim.
+  let closedNote = null;
+  const close = () => {
+    if (closedNote) return;
+    for (const el of form.elements) el.disabled = true;
+    edit.hidden = true;
+    err.hidden = true;
+    closedNote = Object.assign(document.createElement("p"), { className: "note", tabIndex: -1, textContent: "Konfirmasi kehadiran sudah ditutup. Terima kasih atas doa dan perhatian Anda." });
+    closedNote.setAttribute("role", "status");
+    (form.classList.contains("sent") ? edit : btn).after(closedNote);
+    form.classList.add("closed");
+  };
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
+    // Masih menunggu server, atau konfirmasi sudah ditutup: Enter tidak mengirim lagi.
+    if (form.hasAttribute("aria-busy") || closedNote) return;
     const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v).trim()]));
     const bad = def.fields.find((f) => !(f.system === "pax" && paxLabel.hidden) && problemOf(f, data[f.id] ?? ""));
     err.hidden = !bad;
     if (bad) { err.textContent = problemOf(bad, data[bad.id] ?? ""); form.elements[bad.id].focus(); return; }
+    // Fokus di dalam form (tombol kirim atau isian) pindah ke hasilnya, supaya tidak jatuh ke <body> saat isian
+    // disembunyikan atau dinonaktifkan.
+    const focused = form.contains(document.activeElement), onBtn = document.activeElement === btn;
     if (ACARA.aktif) {
-      const btn = form.querySelector(".pill.solid");
       const i = sys("attendance").options.indexOf(data[sys("attendance").id]);
       const byType = (t) => data[def.fields.find((f) => f.type === t)?.id];
-      btn.disabled = true;
+      setBusy(form, true);
       try {
         await ACARA.kirimRsvp({ nama: data[sys("name").id], kehadiran: ["hadir", "tidak", "ragu"][i] ?? "hadir", jumlah: data[sys("pax").id], telepon: byType("phone"), pesan: byType("text-area") }, form);
       } catch (e) {
-        err.textContent = e.message;
-        err.hidden = false;
+        setBusy(form, false);
+        if (e.kode === "rsvp_ditutup") {
+          close();
+          relayout();
+          if (focused) closedNote.focus();
+        } else {
+          err.textContent = e.message;
+          err.hidden = false;
+          if (onBtn) btn.focus();
+        }
         return;
-      } finally {
-        btn.disabled = false;
       }
+      setBusy(form, false);
     }
     store.set(key, data);
     show(data);
+    if (focused) done.focus();
   });
-  form.querySelector(".done button").addEventListener("click", () => { show(null); form.querySelector("input,select,textarea")?.focus(); });
+  edit.addEventListener("click", () => { show(null); form.querySelector("input,select,textarea")?.focus(); });
   const saved = store.get(key, null);
   if (saved) {
     for (const [k, v] of Object.entries(saved)) if (form.elements[k]) form.elements[k].value = v;
     show(saved);
   }
   syncPax();
+  if (ACARA.aktif && Date.now() >= RSVP_CLOSE) close();
 }
 
 const WISH_SEED = [
@@ -739,9 +799,12 @@ const WISH_SEED = [
 const ago = (t) => { const m = Math.floor((Date.now() - t) / 60000); return m < 1 ? "Baru saja" : m < 60 ? `${m} menit lalu` : m < 1440 ? `${Math.floor(m / 60)} jam lalu` : m < 2880 ? "Kemarin" : `${Math.floor(m / 1440)} hari lalu`; };
 for (const form of document.querySelectorAll("form[data-greet]")) {
   const box = form.closest(".greet"), err = form.querySelector(".err"), more = box.querySelector(".more");
+  const count = box.querySelector(".wcount"), retry = box.querySelector(".retry");
   // Daftar tampil lima-lima; sisanya lewat "Tampilkan lebih banyak".
   const PAGE = 5;
   let shown = PAGE;
+  // Undangan klien: halaman pertama ucapan gagal dimuat. Jumlah diganti pesan dan tombol "Coba lagi", bukan "0 ucapan".
+  let failed = false;
   more.addEventListener("click", async () => {
     const first = shown;
     shown += PAGE;
@@ -757,31 +820,52 @@ for (const form of document.querySelectorAll("form[data-greet]")) {
   });
   const render = () => {
     const all = ACARA.aktif ? ACARA.ucapan : [...store.get("sage-wishes", []), ...WISH_SEED];
-    box.querySelector(".wcount").textContent = `${ACARA.aktif ? ACARA.jumlahUcapan : all.length} ucapan`;
+    count.textContent = failed ? "Ucapan belum bisa dimuat." : `${ACARA.aktif ? ACARA.jumlahUcapan : all.length} ucapan`;
+    retry.hidden = !failed;
     more.hidden = all.length <= shown && !(ACARA.aktif && ACARA.adaLagi);
     box.querySelector(".wlist").innerHTML = all.slice(0, shown).map((w) => `<div class="wish"><b>${esc(w.name)}</b><div>${esc(w.msg)}</div><small>${ago(w.at)}</small></div>`).join("");
   };
+  // Halaman pertama dari server: saat halaman dibuka, lewat "Coba lagi", dan setelah ucapan terkirim selagi daftar gagal
+  // dimuat (ucapan yang terkirim dari halaman ini tetap di urutan teratas).
+  const load = async () => {
+    try { await ACARA.muatUcapan(); failed = false; } catch { failed = true; }
+    render();
+    relayout();
+  };
   render();
   if (ACARA.aktif) {
-    box.querySelector(".wcount").textContent = "Memuat ucapan…";
-    ACARA.muatUcapan().then(() => { render(); relayout(); }, () => { box.querySelector(".wcount").textContent = "Ucapan belum bisa dimuat. Muat ulang halaman untuk mencoba lagi."; });
+    count.textContent = "Memuat ucapan…";
+    load();
   }
+  retry.addEventListener("click", async () => {
+    const focused = document.activeElement === retry;
+    retry.disabled = true;
+    retry.textContent = "Memuat…";
+    await load();
+    retry.disabled = false;
+    retry.textContent = "Coba lagi";
+    // Berhasil: tombolnya hilang, jadi fokus pindah ke jumlah ucapan.
+    if (focused) (failed ? retry : count).focus();
+  });
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
+    // Masih menunggu server: Enter tidak mengirim dua kali.
+    if (form.hasAttribute("aria-busy")) return;
     const name = form.elements.name.value.trim(), msg = form.elements.msg.value.trim();
     err.hidden = !!(name && msg);
     if (!name || !msg) { err.textContent = "Nama dan ucapan wajib diisi."; (name ? form.elements.msg : form.elements.name).focus(); return; }
     if (ACARA.aktif) {
-      const btn = form.querySelector(".pill.solid");
-      btn.disabled = true;
+      const btn = form.querySelector(".pill.solid"), focused = document.activeElement === btn;
+      setBusy(form, true);
       try { await ACARA.kirimUcapan({ nama: name, pesan: msg }, form); }
       catch (e) { err.textContent = e.message; err.hidden = false; return; }
-      finally { btn.disabled = false; }
+      finally { setBusy(form, false); if (focused) btn.focus(); }
     } else store.set("sage-wishes", [{ name, msg, at: Date.now() }, ...store.get("sage-wishes", [])].slice(0, 30));
     form.elements.msg.value = "";
     render();
     relayout();
     toast("Terima kasih atas doa dan ucapannya");
+    if (failed) load();
   });
 }
 
@@ -918,9 +1002,11 @@ const Music = (() => {
     // Sudah cukup terunduh untuk langsung berbunyi.
     get loaded() { return audio.readyState >= 3; },
     get audio() { return audio; },
-    // Wajib dipanggil langsung dari handler klik supaya iOS mengizinkan pemutaran.
+    // Wajib dipanggil langsung dari handler klik supaya iOS mengizinkan pemutaran. Berkas yang tadi gagal dimuat diminta
+    // ulang dulu; tanpa itu play() langsung ditolak lagi.
     play() {
       wanted = true;
+      if (audio.error) audio.load();
       return audio.play();
     },
     pause() {
@@ -936,11 +1022,13 @@ musicBtn.setAttribute("aria-label", "Putar/jeda musik");
 musicBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>`;
 document.body.appendChild(musicBtn);
 let wantMusic = false;
+// Ditolak browser karena bukan dari ketukan (mis. ?open menekan Buka lewat skrip), atau berkas musik tidak ada / rusak:
+// tombol kembali mati, jadi satu ketukan pada tombol musik mencoba memutar lagi. Batal karena dijeda saat masih memuat
+// (AbortError) diabaikan.
+const musicFailed = (e) => { if (e?.name !== "AbortError") toggleMusic(false); };
 function toggleMusic(on = !Music.playing) {
   wantMusic = on;
-  // Ditolak browser karena bukan dari ketukan (mis. ?open menekan Buka lewat skrip): tombol kembali mati, jadi satu
-  // ketukan pada tombol musik langsung memutar. Batal karena dijeda saat masih memuat (AbortError) diabaikan.
-  if (on) Music.play().catch((e) => { if (e.name === "NotAllowedError") toggleMusic(false); });
+  if (on) Music.play().catch(musicFailed);
   else Music.pause();
   musicBtn.classList.toggle("playing", on);
   musicBtn.setAttribute("aria-pressed", String(on));
@@ -954,12 +1042,13 @@ function setMusicBusy(busy) {
 }
 Music.audio.addEventListener("playing", () => setMusicBusy(false));
 Music.audio.addEventListener("waiting", () => setMusicBusy(Music.playing));
-Music.audio.addEventListener("error", () => setMusicBusy(false));
+// Berkas gagal dimuat atau didekode: tombol kembali mati (lihat musicFailed).
+Music.audio.addEventListener("error", () => toggleMusic(false));
 musicBtn.onclick = () => toggleMusic();
 // Jeda saat tab disembunyikan, lanjut lagi saat kembali.
 document.addEventListener("visibilitychange", () => {
   if (!wantMusic) return;
-  document.hidden ? Music.audio.pause() : Music.audio.play().catch(() => {});
+  document.hidden ? Music.audio.pause() : Music.audio.play().catch(musicFailed);
 });
 window.__music = Music;
 

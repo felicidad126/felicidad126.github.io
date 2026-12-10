@@ -274,6 +274,11 @@ main:focus{outline:none}
 .reply .after{display:none;font-size:var(--fs-small);color:var(--ink-soft);margin-top:14px;text-align:center}
 .reply.sent .after{display:block}
 .reply .after button{background:none;border:0;color:var(--ink);font-weight:600;text-decoration:underline;cursor:pointer;padding:6px}
+/* undangan klien: menunggu jawaban server (label "Mengirim…"), dan kartu yang dikunci karena RSVP sudah ditutup */
+.reply[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
+.reply.closed .btn{opacity:.5;pointer-events:none}
+.reply .closed-note{font-size:var(--fs-small);color:var(--ink-soft);margin-top:14px;text-align:center}
+.reply .closed-note:focus{outline:none}
 .rsvp .preview{margin:30px auto 0;padding:0 var(--m);max-width:calc(340px + 2 * var(--m));text-align:center;font-size:var(--fs-meta);line-height:1.6;color:var(--peri)}
 
 /* ucapan: lembar-lembar catatan */
@@ -287,6 +292,10 @@ main:focus{outline:none}
 .note-slip .from b{font:400 var(--fs-hand-s)/1 var(--script)}
 .note-slip .from small{font-size:var(--fs-meta);color:var(--ink-soft)}
 .count{text-align:center;font:italic 500 var(--fs-label)/1.3 var(--serif);color:var(--peri);margin-top:22px}
+/* daftar doa gagal dimuat (undangan klien): tombol "Coba lagi" bergaya tautan; jumlah doa hanya difokus skrip */
+.wishes .count .link{margin-left:10px;min-height:44px;border:0;border-bottom:2px solid var(--gold);background:none;cursor:pointer}
+.wishes .count .link:disabled{opacity:.6;cursor:progress}
+.wishes .count:focus{outline:none}
 
 /* amplop digital */
 .gift{background:var(--navy);padding:100px var(--m) 120px;text-align:center}
@@ -584,6 +593,7 @@ main:focus{outline:none}
         <button class="btn ink" type="submit" id="rSend">Kirim balasan</button>
         <p class="sr" id="rLive" role="status" aria-live="polite"></p>
         <p class="after"><span id="rThanks">Balasan Anda sudah kami terima. Sampai jumpa di hari bahagia.</span> <button type="button" id="rEdit">Ubah jawaban</button></p>
+        <p class="closed-note" id="rClosed" role="status" tabindex="-1" hidden>Konfirmasi kehadiran sudah ditutup. Terima kasih atas doa dan perhatian Anda.</p>
       </form>
       <p class="preview rv" data-catatan="rsvp-doa">Preview: data tersimpan di perangkat ini saja.</p>
     </section>
@@ -595,7 +605,7 @@ main:focus{outline:none}
         <h2 class="title rv" id="h-wishes">Doa &amp; <i>ucapan</i></h2>
       </div>
       <div class="notes" id="notes"></div>
-      <p class="count rv" id="wCount"></p>
+      <p class="count rv" id="wCount" tabindex="-1"></p>
     </section>
 
     <!-- Amplop -->
@@ -659,12 +669,30 @@ const $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 // Undangan klien (<meta name="acara">): RSVP dan ucapan dikirim ke server lewat /acara.js;
 // tanpa tag itu (demo), semuanya tetap tersimpan di perangkat ini saja.
-const ACARA = window.Acara ?? { aktif: false, kunci: (k) => k };
+// Undangan klien (<meta name="acara">) tetapi /acara.js gagal dimuat: jangan diam-diam jatuh ke mode demo.
+// Cadangan ini menolak setiap kiriman dan pemuatan dengan pesan yang bisa ditampilkan ke tamu.
+const ACARA = window.Acara ?? (() => {
+  const slug = (document.querySelector('meta[name="acara"]')?.content || "").trim();
+  if (!slug) return { aktif: false, kunci: (k) => k };
+  const gagal = async () => { throw new Error("Undangan belum termuat sempurna. Muat ulang halaman, lalu coba lagi."); };
+  return {
+    aktif: true, slug, ucapan: [], jumlahUcapan: 0, adaLagi: false,
+    kunci: (k) => `acara:${slug}:${k}`,
+    kehadiran: (label) => {
+      const t = String(label || "").toLowerCase();
+      return /tidak|berhalangan|maaf/.test(t) ? "tidak" : /ragu|belum|mungkin/.test(t) ? "ragu" : "hadir";
+    },
+    kirimRsvp: gagal, muatUcapan: gagal, muatLagi: gagal, kirimUcapan: gagal,
+  };
+})();
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(ACARA.kunci(k))) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(ACARA.kunci(k), JSON.stringify(v)); } catch {} },
 };
 const AKAD = "2027-12-12T09:00:00+08:00", RESEPSI_END = "2027-12-12T21:30:00+08:00";
+// Undangan klien: RSVP ditutup mulai tengah malam setelah hari acara terakhir (menurut zona waktu acara),
+// sama dengan server yang menolak RSVP terlambat. Demo tidak pernah ditutup.
+const RSVP_TUTUP = +new Date(RESEPSI_END.replace(/T.*(?=[+-]\d\d:\d\d$|Z$)/, "T00:00:00")) + 864e5;
 
 // Nama tamu dari ?to=
 // Nama di atas 60 karakter dipotong di batas kata lalu diberi "…" (hasil akhir paling banyak 60 karakter);
@@ -986,26 +1014,52 @@ function showSent(r) {
 }
 reply.addEventListener("submit", async (e) => {
   e.preventDefault();
+  // Masih menunggu server: Enter atau kiriman lain tidak mengirim dua kali.
+  if (reply.getAttribute("aria-busy")) return;
   const name = $("#rName").value.trim();
   $("#rErr").hidden = !!name;
   if (!name) { $("#rErr").textContent = "Mohon tulis nama Anda di kartu."; $("#rName").focus(); return; }
   const r = { name, att: reply.att.value, pax: $("#rPax").value, msg: $("#rMsg").value.trim(), at: Date.now() };
+  let doaBaru = false;
   if (ACARA.aktif) {
-    const btn = $("#rSend");
-    btn.disabled = true;
+    // Selama menunggu: tombol mati berlabel "Mengirim…" dan kartu aria-busy. Tombol yang dimatikan kehilangan fokus,
+    // jadi fokus dikembalikan ke tombol bila tadi ada di sana (dan belum pindah ke tempat lain).
+    const btn = $("#rSend"), label = btn.textContent, fokus = document.activeElement === btn;
+    const sibuk = (on) => {
+      btn.disabled = on; btn.textContent = on ? "Mengirim…" : label;
+      on ? reply.setAttribute("aria-busy", "true") : reply.removeAttribute("aria-busy");
+      if (!on && fokus && [document.body, btn].includes(document.activeElement)) btn.focus();
+    };
+    sibuk(true);
     try {
       await ACARA.kirimRsvp({ nama: name, kehadiran: r.att, jumlah: r.pax, pesan: r.msg }, reply);
       // Di tema ini doa di kartu balasan juga tampil di bagian "Doa & ucapan" (sekali per isi doa).
       if (r.msg && r.msg !== store.get("ge-doa-terkirim", "")) {
         await ACARA.kirimUcapan({ nama: name, pesan: r.msg }, reply);
         store.set("ge-doa-terkirim", r.msg);
+        doaBaru = true;
       }
-    } catch (x) { $("#rErr").textContent = x.message; $("#rErr").hidden = false; return; }
-    finally { btn.disabled = false; }
+    } catch (x) {
+      sibuk(false);
+      // Server menolak karena RSVP sudah ditutup: kartu dikunci. Jawaban lama (bila ada) tetap tampil, karena itu
+      // yang tercatat. Fokus yang tadi di kartu pindah ke catatan penutupan.
+      if (x.kode === "rsvp_ditutup") {
+        const diKartu = reply.contains(document.activeElement), lama = store.get("ge-reply", null);
+        if (lama) showSent(lama);
+        closeRsvp();
+        if (diKartu) $("#rClosed").focus();
+        return;
+      }
+      $("#rErr").textContent = x.message; $("#rErr").hidden = false;
+      return;
+    }
+    sibuk(false);
   }
   store.set("ge-reply", r);
   showSent(r);
   renderWishes();
+  // Doa terkirim saat daftar doa gagal dimuat: muat ulang daftarnya (doa ini tetap di atas, lihat acara.js).
+  if (doaBaru && wishLoad === "gagal") loadWishes();
   // tombol kirim hilang: fokus pindah ke "Ubah jawaban", dan pesan terima diumumkan lewat wilayah live
   $("#rEdit").focus({ preventScroll: true });
   $("#rLive").textContent = $("#rThanks").textContent;
@@ -1014,20 +1068,57 @@ $("#rEdit").addEventListener("click", () => { showSent(null); $("#rLive").textCo
 const saved = store.get("ge-reply", null);
 if (saved) showSent(saved);
 syncReply();
+// RSVP ditutup (undangan klien: hari acara sudah lewat, atau server menolak dengan rsvp_ditutup). Doa di tema ini bagian
+// dari kartu balasan, jadi seluruh kartu dikunci. Balasan yang sudah terkirim tetap tampil, tanpa "Ubah jawaban".
+function closeRsvp() {
+  reply.classList.add("closed");
+  $$("input,select,textarea,button", reply).forEach((n) => (n.disabled = true));
+  $("#rEdit").hidden = true;
+  $("#rErr").hidden = true;
+  $("#rClosed").hidden = false;
+}
+if (ACARA.aktif && Date.now() >= RSVP_TUTUP) closeRsvp();
 
+// Undangan klien: daftar doa "memuat", "gagal", "ulang" (dicoba lagi setelah gagal), atau "siap".
+let wishLoad = ACARA.aktif ? "memuat" : "siap";
 function renderWishes() {
   const mine = store.get("ge-reply", null);
   const all = ACARA.aktif ? ACARA.ucapan : [...(mine && mine.msg ? [mine] : []), ...WISH_SEED];
   $("#notes").innerHTML = all.map((w, i) => `<div class="note-slip" style="--r:${[-1.2, 0.8, -0.4, 1.1][i % 4]}deg"><p>${esc(w.msg)}</p><div class="from"><b>${esc(w.name)}</b><small>${ATT[w.att] || ""}</small></div></div>`).join("");
-  $("#wCount").textContent = `${ACARA.aktif ? ACARA.jumlahUcapan : all.length} doa sudah masuk · doa Anda bisa dikirim lewat kartu balasan`;
+  renderCount(ACARA.aktif ? ACARA.jumlahUcapan : all.length);
 }
-renderWishes();
-if (ACARA.aktif) {
-  $("#wCount").textContent = "Memuat doa…";
-  ACARA.muatUcapan().then(() => { renderWishes(); if (typeof relayout === "function") relayout(); }, () => {
-    $("#wCount").textContent = "Doa belum bisa dimuat. Muat ulang halaman untuk mencoba lagi.";
+// Selama daftar belum termuat tidak ada angka (angka 0 menyesatkan). Gagal dimuat: pesan dan tombol "Coba lagi"
+// menggantikan jumlah doa, juga setelah balasan terkirim. Tombolnya tetap elemen yang sama selama dicoba lagi.
+function renderCount(n) {
+  const wc = $("#wCount");
+  if (wishLoad === "gagal" || wishLoad === "ulang") {
+    if (!$("#wRetry", wc)) wc.innerHTML = `Ucapan belum bisa dimuat. <button class="link" type="button" id="wRetry"></button>`;
+    const b = $("#wRetry", wc);
+    b.disabled = wishLoad === "ulang";
+    b.textContent = b.disabled ? "Memuat…" : "Coba lagi";
+  } else wc.textContent = wishLoad === "memuat" ? "Memuat doa…" : `${n} doa sudah masuk · doa Anda bisa dikirim lewat kartu balasan`;
+}
+// fokus: tombol "Coba lagi" sedang difokus. Fokus lalu pindah ke jumlah doa (berhasil) atau ke tombolnya lagi (gagal),
+// supaya tidak jatuh ke <body>.
+function loadWishes(fokus) {
+  wishLoad = wishLoad === "gagal" ? "ulang" : "memuat";
+  renderCount();
+  ACARA.muatUcapan().then(() => {
+    wishLoad = "siap";
+    renderWishes(); if (typeof relayout === "function") relayout();
+    if (fokus) $("#wCount").focus();
+  }, () => {
+    wishLoad = "gagal";
+    renderCount();
+    if (fokus) $("#wRetry").focus();
   });
 }
+renderWishes();
+if (ACARA.aktif) loadWishes();
+$("#wCount").addEventListener("click", (e) => {
+  const b = e.target.closest("#wRetry");
+  if (b && !b.disabled) loadWishes(document.activeElement === b);
+});
 
 /* ---------- amplop ---------- */
 const env = $("#envelope");
@@ -1111,7 +1202,9 @@ const Music = (() => {
   const unduh = () => { if (!navigator.connection?.saveData) audio.preload = "auto"; };
   document.readyState === "complete" ? unduh() : addEventListener("load", unduh, { once: true });
   return { audio, get playing() { return wanted; }, get loaded() { return audio.readyState >= 3; },
-    play() { wanted = true; audio.play().catch(() => {}); },
+    // Berkas yang tadi gagal dimuat diunduh ulang. play() yang ditolak (berkas tidak ada atau rusak, diblokir browser)
+    // mematikan tombol; AbortError hanya berarti musik dijeda sebelum sempat berbunyi.
+    play() { wanted = true; if (audio.error) audio.load(); audio.play().catch((e) => { if (e.name !== "AbortError") toggleMusic(false); }); },
     pause() { wanted = false; audio.pause(); } };
 })();
 const musicBtn = $("#music");
@@ -1120,9 +1213,10 @@ const musicBusy = (on) => { musicBtn.classList.toggle("loading", on); on ? music
 function toggleMusic(on = !Music.playing) { on ? Music.play() : Music.pause(); musicBtn.classList.toggle("playing", on); musicBtn.setAttribute("aria-pressed", String(on)); musicBusy(on && !Music.loaded); }
 Music.audio.addEventListener("playing", () => musicBusy(false));
 Music.audio.addEventListener("waiting", () => musicBusy(Music.playing));
-Music.audio.addEventListener("error", () => musicBusy(false));
+// musik.mp3 gagal diunduh atau didekode: tombol kembali mati (tidak tertahan "memuat"); ketukan berikutnya mencoba lagi.
+Music.audio.addEventListener("error", () => toggleMusic(false));
 musicBtn.addEventListener("click", () => toggleMusic());
-document.addEventListener("visibilitychange", () => { if (Music.playing) document.hidden ? Music.audio.pause() : Music.audio.play().catch(() => {}); });
+document.addEventListener("visibilitychange", () => { if (Music.playing) document.hidden ? Music.audio.pause() : Music.play(); });
 
 document.fonts?.ready.then(relayout);
 addEventListener("load", relayout);

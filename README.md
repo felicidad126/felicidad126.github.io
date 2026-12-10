@@ -41,7 +41,7 @@ Font yang tidak ditandai "disimpan di repo" dimuat dari Google Fonts. Semua font
 |---|---|---|
 | `?to=Nama%20Tamu` | Menampilkan nama tamu di sampul dan mengisi form RSVP | Semua tema |
 | `?motion=full` | Animasi penuh, mengabaikan setelan kurangi-animasi di perangkat | Semua tema dan halaman brand |
-| `?open` | Langsung membuka undangan, melewati sampul | Semua tema kecuali Parallax & Sway, Garis Editorial, dan Biru Kabut |
+| `?open` | Langsung membuka undangan, melewati sampul | Semua tema |
 | `?tema=<folder>` | Memilih tema yang ditampilkan di bilah demo. Parameter lain (`to`, `motion`, `open`) diteruskan ke tema | Hanya `demo/` |
 
 Contoh: https://invitation.helonoia.com/kaca-patri/?to=Nama%20Tamu
@@ -118,6 +118,8 @@ Demo tema di katalog menyimpan RSVP dan ucapan di HP tamu saja (keterangan "Prev
 - Semua tema memuat [`acara.js`](acara.js) di `<head>`. Skrip itu menyediakan `window.Acara` (kirim RSVP, muat dan kirim ucapan), mengganti keterangan "Preview" dengan keterangan ke mana data dikirim (atribut `data-catatan`), dan menambahkan kolom jebakan anti-bot yang tidak terlihat ke setiap form.
 - Satu HP satu jawaban RSVP per acara: kirim ulang dari HP yang sama memperbarui jawaban sebelumnya. Data yang diingat di HP diberi awalan slug, jadi tamu yang diundang ke dua pernikahan tidak melihat jawaban undangan lain.
 - RSVP (termasuk nomor WhatsApp) hanya bisa dibaca admin Helonoia, lewat portal admin atau perintah CLI. Portal untuk mempelai belum ada. Ucapan tampil untuk semua tamu undangan itu. Di Garis Editorial, doa di kartu balasan juga dikirim sebagai ucapan karena tema ini menampilkannya di bagian "Doa & ucapan".
+- Konfirmasi kehadiran ditutup mulai tengah malam sesudah hari acara terakhir, menurut zona waktu acara. Tema menghitungnya dari data acaranya sendiri, lalu menonaktifkan isian dan menampilkan keterangan bahwa konfirmasi sudah ditutup. Server menolak RSVP sesudah batas RSVP acara (tanpa batas: sesudah hari acara) dengan galat `rsvp_ditutup`, dan tema yang menerima galat itu langsung menutup form-nya. Form ucapan tetap terbuka. Demo tidak pernah ditutup.
+- Saat server atau jaringan bermasalah, tamu selalu diberi tahu. Jawaban server yang bukan JSON (misalnya halaman galat dari proxy) dianggap gagal, dan permintaan dibatalkan setelah 15 detik. Selama menunggu, tombol kirim bertuliskan "Mengirim…". Daftar ucapan yang gagal dimuat diganti keterangan dan tombol "Coba lagi". Bila `acara.js` sendiri gagal dimuat, tema tidak jatuh ke mode demo: setiap kiriman ditolak dengan pesan agar tamu memuat ulang halaman.
 - Server menghapus RSVP dan ucapan 90 hari setelah tanggal acara.
 - Mengubah alur RSVP atau ucapan di sebuah tema: pertahankan kedua jalur (dengan dan tanpa `ACARA.aktif`), dan uji keduanya.
 
@@ -177,7 +179,7 @@ Rencananya portal admin membuat undangan klien dengan mengisi tema memakai data 
 ### Musik
 - Setiap tema memutar `<tema>/musik.mp3` lewat `<audio id="musik" src="musik.mp3" preload="none" loop>` di HTML tema. Elemen `<audio>` tetap terdengar di iPhone yang sedang senyap, berbeda dengan Web Audio.
 - `src` ditulis relatif, jadi pengisi data portal menjadikannya `/<tema>/musik.mp3` di undangan klien. Jangan pindahkan alamat musik ke dalam string JavaScript, karena pengisi data hanya menyesuaikan atribut `src`, `href`, dan `poster`.
-- Berkas baru diunduh setelah halaman selesai dimuat (skrip menaikkan `preload` ke `auto`), supaya tidak berebut jaringan dengan foto dan font sampul. Dengan setelan hemat data di HP, berkas baru diunduh saat diputar. Selama musik belum cukup terunduh, tombol musik menampilkan keadaan memuat.
+- Berkas baru diunduh setelah halaman selesai dimuat (skrip menaikkan `preload` ke `auto`), supaya tidak berebut jaringan dengan foto dan font sampul. Dengan setelan hemat data di HP, berkas baru diunduh saat diputar. Selama musik belum cukup terunduh, tombol musik menampilkan keadaan memuat. Bila berkas gagal diunduh atau tidak bisa diputar, tombol kembali mati, dan ketukan berikutnya mengunduh ulang berkasnya.
 - Musiknya instrumental buatan sendiri. Sampai 27 November 2026 nadanya disintesis di browser setiap halaman dibuka (OfflineAudioContext), yang membebani HP tepat saat sampul tampil (lihat [`docs/REFERENSI-PESAING.md`](docs/REFERENSI-PESAING.md)). Hasil sintesis itu direkam sekali menjadi MP3 22,05 kHz: 96 kbps untuk tema stereo, 64 kbps untuk tema mono. Kode sintesisnya masih ada di riwayat git bila lagu perlu dibuat ulang.
 - Membuat ulang atau mengganti lagu: pakai LAME, misalnya `ffmpeg -i lagu.wav -c:a libmp3lame -b:a 96k -map_metadata -1 musik.mp3`. LAME mencatat jeda awal dan akhir encoder di header, sehingga browser memangkasnya dan putaran ulang (`loop`) tidak mendapat celah tambahan. Untuk kesepuluh berkas sekarang, jumlah sampel yang didekode Chromium sama persis dengan WAV aslinya. Bila memakai encoder lain, cek hal yang sama.
 
