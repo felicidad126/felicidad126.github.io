@@ -62,9 +62,9 @@ h1,h2,h3,p,figure,blockquote{margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--gold);color:var(--gold-ink);font:600 var(--fs-body)/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .25s}
 .btn:hover{background:#ebcd7e;transform:translateY(-2px)}
 .btn:active{transform:translateY(1px) scale(.98)}
-.btn:focus-visible,.link:focus-visible,.frame:focus-visible,.chip input:focus-visible+span,.copy:focus-visible,.seal:focus-visible,.music:focus-visible,.lb button:focus-visible,.reply .after button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn:focus-visible,.link:focus-visible,.frame:focus-visible,.chip input:focus-visible+span,.copy:focus-visible,.seal:focus-visible,.music:focus-visible,.lb button:focus-visible,.reply .after button:focus-visible,.reply .doa button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 /* di atas kertas terang, cincin fokus memakai warna tinta supaya tetap terlihat */
-.reply .btn:focus-visible,.reply .after button:focus-visible,.chip input:focus-visible+span,.sheet .link:focus-visible,.addr .copy:focus-visible,.seal:focus-visible{outline-color:var(--ink)}
+.reply .btn:focus-visible,.reply .after button:focus-visible,.reply .doa button:focus-visible,.chip input:focus-visible+span,.sheet .link:focus-visible,.addr .copy:focus-visible,.seal:focus-visible{outline-color:var(--ink)}
 .btn svg{width:18px;height:18px;flex:none}
 .btn.ink{background:var(--ink);color:var(--paper)}
 .btn.ink:hover{background:var(--navy-3)}
@@ -210,7 +210,8 @@ main:focus{outline:none}
 .sheet .time small{font:400 var(--fs-small)/1 var(--sans);color:var(--ink-soft);margin-left:4px}
 .sheet .vn{font:600 var(--fs-body)/1.35 var(--sans);margin-top:14px}
 .sheet .ad{font-size:var(--fs-small);line-height:1.5;color:var(--ink-soft);margin:4px auto 0;max-width:290px}
-.sheet .link{margin-top:12px;color:var(--ink)}
+/* bidang ketuk 44 px: padding atas ditambah, margin dikurangi sebanyak itu (letak teks dan garis bawah tetap) */
+.sheet .link{margin-top:10px;padding-top:14px;color:var(--ink)}
 .sheet .note{font:italic 500 var(--fs-lede)/1.3 var(--serif);color:var(--ink-soft);margin-top:46px}
 
 /* galeri: film strip yang digeser sendiri, berhenti tepat di tiap foto */
@@ -252,13 +253,20 @@ main:focus{outline:none}
 .reply .line{font:500 var(--fs-lede)/2 var(--serif)}
 .blank{font:500 var(--fs-lede)/1.3 var(--serif);color:var(--ink);background:transparent;border:0;border-bottom:2px dotted #8a8fa6;border-radius:0;padding:2px 2px;outline:none;min-width:0}
 .blank:focus{border-bottom-color:var(--gold);border-bottom-style:solid}
-.blank.name{width:100%}
-.reply select.blank{appearance:none;-webkit-appearance:none;padding-right:20px;background:transparent;cursor:pointer}
-.sel{position:relative;display:inline-block}
-.sel::after{content:"";position:absolute;right:4px;top:50%;width:7px;height:7px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);rotate:45deg;translate:0 -70%;pointer-events:none}
+/* Bidang ketuk isian di dalam kalimat dibuat 44 px tanpa mengubah tampilannya: ruang di atas teks (padding) diimbangi
+   margin negatif, jadi teks tetap di atas garis titik-titik dan baris kalimat tidak bergeser. */
+.blank.name{width:100%;padding-top:12px;margin-top:-10px}
+/* Jumlah orang ("total 2 orang"): bidang ketuk 44 × 44 px dengan cara yang sama. Garis titik-titik pindah ke .sel::before,
+   supaya tetap selebar angka dan panahnya; .sel inline-flex supaya kotaknya pas dengan kotak pilihan semula (karena itu
+   panahnya dinaikkan 1px: dulu .sel setinggi baris 44px, sekarang setinggi kotak pilihan). */
+.reply select.blank{appearance:none;-webkit-appearance:none;padding:12px 26px 2px 8px;margin:-10px -6px 0;border-bottom-color:transparent;background:transparent;cursor:pointer}
+.sel{position:relative;display:inline-flex}
+.sel::before{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:2px dotted #8a8fa6;pointer-events:none}
+.sel:focus-within::before{border-bottom:2px solid var(--gold)}
+.sel::after{content:"";position:absolute;right:4px;top:calc(50% - 1px);width:7px;height:7px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);rotate:45deg;translate:0 -70%;pointer-events:none}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px}
 .chip input{position:absolute;opacity:0;pointer-events:none}
-.chip span{display:inline-block;padding:10px 16px;border-radius:999px;background:var(--paper-2);font:600 var(--fs-small)/1 var(--sans);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;background:var(--paper-2);font:600 var(--fs-small)/1 var(--sans);cursor:pointer;transition:background .2s,color .2s,transform .2s}
 .chip span:hover{transform:translateY(-1px)}
 .chip input:checked+span{background:var(--ink);color:var(--paper)}
 .reply textarea.blank{width:100%;resize:none;height:96px;font-size:var(--fs-label);line-height:32px;border:0;background:repeating-linear-gradient(transparent 0 31px,#c9c3b4 31px 32px);padding:0 2px}
@@ -273,7 +281,10 @@ main:focus{outline:none}
 .reply.sent .stamp{opacity:.9;scale:1}
 .reply .after{display:none;font-size:var(--fs-small);color:var(--ink-soft);margin-top:14px;text-align:center}
 .reply.sent .after{display:block}
-.reply .after button{background:none;border:0;color:var(--ink);font-weight:600;text-decoration:underline;cursor:pointer;padding:6px}
+/* tombol bergaya tautan di dalam kalimat: bidang ketuk 44 px, padding atas-bawah diimbangi margin negatif (baris tidak meninggi) */
+.reply .after button,.reply .doa button{background:none;border:0;color:var(--ink);font-weight:600;text-decoration:underline;cursor:pointer;padding:10px 6px;margin:-4px 0}
+/* undangan klien: jawaban tercatat tetapi doanya gagal terkirim (pesan + "Kirim ulang doa") */
+.reply .doa{text-align:center}
 /* undangan klien: menunggu jawaban server (label "Mengirim…"), dan kartu yang dikunci karena RSVP sudah ditutup */
 .reply[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 .reply.closed .btn{opacity:.5;pointer-events:none}
@@ -292,9 +303,12 @@ main:focus{outline:none}
 .note-slip .from b{font:400 var(--fs-hand-s)/1 var(--script)}
 .note-slip .from small{font-size:var(--fs-meta);color:var(--ink-soft)}
 .count{text-align:center;font:italic 500 var(--fs-label)/1.3 var(--serif);color:var(--peri);margin-top:22px}
-/* daftar doa gagal dimuat (undangan klien): tombol "Coba lagi" bergaya tautan; jumlah doa hanya difokus skrip */
-.wishes .count .link{margin-left:10px;min-height:44px;border:0;border-bottom:2px solid var(--gold);background:none;cursor:pointer}
-.wishes .count .link:disabled{opacity:.6;cursor:progress}
+/* undangan klien: tombol "Coba lagi" (daftar doa gagal dimuat) dan "Muat doa lainnya" bergaya tautan; jumlah doa hanya
+   difokus skrip */
+.wishes .link{min-height:44px;border:0;border-bottom:2px solid var(--gold);background:none;cursor:pointer}
+.wishes .link:disabled{opacity:.6;cursor:progress}
+.wishes .count .link{margin-left:10px}
+.wishes .more{margin-top:18px;text-align:center}
 .wishes .count:focus{outline:none}
 
 /* amplop digital */
@@ -311,12 +325,12 @@ main:focus{outline:none}
 .acct .bn{grid-column:1/-1;font:italic 500 var(--fs-label)/1.2 var(--serif);color:var(--gold)}
 .acct .no{font:500 clamp(var(--fs-lede),6.4vw,var(--fs-sub))/1.15 var(--serif);letter-spacing:.03em;white-space:nowrap;font-variant-numeric:tabular-nums;color:#fff}
 .acct .an{grid-column:1;font-size:var(--fs-small);color:var(--peri)}
-.acct .copy{grid-column:2;grid-row:2/4;align-self:center;border:0;background:var(--gold);color:var(--gold-ink);font:600 var(--fs-small)/1 var(--sans);padding:12px 16px;border-radius:999px;cursor:pointer;transition:transform .2s}
+.acct .copy{grid-column:2;grid-row:2/4;align-self:center;min-height:44px;border:0;background:var(--gold);color:var(--gold-ink);font:600 var(--fs-small)/1 var(--sans);padding:12px 16px;border-radius:999px;cursor:pointer;transition:transform .2s}
 .acct .copy:hover{transform:translateY(-1px)}
 .addr{background:var(--paper-2);color:var(--ink);padding:20px 22px}
 .addr b{font:italic 500 var(--fs-label)/1.2 var(--serif);display:block}
 .addr p{font-size:var(--fs-small);line-height:1.5;margin-top:4px}
-.addr .copy{margin-top:10px;background:var(--ink);color:var(--paper);border:0;font:600 var(--fs-small)/1 var(--sans);padding:12px 16px;border-radius:999px;cursor:pointer;transition:transform .2s}
+.addr .copy{margin-top:10px;min-height:44px;background:var(--ink);color:var(--paper);border:0;font:600 var(--fs-small)/1 var(--sans);padding:12px 16px;border-radius:999px;cursor:pointer;transition:transform .2s}
 .addr .copy:hover{transform:translateY(-1px)}
 .pocket{position:relative;height:220px;margin-top:-70px;z-index:2;perspective:900px}
 .pocket .bk{position:absolute;inset:0;background:var(--paper-2)}
@@ -593,6 +607,7 @@ main:focus{outline:none}
         <button class="btn ink" type="submit" id="rSend">Kirim balasan</button>
         <p class="sr" id="rLive" role="status" aria-live="polite"></p>
         <p class="after"><span id="rThanks">Balasan Anda sudah kami terima. Sampai jumpa di hari bahagia.</span> <button type="button" id="rEdit">Ubah jawaban</button></p>
+        <p class="err doa" id="rDoa" hidden><span id="rDoaMsg" role="alert"></span> <button type="button" id="rDoaKirim">Kirim ulang doa</button></p>
         <p class="closed-note" id="rClosed" role="status" tabindex="-1" hidden>Konfirmasi kehadiran sudah ditutup. Terima kasih atas doa dan perhatian Anda.</p>
       </form>
       <p class="preview rv" data-catatan="rsvp-doa">Preview: data tersimpan di perangkat ini saja.</p>
@@ -605,6 +620,7 @@ main:focus{outline:none}
         <h2 class="title rv" id="h-wishes">Doa &amp; <i>ucapan</i></h2>
       </div>
       <div class="notes" id="notes"></div>
+      <p class="more" hidden><button class="link" type="button" id="wMore">Muat doa lainnya</button></p>
       <p class="count rv" id="wCount" tabindex="-1"></p>
     </section>
 
@@ -619,8 +635,8 @@ main:focus{outline:none}
           <div class="acct"><span class="bn">Dompet Digital</span><span class="no">0812 3456 7890</span><span class="an">a.n. Bima Arya Nugraha</span><button class="copy" type="button" data-copy="081234567890">Salin</button></div>
           <div class="addr"><b>Kirim hadiah ke</b><p>Jl. Contoh Raya No. 1, Denpasar, Bali<br>a.n. Larasati Pramesti</p><button class="copy" type="button" data-copy="Jl. Contoh Raya No. 1, Denpasar, Bali (a.n. Larasati Pramesti)">Salin alamat</button></div>
         </div></div></div>
-        <div class="pocket"><span class="bk"></span><span class="fr"></span><span class="flap"></span><button class="seal" type="button" id="seal" aria-label="Buka amplop">L&amp;B</button><span class="lbl">Untuk Laras &amp; Bima</span></div>
-        <button class="btn open-btn" type="button" id="envBtn">Buka amplop</button>
+        <div class="pocket"><span class="bk"></span><span class="fr"></span><span class="flap"></span><button class="seal" type="button" id="seal" aria-label="Buka amplop" aria-expanded="false">L&amp;B</button><span class="lbl">Untuk Laras &amp; Bima</span></div>
+        <button class="btn open-btn" type="button" id="envBtn" aria-expanded="false">Buka amplop</button>
       </div>
     </section>
 
@@ -974,9 +990,12 @@ const stIO = new IntersectionObserver((es) => {
 $$("[data-stage]").forEach((n) => stIO.observe(n));
 
 /* ---------- buka undangan ---------- */
-const gate = $("#gate");
+const gate = $("#gate"), shell = $(".shell");
+// Selama sampul tampil, isi undangan di belakangnya tidak bisa difokus atau dibacakan (sampul adalah dialog modal).
+shell.inert = true;
 function openInvite(instant) {
   document.body.classList.remove("locked");
+  shell.inert = false;
   $("#music").classList.add("show");
   relayout();
   // fokus pindah ke isi undangan begitu sampul hilang (main punya tabindex="-1")
@@ -1012,6 +1031,23 @@ function showSent(r) {
     $("#rThanks").textContent = "Balasan Anda sudah kami terima. " + ({ tidak: "Terima kasih atas doa dan perhatian Anda.", ragu: "Mohon kabari kami lagi bila sudah pasti." }[r.att] || "Sampai jumpa di hari bahagia.");
   }
 }
+// Undangan klien, selama menunggu server: tombol mati berlabel "Mengirim…" dan kartu aria-busy, jadi tidak terkirim dua
+// kali (Enter juga). Hasilnya fungsi pemulih. Tombol yang dimatikan kehilangan fokus, jadi fokus dikembalikan ke tombol
+// bila tadi ada di sana (dan belum pindah ke tempat lain).
+function sibuk(btn) {
+  const label = btn.textContent, fokus = document.activeElement === btn;
+  btn.disabled = true; btn.textContent = "Mengirim…"; reply.setAttribute("aria-busy", "true");
+  return () => {
+    btn.disabled = false; btn.textContent = label; reply.removeAttribute("aria-busy");
+    if (fokus && [document.body, btn].includes(document.activeElement)) btn.focus();
+  };
+}
+// Undangan klien: jawaban sudah tercatat tetapi doanya gagal terkirim. Pesan terpisah di kartu, dengan tombol yang
+// hanya mengirim ulang doanya. galat null: pesan disembunyikan.
+function doaBelum(galat) {
+  $("#rDoa").hidden = galat === null || !reply.classList.contains("sent");
+  if (galat !== null) $("#rDoaMsg").textContent = `Jawaban Anda tercatat, tetapi doa belum terkirim. ${galat}`.trim();
+}
 reply.addEventListener("submit", async (e) => {
   e.preventDefault();
   // Masih menunggu server: Enter atau kiriman lain tidak mengirim dua kali.
@@ -1020,27 +1056,13 @@ reply.addEventListener("submit", async (e) => {
   $("#rErr").hidden = !!name;
   if (!name) { $("#rErr").textContent = "Mohon tulis nama Anda di kartu."; $("#rName").focus(); return; }
   const r = { name, att: reply.att.value, pax: $("#rPax").value, msg: $("#rMsg").value.trim(), at: Date.now() };
-  let doaBaru = false;
+  let doaBaru = false, doaGagal = null;
   if (ACARA.aktif) {
-    // Selama menunggu: tombol mati berlabel "Mengirim…" dan kartu aria-busy. Tombol yang dimatikan kehilangan fokus,
-    // jadi fokus dikembalikan ke tombol bila tadi ada di sana (dan belum pindah ke tempat lain).
-    const btn = $("#rSend"), label = btn.textContent, fokus = document.activeElement === btn;
-    const sibuk = (on) => {
-      btn.disabled = on; btn.textContent = on ? "Mengirim…" : label;
-      on ? reply.setAttribute("aria-busy", "true") : reply.removeAttribute("aria-busy");
-      if (!on && fokus && [document.body, btn].includes(document.activeElement)) btn.focus();
-    };
-    sibuk(true);
+    const selesai = sibuk($("#rSend"));
     try {
       await ACARA.kirimRsvp({ nama: name, kehadiran: r.att, jumlah: r.pax, pesan: r.msg }, reply);
-      // Di tema ini doa di kartu balasan juga tampil di bagian "Doa & ucapan" (sekali per isi doa).
-      if (r.msg && r.msg !== store.get("ge-doa-terkirim", "")) {
-        await ACARA.kirimUcapan({ nama: name, pesan: r.msg }, reply);
-        store.set("ge-doa-terkirim", r.msg);
-        doaBaru = true;
-      }
     } catch (x) {
-      sibuk(false);
+      selesai();
       // Server menolak karena RSVP sudah ditutup: kartu dikunci. Jawaban lama (bila ada) tetap tampil, karena itu
       // yang tercatat. Fokus yang tadi di kartu pindah ke catatan penutupan.
       if (x.kode === "rsvp_ditutup") {
@@ -1053,20 +1075,48 @@ reply.addEventListener("submit", async (e) => {
       $("#rErr").textContent = x.message; $("#rErr").hidden = false;
       return;
     }
-    sibuk(false);
+    // Di tema ini doa di kartu balasan juga tampil di bagian "Doa & ucapan" (sekali per isi doa). Doa yang gagal
+    // terkirim tidak membatalkan jawaban yang sudah tercatat.
+    if (r.msg && r.msg !== store.get("ge-doa-terkirim", "")) {
+      try {
+        await ACARA.kirimUcapan({ nama: name, pesan: r.msg }, reply);
+        store.set("ge-doa-terkirim", r.msg);
+        doaBaru = true;
+      } catch (x) { doaGagal = x.message; }
+    }
+    selesai();
   }
   store.set("ge-reply", r);
   showSent(r);
   renderWishes();
   // Doa terkirim saat daftar doa gagal dimuat: muat ulang daftarnya (doa ini tetap di atas, lihat acara.js).
   if (doaBaru && wishLoad === "gagal") loadWishes();
-  // tombol kirim hilang: fokus pindah ke "Ubah jawaban", dan pesan terima diumumkan lewat wilayah live
-  $("#rEdit").focus({ preventScroll: true });
+  // tombol kirim hilang: fokus pindah ke "Ubah jawaban" (atau ke "Kirim ulang doa" bila doanya gagal terkirim),
+  // dan pesan terima diumumkan lewat wilayah live
+  if (doaGagal !== null) { doaBelum(doaGagal); $("#rDoaKirim").focus({ preventScroll: true }); }
+  else $("#rEdit").focus({ preventScroll: true });
   $("#rLive").textContent = $("#rThanks").textContent;
 });
-$("#rEdit").addEventListener("click", () => { showSent(null); $("#rLive").textContent = ""; $("#rName").focus(); });
+$("#rEdit").addEventListener("click", () => { showSent(null); doaBelum(null); $("#rLive").textContent = ""; $("#rName").focus(); });
+// Kirim ulang doa saja; jawaban RSVP tidak dikirim lagi.
+$("#rDoaKirim").addEventListener("click", async () => {
+  const r = store.get("ge-reply", null);
+  if (!r?.msg || reply.getAttribute("aria-busy")) return;
+  const selesai = sibuk($("#rDoaKirim"));
+  try { await ACARA.kirimUcapan({ nama: r.name, pesan: r.msg }, reply); }
+  catch (x) { selesai(); doaBelum(x.message); return; }
+  selesai();
+  store.set("ge-doa-terkirim", r.msg);
+  doaBelum(null);
+  renderWishes();
+  if (wishLoad === "gagal") loadWishes();
+  $("#rEdit").focus({ preventScroll: true });
+  $("#rLive").textContent = "Doa Anda sudah terkirim. Terima kasih.";
+});
 const saved = store.get("ge-reply", null);
 if (saved) showSent(saved);
+// Doa yang dulu gagal terkirim tetap ditawarkan untuk dikirim ulang setelah halaman dimuat ulang.
+if (ACARA.aktif && saved?.msg && saved.msg !== store.get("ge-doa-terkirim", "")) doaBelum("");
 syncReply();
 // RSVP ditutup (undangan klien: hari acara sudah lewat, atau server menolak dengan rsvp_ditutup). Doa di tema ini bagian
 // dari kartu balasan, jadi seluruh kartu dikunci. Balasan yang sudah terkirim tetap tampil, tanpa "Ubah jawaban".
@@ -1075,6 +1125,7 @@ function closeRsvp() {
   $$("input,select,textarea,button", reply).forEach((n) => (n.disabled = true));
   $("#rEdit").hidden = true;
   $("#rErr").hidden = true;
+  $("#rDoa").hidden = true;
   $("#rClosed").hidden = false;
 }
 if (ACARA.aktif && Date.now() >= RSVP_TUTUP) closeRsvp();
@@ -1091,6 +1142,8 @@ function renderWishes() {
 // menggantikan jumlah doa, juga setelah balasan terkirim. Tombolnya tetap elemen yang sama selama dicoba lagi.
 function renderCount(n) {
   const wc = $("#wCount");
+  // Undangan klien: daftar memuat 50 doa terbaru; selama server masih punya halaman berikutnya, "Muat doa lainnya" tampil.
+  $(".wishes .more").hidden = !(wishLoad === "siap" && ACARA.adaLagi);
   if (wishLoad === "gagal" || wishLoad === "ulang") {
     if (!$("#wRetry", wc)) wc.innerHTML = `Ucapan belum bisa dimuat. <button class="link" type="button" id="wRetry"></button>`;
     const b = $("#wRetry", wc);
@@ -1119,10 +1172,32 @@ $("#wCount").addEventListener("click", (e) => {
   const b = e.target.closest("#wRetry");
   if (b && !b.disabled) loadWishes(document.activeElement === b);
 });
+// Halaman doa berikutnya ditambahkan di bawah daftar (jumlah doa tetap angka dari server). Gagal: pesan singkat, tombolnya
+// bisa diketuk lagi. Fokus tetap di tombol, atau pindah ke jumlah doa bila semua doa sudah tampil (tombolnya hilang).
+$("#wMore").addEventListener("click", async () => {
+  const b = $("#wMore"), fokus = document.activeElement === b;
+  if (b.disabled) return;
+  b.disabled = true; b.textContent = "Memuat…";
+  let ok = true;
+  try { await ACARA.muatLagi(); } catch { ok = false; }
+  b.disabled = false; b.textContent = "Muat doa lainnya";
+  if (ok) renderWishes(); else toast("Ucapan belum bisa dimuat.");
+  if (fokus && [document.body, b].includes(document.activeElement)) (ACARA.adaLagi ? b : $("#wCount")).focus();
+});
 
 /* ---------- amplop ---------- */
-const env = $("#envelope");
+const env = $("#envelope"), cards = $(".cards", env), seal = $("#seal");
+// Selama amplop tertutup, kartu di dalamnya tidak terlihat: tidak bisa difokus atau dibacakan.
+cards.inert = true;
 let envSwap = false;
+// Amplop terbuka: kartu bisa dipakai, segel yang memudar tidak bisa difokus lagi, dan fokus pindah ke tombol pertama
+// di kartu (tombol yang tadi ditekan menghilang).
+const envOpened = () => {
+  env.classList.add("open");
+  cards.inert = false; seal.inert = true;
+  $$("[aria-expanded]", env).forEach((b) => b.setAttribute("aria-expanded", "true"));
+  $("button", cards).focus({ preventScroll: true });
+};
 const openEnv = () => {
   // Mode halus: tanpa tutup amplop yang terlipat 3D dan kartu yang meluncur. Amplop memudar, berganti ke keadaan
   // terbuka saat tak terlihat (transisinya dimatikan .soft di CSS), lalu memudar masuk lagi.
@@ -1131,14 +1206,14 @@ const openEnv = () => {
     envSwap = true;
     const out = env.animate({ opacity: [1, 0] }, { duration: 280, easing: "ease-in", fill: "forwards" });
     out.finished.then(() => {
-      env.classList.add("open");
+      envOpened();
       env.animate({ opacity: [0, 1] }, { duration: 650, easing: "ease-out" });
       out.cancel();
       relayout();
     });
     return;
   }
-  env.classList.add("open"); setTimeout(relayout, 1300);
+  envOpened(); setTimeout(relayout, 1300);
 };
 $("#seal").addEventListener("click", openEnv);
 $("#envBtn").addEventListener("click", openEnv);
@@ -1171,8 +1246,9 @@ const Lightbox = (() => {
     hd.onload = () => { if (PHOTOS[i][0] === k) img.src = hd.src; };
     hd.src = HD(k);
   };
-  const open = (n) => { last = document.activeElement; show(n); lb.classList.add("open"); if (!lbHist) { history.pushState({ lb: 1 }, ""); lbHist = true; } $(".x", lb).focus(); };
-  const close = () => { lb.classList.remove("open"); last?.focus?.(); if (lbHist) { lbHist = false; history.back(); } };
+  // Halaman di belakang foto tidak ikut tergulir (scroll mouse/trackpad).
+  const open = (n) => { last = document.activeElement; show(n); lb.classList.add("open"); root.style.overflow = "hidden"; if (!lbHist) { history.pushState({ lb: 1 }, ""); lbHist = true; } $(".x", lb).focus(); };
+  const close = () => { lb.classList.remove("open"); root.style.overflow = ""; last?.focus?.(); if (lbHist) { lbHist = false; history.back(); } };
   // Tombol Back (Android/browser) menutup foto dulu, bukan meninggalkan undangan.
   let lbHist = false;
   addEventListener("popstate", () => { if (lbHist) { lbHist = false; close(); } });
