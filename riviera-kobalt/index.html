@@ -101,7 +101,7 @@ html{-webkit-tap-highlight-color:transparent}
   --cob:#1d4aa0;--cob-2:#2f63c4;--maj:#4a78cc;--wash:#a9c0ea;--sky:#e8eff9;
   --paper:#f6f2ea;--white:#fffdf8;--sand:#efe6d4;
   --lem:#f3c94a;--lem-2:#f8df8c;--lem-d:#dfa92c;
-  --leaf:#5d7d3b;--leaf-d:#4a6a2c;--coral:#c9512f;
+  --leaf:#5d7d3b;--leaf-d:#4a6a2c;--coral:#c24d2c;
   --ink:#16285a;--ink-2:#44507a;--line:#d9d1c0;
   --on-cob:#e7ecf8;--field:#fbfaf6;--field-line:#cfd6e8;--err:#a3291a;--grout:#e6dcc8;
   --f-d:"DM Serif Display",Georgia,"Times New Roman",serif;--f-s:"Yellowtail","Brush Script MT",cursive;--f-t:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -140,7 +140,7 @@ html.motion .btn::after{animation:glint 5.5s ease-in-out infinite}
 .btn-line{background:transparent;color:var(--cob);box-shadow:inset 0 0 0 1.5px var(--cob)}
 .btn-line::after{display:none}
 .btn-line:hover{background:var(--cob);color:#fff;box-shadow:inset 0 0 0 1.5px var(--cob)}
-.btn.sm{min-height:42px;padding:11px 18px;font-size:12px}
+.btn.sm{min-height:44px;padding:11px 18px;font-size:12px}
 .lnk{display:inline-flex;align-items:center;gap:6px;color:var(--cob);font:600 12px/1.3 var(--f-t);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:6px 0;border-bottom:1.5px solid currentColor}
 .lnk:hover{color:var(--coral)}
 
@@ -354,7 +354,11 @@ html.motion .pin.on{transform:none}
 .c-time::before,.c-time::after{content:"";flex:1;border-bottom:2px dotted var(--wash);transform:translateY(-4px)}
 .c-venue{font:400 20px/1.3 var(--f-d)}
 .c-addr{font-size:14px;color:var(--ink-2)}
-.course .lnk{justify-self:center;margin-top:8px}
+/* Area ketuk 44 px tanpa mengubah tampilan: padding ditambah (lebih banyak ke bawah, supaya cincin fokus tidak menimpa
+   alamat) dan diimbangi margin negatif. Garis bawah digambar ::after tetap 6 px di bawah teks; border aslinya dibuat
+   transparan, jadi tebalnya tetap ikut dihitung dan letak isi sesudahnya tidak bergeser. */
+.course .lnk{position:relative;justify-self:center;margin:3px 0 -11px;padding:11px 0 17px;border-bottom-color:transparent}
+.course .lnk::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 11px);border-bottom:1.5px solid}
 .menu-sep{width:150px;justify-self:center}
 .menu-body .btn{justify-self:center;margin-top:10px}
 .menu-note{font-size:12px;color:var(--ink-2);margin-top:12px}
@@ -407,7 +411,7 @@ select.inp{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
 .done{display:grid;justify-items:center;gap:14px;text-align:center;padding:30px 26px 34px}
 .done:focus{outline:0}
 .stamp{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:var(--lem);color:var(--cob);box-shadow:inset 0 0 0 4px var(--lem),inset 0 0 0 6px var(--cob);font:400 34px/1 var(--f-s);transform:rotate(-10deg)}
-.done p{color:var(--ink-2)}
+.done p{color:var(--ink-2);overflow-wrap:anywhere;min-width:0}
 
 /* =========================================================== UCAPAN: kartu pos */
 .ucapan{background:var(--white)}
@@ -426,7 +430,7 @@ select.inp{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
 .wish:nth-child(odd){transform:rotate(-.4deg)}
 .wish::after{content:"";position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:2px;background:var(--tile) 0 0/80px 80px;box-shadow:0 0 0 3px var(--white),0 0 0 4px var(--line);transform:rotate(4deg)}
 .wish .who{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.wish b{font:400 26px/1.1 var(--f-s);color:var(--cob)}
+.wish b{font:400 26px/1.1 var(--f-s);color:var(--cob);overflow-wrap:anywhere;min-width:0}
 .wish .who span{font-size:12px;color:var(--ink-2)}
 .wish p{margin-top:6px;color:var(--ink);font-size:15px;overflow-wrap:anywhere}
 #wMore{justify-self:center}
@@ -736,7 +740,9 @@ html.lb-open{overflow:hidden}
         <div class="wlist rv" style="--d:.12">
           <p class="wcount" tabindex="-1"><b id="wCount"></b>ucapan masuk</p>
           <p class="wfail" id="wFail" hidden><span id="wFailMsg">Ucapan belum bisa dimuat.</span><button class="btn btn-line sm" type="button" id="wRetry" aria-describedby="wFailMsg">Coba lagi</button></p>
-          <ul id="wList" aria-live="polite"></ul>
+          <ul id="wList"></ul>
+          <!-- Hanya ucapan yang baru dikirim yang diumumkan ke pembaca layar; daftar di atas tidak ber-aria-live karena dirender ulang seluruhnya. -->
+          <p class="sr" id="wLive" aria-live="polite"></p>
           <button class="btn btn-line sm" type="button" id="wMore" hidden>Tampilkan Lebih Banyak</button>
         </div>
       </div>
@@ -898,8 +904,18 @@ function buildTiles(el) {
 }
 const tileEls = $$("[data-tiles]");
 tileEls.forEach(buildTiles);
-let rzT;
-addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => tileEls.forEach(buildTiles), 200); });
+// Ubin dan garis pantai Kisah dibangun ulang 200 ms setelah ukuran layar berhenti berubah. Garis pantai hanya bila
+// lebarnya berubah: bilah alamat HP yang muncul/hilang saat digulir hanya mengubah tinggi, cukup ukur ulang.
+let rzT, rzW = innerWidth;
+addEventListener("resize", () => {
+  clearTimeout(rzT);
+  rzT = setTimeout(() => {
+    tileEls.forEach(buildTiles);
+    if (innerWidth === rzW) return Coast.measure();
+    rzW = innerWidth;
+    Coast.build();
+  }, 200);
+});
 
 /* ---------- Pinggiran piring keramik untuk foto mempelai ---------- */
 $$("[data-rim]").forEach((el) => { el.innerHTML = RK.rim(Number(el.dataset.rim)); });
@@ -1023,12 +1039,11 @@ const Coast = (() => {
     addEventListener("scrollend", update, { passive: true });
   }
   addEventListener("scroll", () => { if (near) raf ||= requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
-  addEventListener("resize", () => requestAnimationFrame(build));
   // Tinggi halaman bisa berubah tanpa resize (font, gambar, isi ucapan, form): ukur ulang posisi .track.
   new ResizeObserver(() => requestAnimationFrame(measure)).observe(main);
   if (document.fonts) document.fonts.ready.then(build);
   build();
-  return { build };
+  return { build, measure };
 })();
 
 /* ---------- Tombol musik menepi saat halaman digulir, muncul lagi saat berhenti ---------- */
@@ -1315,6 +1330,14 @@ $("#wMore").addEventListener("click", async () => {
   }
   renderWishes();
 });
+// Pembaca layar: umumkan satu ucapan baru saja, lalu kosongkan supaya tidak terbaca dua kali saat halaman dijelajahi.
+let liveT;
+function announceWish(w) {
+  const live = $("#wLive");
+  live.textContent = `Ucapan baru dari ${w.name}: ${w.msg}`;
+  clearTimeout(liveT);
+  liveT = setTimeout(() => { live.textContent = ""; }, 6000);
+}
 $("#wishForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const fm = e.target, err = $("#wishErr");
@@ -1326,18 +1349,21 @@ $("#wishForm").addEventListener("submit", async (e) => {
     return;
   }
   err.hidden = true;
+  let baru;
   if (ACARA.aktif) {
     const btn = fm.querySelector("[type=submit]"), fokus = document.activeElement === btn;
-    try { await sending(fm, () => ACARA.kirimUcapan({ nama: name.slice(0, 80), pesan: msg.slice(0, 500) }, fm)); }
+    try { baru = await sending(fm, () => ACARA.kirimUcapan({ nama: name.slice(0, 80), pesan: msg.slice(0, 500) }, fm)); }
     catch (x) { err.textContent = x.message; err.hidden = false; return; }
     finally { if (fokus && document.activeElement === document.body) btn.focus(); }
   } else {
     const mine = store.get("wishes", []);
     mine.unshift({ name: name.slice(0, 80), msg: msg.slice(0, 500), at: Date.now() });
     store.set("wishes", mine.slice(0, 30));
+    baru = mine[0];
   }
   fm.msg.value = "";
   renderWishes(true);
+  announceWish(baru);
   toast("Ucapan terkirim. Terima kasih!");
   // Daftar belum termuat: muat lagi sekarang (ucapan yang baru dikirim tetap di urutan teratas, lihat acara.js).
   if (wishFailed) loadWishes();
@@ -1412,6 +1438,13 @@ var Music = (() => {
     // Ketukan saat musik menyala, atau saat masih memuat, mematikan/membatalkannya.
     if (!audio.paused) { audio.pause(); setBusy(false); setUi(false); return; }
     start();
+  });
+  // Tab disembunyikan (pindah aplikasi, layar dikunci): musik dijeda, dan diputar lagi saat tamu kembali hanya bila
+  // tadinya berbunyi.
+  let lanjut = false;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { if (!audio.paused) { lanjut = true; audio.pause(); } }
+    else if (lanjut) { lanjut = false; start(); }
   });
   return { play: start };
 })();
