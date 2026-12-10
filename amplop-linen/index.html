@@ -719,6 +719,8 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 
   <!-- Tahap 2: rangkaian kartu (carousel bertab) -->
   <section class="deck-wrap" id="deckWrap" aria-roledescription="carousel" aria-label="Rangkaian kartu undangan" inert>
+    <!-- Judul halaman untuk pembaca layar setelah amplop dibuka; <h1> di amplop ikut tersembunyi (inert) begitu amplop dibuka. -->
+    <h1 class="sr">Undangan pernikahan Laras &amp; Bima</h1>
     <header class="top">
       <span class="mono-s" aria-hidden="true">L&amp;B</span>
       <span class="date" aria-hidden="true">12 · 12 · 2027</span>
@@ -773,13 +775,13 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
           <h2 class="title">Kami <em>berdua</em></h2>
           <div class="pair">
             <figure class="person">
-              <div class="window"><img src="../foto/mempelai-wanita.jpg" alt="Laras, mempelai wanita" style="object-position:50% 22%" loading="lazy" decoding="async"></div>
+              <div class="window"><picture><source type="image/webp" srcset="../foto/webp/mempelai-wanita-480.webp 480w, ../foto/webp/mempelai-wanita.webp 640w" sizes="150px"><img src="../foto/mempelai-wanita.jpg" alt="Laras, mempelai wanita" style="object-position:50% 22%" loading="lazy" decoding="async"></picture></div>
               <figcaption><h3 class="pname">Laras</h3><p class="pfull">Larasati Pramesti</p><p class="pparents">Putri dari Bapak Wiryo Hadi &amp; Ibu Sekar Arum</p>
                 <span class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@laras.contoh</span></figcaption>
             </figure>
             <span class="amp" aria-hidden="true">&amp;</span>
             <figure class="person">
-              <div class="window"><img src="../foto/mempelai-pria.jpg" alt="Bima, mempelai pria" style="object-position:50% 25%" loading="lazy" decoding="async"></div>
+              <div class="window"><picture><source type="image/webp" srcset="../foto/webp/mempelai-pria-480.webp 480w, ../foto/webp/mempelai-pria.webp 640w" sizes="150px"><img src="../foto/mempelai-pria.jpg" alt="Bima, mempelai pria" style="object-position:50% 25%" loading="lazy" decoding="async"></picture></div>
               <figcaption><h3 class="pname">Bima</h3><p class="pfull">Bima Arya Nugraha</p><p class="pparents">Putra dari Bapak Arif Hidayat &amp; Ibu Siti Aminah</p>
                 <span class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@bima.contoh</span></figcaption>
             </figure>
@@ -793,12 +795,12 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
           <p class="kicker">Foto</p>
           <h2 class="title">Potret <em>kami</em></h2>
           <div class="prints" id="prints">
-            <button class="print" type="button" style="--t:-2deg" data-i="0"><img src="../foto/cover.jpg" alt="" style="object-position:50% 72%" loading="lazy" decoding="async"><span>Langkah kita</span></button>
-            <button class="print" type="button" style="--t:1.6deg" data-i="1"><img src="../foto/galeri-2.jpg" alt="" loading="lazy" decoding="async"><span>Tawa kita</span></button>
-            <button class="print" type="button" style="--t:1.2deg" data-i="2"><img src="../foto/galeri-3.jpg" alt="" style="object-position:50% 60%" loading="lazy" decoding="async"><span>Piknik sore</span></button>
-            <button class="print" type="button" style="--t:-1.4deg" data-i="3"><img src="../foto/galeri-4.jpg" alt="" loading="lazy" decoding="async"><span>Cincin</span></button>
-            <button class="print" type="button" style="--t:-1deg" data-i="4"><img src="../foto/galeri-5.jpg" alt="" style="object-position:50% 40%" loading="lazy" decoding="async"><span>Hari lamaran</span></button>
-            <button class="print" type="button" style="--t:2deg" data-i="5"><img src="../foto/galeri-6.jpg" alt="" style="object-position:50% 50%" loading="lazy" decoding="async"><span>Satu arah</span></button>
+            <button class="print" type="button" style="--t:-2deg" data-i="0"><picture><source type="image/webp" srcset="../foto/webp/cover-480.webp 480w, ../foto/webp/cover.webp 800w" sizes="120px"><img src="../foto/cover.jpg" alt="" style="object-position:50% 72%" loading="lazy" decoding="async"></picture><span>Langkah kita</span></button>
+            <button class="print" type="button" style="--t:1.6deg" data-i="1"><picture><source type="image/webp" srcset="../foto/webp/galeri-2.webp"><img src="../foto/galeri-2.jpg" alt="" loading="lazy" decoding="async"></picture><span>Tawa kita</span></button>
+            <button class="print" type="button" style="--t:1.2deg" data-i="2"><picture><source type="image/webp" srcset="../foto/webp/galeri-3.webp"><img src="../foto/galeri-3.jpg" alt="" style="object-position:50% 60%" loading="lazy" decoding="async"></picture><span>Piknik sore</span></button>
+            <button class="print" type="button" style="--t:-1.4deg" data-i="3"><picture><source type="image/webp" srcset="../foto/webp/galeri-4.webp"><img src="../foto/galeri-4.jpg" alt="" loading="lazy" decoding="async"></picture><span>Cincin</span></button>
+            <button class="print" type="button" style="--t:-1deg" data-i="4"><picture><source type="image/webp" srcset="../foto/webp/galeri-5.webp"><img src="../foto/galeri-5.jpg" alt="" style="object-position:50% 40%" loading="lazy" decoding="async"></picture><span>Hari lamaran</span></button>
+            <button class="print" type="button" style="--t:2deg" data-i="5"><picture><source type="image/webp" srcset="../foto/webp/galeri-6.webp"><img src="../foto/galeri-6.jpg" alt="" style="object-position:50% 50%" loading="lazy" decoding="async"></picture><span>Satu arah</span></button>
           </div>
           <p class="note">Ketuk foto untuk memperbesar.</p>
         </div></div></div>
@@ -824,7 +826,7 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
               <label class="opt"><input type="radio" name="hadir" value="Masih ragu"><i></i>Belum dapat memastikan</label>
             </fieldset>
             <label class="field" id="paxField">Jumlah tamu<select name="jumlah"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
-            <p class="err" role="alert" hidden></p>
+            <p class="err" id="rsvpErr" role="alert" hidden></p>
             <button class="btn" type="submit">Kirim balasan</button>
             <p class="note" data-catatan="rsvp">Preview: data tersimpan di perangkat ini saja.</p>
           </form>
@@ -853,7 +855,7 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
           <form class="form" id="wishForm" novalidate>
             <label class="field">Nama<input name="nama" maxlength="80" autocomplete="name"></label>
             <label class="field">Ucapan<textarea name="pesan" maxlength="300" placeholder="Tulis doa dan ucapan"></textarea></label>
-            <p class="err" role="alert" hidden></p>
+            <p class="err" id="wishErr" role="alert" hidden></p>
             <button class="btn" type="submit">Ikatkan ucapan</button>
             <p class="note" data-catatan="ucapan">Preview: data tersimpan di perangkat ini saja.</p>
           </form>
@@ -1505,6 +1507,30 @@ function pending(form) {
   };
 }
 
+/* ---------- Galat isian ---------- */
+// Isian yang salah (diperiksa di sini, atau kolom yang ditolak server: err.kolom) diberi aria-invalid dan aria-describedby ke
+// pesan galat form; untuk pilihan kehadiran, setiap tombol pilihannya. Isian itu (pilihan yang terpilih, atau yang pertama)
+// lalu difokus, kecuali tamu sudah pindah ke tempat lain selama menunggu server (kartu yang tidak aktif juga inert, jadi fokus
+// memang tidak bisa masuk ke sana). hideErr menyembunyikan pesannya sekaligus melepas tanda itu; id lain di aria-describedby tetap.
+function markErr(err, field) {
+  const els = field instanceof RadioNodeList ? [...field] : [field];
+  for (const el of els) {
+    const ids = (el.getAttribute("aria-describedby") || "").split(" ").filter(Boolean);
+    el.setAttribute("aria-invalid", "true");
+    if (!ids.includes(err.id)) el.setAttribute("aria-describedby", [...ids, err.id].join(" "));
+  }
+  const a = document.activeElement;
+  if (!a || a === document.body || err.closest("form").contains(a)) (els.find((el) => el.checked) || els[0]).focus();
+}
+function hideErr(err) {
+  err.hidden = true;
+  for (const el of err.closest("form").querySelectorAll("[aria-invalid]")) {
+    const ids = (el.getAttribute("aria-describedby") || "").split(" ").filter((id) => id && id !== err.id);
+    el.removeAttribute("aria-invalid");
+    if (ids.length) el.setAttribute("aria-describedby", ids.join(" ")); else el.removeAttribute("aria-describedby");
+  }
+}
+
 /* ---------- Kartu balasan (RSVP) ---------- */
 // Disusun manual supaya seragam dengan tanggal lain di tema ini ("12 · 12 · 2027"); format id-ID berbeda antarbrowser.
 const stampDate = (t) => {
@@ -1524,14 +1550,17 @@ function showReply(r) {
   const form = $("#rsvp"), err = $(".err", form);
   const sync = () => ($("#paxField").hidden = form.hadir.value === "Tidak hadir");
   form.addEventListener("change", sync);
-  // Pesan galat hilang begitu tamu memperbaiki isiannya.
-  for (const ev of ["input", "change"]) form.addEventListener(ev, () => { err.hidden = true; });
+  // Pesan galat (dan tanda galat di isiannya) hilang begitu tamu memperbaiki isiannya.
+  for (const ev of ["input", "change"]) form.addEventListener(ev, () => hideErr(err));
+  // Kolom galat dari server (err.kolom) dan isiannya di kartu ini; kolom lain hanya memakai pesan galat form.
+  const KOLOM = { nama: form.nama, kehadiran: form.hadir, jumlah: form.jumlah };
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const nama = form.nama.value.trim(), hadir = form.hadir.value;
+    hideErr(err);
     err.hidden = !!(nama && hadir);
-    if (!nama) return (err.textContent = "Mohon isi nama Anda."), form.nama.focus();
-    if (!hadir) return (err.textContent = "Mohon pilih kehadiran."), $(".opt input", form).focus();
+    if (!nama) return (err.textContent = "Mohon isi nama Anda."), markErr(err, form.nama);
+    if (!hadir) return (err.textContent = "Mohon pilih kehadiran."), markErr(err, form.hadir);
     const r = { nama, hadir, jumlah: hadir === "Tidak hadir" ? 0 : +form.jumlah.value, waktu: Date.now() };
     if (ACARA.aktif) {
       const done = pending(form);
@@ -1539,7 +1568,12 @@ function showReply(r) {
       catch (x) {
         done();
         // Server menolak karena hari acara sudah lewat: kartu balasan ditutup seperti saat dibuka sesudah acara.
-        if (x.kode === "rsvp_ditutup") closeReply(); else { err.textContent = x.message; err.hidden = false; }
+        if (x.kode === "rsvp_ditutup") closeReply();
+        else {
+          err.textContent = x.message;
+          err.hidden = false;
+          if (Object.hasOwn(KOLOM, x.kolom)) markErr(err, KOLOM[x.kolom]);
+        }
         return;
       }
       done();
@@ -1602,16 +1636,25 @@ function renderWishes() {
 }
 {
   const form = $("#wishForm"), err = $(".err", form);
+  // Seperti di kartu balasan: pesan galat dan tandanya hilang begitu tamu memperbaiki isiannya.
+  for (const ev of ["input", "change"]) form.addEventListener(ev, () => hideErr(err));
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const nama = form.nama.value.trim(), pesan = form.pesan.value.trim();
+    hideErr(err);
     err.hidden = !!(nama && pesan);
-    if (!nama) return (err.textContent = "Mohon isi nama Anda."), form.nama.focus();
-    if (!pesan) return (err.textContent = "Mohon tulis ucapan Anda."), form.pesan.focus();
+    if (!nama) return (err.textContent = "Mohon isi nama Anda."), markErr(err, form.nama);
+    if (!pesan) return (err.textContent = "Mohon tulis ucapan Anda."), markErr(err, form.pesan);
     if (ACARA.aktif) {
       const done = pending(form);
       try { await ACARA.kirimUcapan({ nama, pesan }, form); }
-      catch (x) { err.textContent = x.message; err.hidden = false; return; }
+      catch (x) {
+        err.textContent = x.message;
+        err.hidden = false;
+        // Nama kolom server sama dengan nama isiannya di form ini.
+        if (x.kolom === "nama" || x.kolom === "pesan") markErr(err, form[x.kolom]);
+        return;
+      }
       finally { done(); }
     } else store.set("wishes", [...store.get("wishes", []), { nama, pesan, waktu: Date.now() }]);
     form.pesan.value = "";
