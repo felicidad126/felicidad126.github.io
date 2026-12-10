@@ -101,7 +101,8 @@ a{color:inherit}
 .ph.zoom{cursor:zoom-in}
 
 /* ---------- tombol ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border:1px solid transparent;border-radius:2px;font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+/* min-height: bidang ketuk paling kecil 44 px, juga untuk tombol kecil (.sm); huruf tidak ikut membesar */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:15px 26px;border:1px solid transparent;border-radius:2px;font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .btn svg{width:16px;height:16px;flex:none}
 .btn.sm{padding:11px 18px;font-size:11px}
 .btn-ink{background:var(--ink);color:var(--tera)}
@@ -237,7 +238,7 @@ main:focus{outline:none}
 .reply{max-width:400px;margin:30px auto 0;--fp:36px 24px 28px;--fi:8px;--lc:var(--tera);background:var(--grain-soft),var(--sand);color:var(--brown);text-align:left}
 .f{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
 .f>label,.f>.lab{font:600 11px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--brown-2)}
-.f input,.f select,.f textarea{width:100%;padding:10px 2px;border:0;border-bottom:1px solid var(--brown-line);border-radius:0;background:transparent;font-size:16px;line-height:1.4;color:var(--brown);outline:none;transition:border-color .2s,box-shadow .2s}
+.f input,.f select,.f textarea{width:100%;min-height:44px;padding:10px 2px;border:0;border-bottom:1px solid var(--brown-line);border-radius:0;background:transparent;font-size:16px;line-height:1.4;color:var(--brown);outline:none;transition:border-color .2s,box-shadow .2s}
 .f input:focus,.f select:focus,.f textarea:focus{border-bottom-color:var(--tera);box-shadow:0 1px 0 var(--tera)}
 .f ::placeholder{color:var(--brown-2-soft)}
 .f select{appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237a3322' stroke-width='1.4'/%3E%3C/svg%3E") right 4px center no-repeat}
@@ -245,7 +246,7 @@ main:focus{outline:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .chips label{position:relative}
 .chips input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
-.chips span{display:block;padding:9px 14px;border:1px solid var(--brown-line);font-weight:500;font-size:13px;line-height:1.2;color:var(--brown);transition:background .2s,color .2s}
+.chips span{display:flex;align-items:center;min-height:44px;padding:9px 14px;border:1px solid var(--brown-line);font-weight:500;font-size:13px;line-height:1.2;color:var(--brown);transition:background .2s,color .2s}
 .chips input:checked+span{background:var(--tera);border-color:var(--tera);color:var(--ink)}
 .chips input:focus-visible+span{outline:2px solid var(--tera);outline-offset:2px}
 .form .btn{width:100%;margin-top:6px}
@@ -542,6 +543,9 @@ footer a{color:var(--ink)}
   </aside>
 
   <main id="main" tabindex="-1">
+    <!-- Judul halaman setelah sampul hilang (h1 di sampul ikut tersembunyi); tampil hanya untuk pembaca layar. -->
+    <h1 class="sr">Undangan pernikahan Laras &amp; Bima</h1>
+
     <!-- Pembuka -->
     <section class="hero sec tera" aria-labelledby="h-hero">
       <div class="kicker rv">Bismillahirrahmanirrahim</div>
@@ -956,8 +960,14 @@ layoutNames();
 // Font Google dimuat saat pertama dipakai (mis. Fraunces italic untuk nama tamu), bisa setelah fonts.ready.
 document.fonts?.ready.then(layoutNames);
 document.fonts?.addEventListener?.("loadingdone", layoutNames);
-let fitRaf = 0;
-addEventListener("resize", () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(layoutNames); });
+// Bilah alamat HP yang muncul/hilang hanya mengubah tinggi sedikit: nama dan taburan bunga tidak perlu diatur ulang.
+let fitRaf = 0, lastW = innerWidth, lastH = innerHeight;
+addEventListener("resize", () => {
+  const w = innerWidth, h = innerHeight;
+  if (w === lastW && Math.abs(h - lastH) < 200) return;
+  lastW = w; lastH = h;
+  cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(layoutNames);
+});
 
 /* ---------- buka undangan ---------- */
 const gate = $("#gate"), shell = $(".shell");
@@ -1107,13 +1117,17 @@ const rsvpForm = $("#rsvpForm"), rsvpThanks = $("#rsvpThanks");
 function showRsvp(r) {
   rsvpForm.hidden = !!r;
   rsvpThanks.hidden = !r;
-  if (r) $("#rsvpMsg").textContent = r.att === "Hadir" ? `${r.name}, kami menantikan kehadiran Anda (${r.pax} orang).` : r.att === "Tidak hadir" ? `${r.name}, terima kasih atas kabarnya. Doa Anda sangat berarti bagi kami.` : `${r.name}, semoga Anda dapat hadir. Kabari kami bila sudah pasti, ya.`;
+  if (!r) return;
+  // Isian ikut diisi jawaban yang tersimpan, supaya "Ubah Jawaban" (juga setelah halaman dimuat ulang) membuka jawaban itu.
+  $("#rName").value = r.name; rsvpForm.att.value = r.att; $("#rPax").value = r.pax || "2"; $("#rPhone").value = r.phone || "";
+  syncPax();
+  $("#rsvpMsg").textContent = r.att === "Hadir" ? `${r.name}, kami menantikan kehadiran Anda (${r.pax} orang).` : r.att === "Tidak hadir" ? `${r.name}, terima kasih atas kabarnya. Doa Anda sangat berarti bagi kami.` : `${r.name}, semoga Anda dapat hadir. Kabari kami bila sudah pasti, ya.`;
 }
-showRsvp(store.get("tt-rsvp", null));
 // "Jumlah tamu" hanya relevan bila hadir / masih ragu.
 const paxField = $("#rPax").closest(".f");
 const syncPax = () => { paxField.hidden = rsvpForm.att.value === "Tidak hadir"; };
 rsvpForm.addEventListener("change", syncPax);
+showRsvp(store.get("tt-rsvp", null));
 syncPax();
 // Undangan klien, selama menunggu server: tombol kirim mati berlabel "Mengirim…" dan form aria-busy, jadi tidak bisa
 // terkirim dua kali (Enter juga). Hasilnya fungsi pemulih. Tombol yang dimatikan kehilangan fokus: bila tadi difokus
