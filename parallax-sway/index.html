@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="../foto/cover.jpg">
+<link rel="preload" as="image" type="image/webp" imagesrcset="../foto/webp/cover-480.webp 480w, ../foto/webp/cover.webp 800w" imagesizes="(min-width: 900px) calc(104vw - 340px), 110vw" fetchpriority="high">
 <style>
 html{-webkit-tap-highlight-color:transparent}
 /* Palet "Nila Senja": indigo malam, krem kertas, emas hangat, aksen mawar.
@@ -383,7 +383,7 @@ footer a{color:var(--gold)}
 
 <!-- Gerbang / sampul -->
 <div class="gate" id="gate" aria-label="Sampul undangan">
-  <div class="layer gate-photo" data-depth="10"><div class="ph"><img src="../foto/cover.jpg" alt="Laras dan Bima berjalan bergandengan tangan" fetchpriority="high"></div></div>
+  <div class="layer gate-photo" data-depth="10"><div class="ph"><picture><source type="image/webp" srcset="../foto/webp/cover-480.webp 480w, ../foto/webp/cover.webp 800w" sizes="(min-width: 900px) calc(104vw - 340px), 110vw"><img src="../foto/cover.jpg" alt="Laras dan Bima berjalan bergandengan tangan" fetchpriority="high"></picture></div></div>
   <div class="gate-shade"></div>
   <div class="layer gate-dust sky" data-depth="34" data-stars="40"></div>
   <div class="layer gate-hangers hangers" data-depth="22" data-hangers="gate"></div>
@@ -398,8 +398,10 @@ footer a{color:var(--gold)}
 
 <div class="shell">
   <aside class="stage" aria-hidden="true">
-    <div class="ph on"><img src="../foto/cover.jpg" alt=""></div>
-    <div class="ph"><img alt=""></div>
+    <!-- Foto pertama: srcset dan sizes sama persis dengan foto sampul, supaya browser memilih berkas yang sama (tidak
+         diunduh dua kali). Foto berikutnya dipasang skrip di <source> (WebP) dan <img> (JPEG) lapisan yang bergantian. -->
+    <div class="ph on"><picture><source type="image/webp" srcset="../foto/webp/cover-480.webp 480w, ../foto/webp/cover.webp 800w" sizes="(min-width: 900px) calc(104vw - 340px), 110vw"><img src="../foto/cover.jpg" alt=""></picture></div>
+    <div class="ph"><picture><source type="image/webp"><img alt=""></picture></div>
     <div class="stage-shade"></div>
     <div class="hangers" data-hangers="stage"></div>
     <div class="stage-txt">
@@ -410,12 +412,15 @@ footer a{color:var(--gold)}
   </aside>
 
   <main id="main">
+    <!-- Judul halaman setelah sampul hilang (h1 di sampul ikut tersembunyi); tampil hanya untuk pembaca layar. -->
+    <h1 class="sr">Undangan pernikahan Laras &amp; Bima</h1>
+
     <!-- Hero -->
     <section class="hero night" data-stage="../foto/cover.jpg">
       <div class="sky" data-stars="36" data-speed="-0.12"></div>
       <div class="hangers" data-hangers="hero"></div>
       <div class="kicker rv">Bismillahirrahmanirrahim</div>
-      <div class="arch rv" data-rv="zoom" style="--d:.15s"><div class="ph"><img src="../foto/galeri-5.jpg" alt="Laras dan Bima di pelaminan" data-speed="0.14" style="object-position:50% 30%"></div></div>
+      <div class="arch rv" data-rv="zoom" style="--d:.15s"><div class="ph"><picture><source type="image/webp" srcset="../foto/webp/galeri-5.webp"><img src="../foto/galeri-5.jpg" alt="Laras dan Bima di pelaminan" data-speed="0.14" style="object-position:50% 30%"></picture></div></div>
       <h2 class="names rv" style="--d:.25s" tabindex="-1">Laras <i>&amp;</i> Bima</h2>
     </section>
 
@@ -429,7 +434,7 @@ footer a{color:var(--gold)}
         <div class="frame-wrap">
           <div class="frame-hang swing" data-amp="2.2" data-period="3.4" data-gain="0.8">
             <svg class="strings" viewBox="0 0 250 80"><path d="M125 6 L46 110 M125 6 L204 110" stroke="#b38a45" stroke-width="1.2" fill="none"/><circle cx="125" cy="6" r="5" fill="#d6b06b"/><circle cx="125" cy="6" r="2" fill="#7a5a26"/></svg>
-            <div class="frame"><div class="ph zoom" data-cap="Laras"><img src="../foto/mempelai-wanita.jpg" alt="Laras, mempelai wanita" data-speed="0.1" style="object-position:50% 25%" loading="lazy"></div></div>
+            <div class="frame"><div class="ph zoom" data-cap="Laras"><picture><source type="image/webp" srcset="../foto/webp/mempelai-wanita-480.webp 480w, ../foto/webp/mempelai-wanita.webp 640w" sizes="212px"><img src="../foto/mempelai-wanita.jpg" alt="Laras, mempelai wanita" data-speed="0.1" style="object-position:50% 25%" loading="lazy"></picture></div></div>
           </div>
         </div>
         <h3 class="rv">Laras</h3>
@@ -444,7 +449,7 @@ footer a{color:var(--gold)}
         <div class="frame-wrap">
           <div class="frame-hang swing" data-amp="2.2" data-period="3.6" data-gain="0.8">
             <svg class="strings" viewBox="0 0 250 80"><path d="M125 6 L46 110 M125 6 L204 110" stroke="#b38a45" stroke-width="1.2" fill="none"/><circle cx="125" cy="6" r="5" fill="#d6b06b"/><circle cx="125" cy="6" r="2" fill="#7a5a26"/></svg>
-            <div class="frame"><div class="ph zoom" data-cap="Bima"><img src="../foto/mempelai-pria.jpg" alt="Bima, mempelai pria" data-speed="0.1" style="object-position:50% 25%" loading="lazy"></div></div>
+            <div class="frame"><div class="ph zoom" data-cap="Bima"><picture><source type="image/webp" srcset="../foto/webp/mempelai-pria-480.webp 480w, ../foto/webp/mempelai-pria.webp 640w" sizes="212px"><img src="../foto/mempelai-pria.jpg" alt="Bima, mempelai pria" data-speed="0.1" style="object-position:50% 25%" loading="lazy"></picture></div></div>
           </div>
         </div>
         <h3 class="rv">Bima</h3>
@@ -460,15 +465,15 @@ footer a{color:var(--gold)}
       <h2 class="title rv" style="--d:.1s">Perjalanan <em>Kami</em></h2>
       <div class="tl">
         <div class="tl-item">
-          <div class="ph rv" data-rv="left"><img src="../foto/galeri-1.jpg" alt="Laras dan Bima di jalan setapak berpohon kelapa" data-speed="0.12" style="object-position:50% 70%" loading="lazy"></div>
+          <div class="ph rv" data-rv="left"><picture><source type="image/webp" srcset="../foto/webp/galeri-1.webp"><img src="../foto/galeri-1.jpg" alt="Laras dan Bima di jalan setapak berpohon kelapa" data-speed="0.12" style="object-position:50% 70%" loading="lazy"></picture></div>
           <div class="txt rv" data-rv="right"><div class="yr">2019</div><h4>Bertemu</h4><p>Sebuah acara kampus mempertemukan dua orang yang sama-sama datang terlambat.</p></div>
         </div>
         <div class="tl-item">
-          <div class="ph rv" data-rv="right"><img src="../foto/galeri-3.jpg" alt="Laras dan Bima piknik di padang rumput" data-speed="0.12" style="object-position:50% 60%" loading="lazy"></div>
+          <div class="ph rv" data-rv="right"><picture><source type="image/webp" srcset="../foto/webp/galeri-3.webp"><img src="../foto/galeri-3.jpg" alt="Laras dan Bima piknik di padang rumput" data-speed="0.12" style="object-position:50% 60%" loading="lazy"></picture></div>
           <div class="txt rv" data-rv="left"><div class="yr">2023</div><h4>Bersama</h4><p>Dari obrolan singkat menjadi kebiasaan; dari kebiasaan menjadi rumah.</p></div>
         </div>
         <div class="tl-item">
-          <div class="ph rv" data-rv="left"><img src="../foto/galeri-4.jpg" alt="Tangan mempelai dengan cincin pernikahan" data-speed="0.12" loading="lazy"></div>
+          <div class="ph rv" data-rv="left"><picture><source type="image/webp" srcset="../foto/webp/galeri-4.webp"><img src="../foto/galeri-4.jpg" alt="Tangan mempelai dengan cincin pernikahan" data-speed="0.12" loading="lazy"></picture></div>
           <div class="txt rv" data-rv="right"><div class="yr">2026</div><h4>Selamanya</h4><p>Lamaran sederhana di hadapan keluarga, lalu kami memilih satu tanggal.</p></div>
         </div>
       </div>
@@ -508,7 +513,7 @@ footer a{color:var(--gold)}
 
     <!-- Band parallax -->
     <section class="band" data-stage="../foto/galeri-6.jpg">
-      <div class="ph zoom" data-cap="Dua langkah, satu arah"><img src="../foto/galeri-6.jpg" alt="Laras dan Bima berjalan di sawah terasering saat senja" data-speed="0.22" loading="lazy"></div>
+      <div class="ph zoom" data-cap="Dua langkah, satu arah"><picture><source type="image/webp" srcset="../foto/webp/galeri-6.webp"><img src="../foto/galeri-6.jpg" alt="Laras dan Bima berjalan di sawah terasering saat senja" data-speed="0.22" loading="lazy"></picture></div>
       <div class="say"><div class="kicker rv">12 · 12 · 2027</div><p class="rv" style="--d:.15s">Dua langkah, satu arah.</p></div>
     </section>
 
@@ -583,7 +588,7 @@ footer a{color:var(--gold)}
 
     <!-- Penutup -->
     <section class="closing" data-stage="../foto/galeri-6.jpg">
-      <div class="ph"><img src="../foto/galeri-2.jpg" alt="Laras dan Bima tertawa bersama" data-speed="0.18" style="object-position:50% 40%" loading="lazy"></div>
+      <div class="ph"><picture><source type="image/webp" srcset="../foto/webp/galeri-2.webp"><img src="../foto/galeri-2.jpg" alt="Laras dan Bima tertawa bersama" data-speed="0.18" style="object-position:50% 40%" loading="lazy"></picture></div>
       <div class="hangers" data-hangers="closing" style="z-index:3"></div>
       <div class="body">
         <div class="kicker rv">Thank You</div>
@@ -732,6 +737,9 @@ const PHOTOS = [
   { src: "../foto/galeri-5.jpg", cap: "Hari H", pos: "50% 35%" },
   { src: "../foto/galeri-6.jpg", cap: "Pulang bersama", pos: "50% 60%" },
 ];
+// Versi WebP tiap foto ada di foto/webp/ dengan nama yang sama: dipasang di <source>, src <img> tetap JPEG (cadangan, dan
+// kunci foto HD di lightbox serta letak wajah di panggung).
+const webp = (src) => src.replace("foto/", "foto/webp/").replace(".jpg", ".webp");
 // Dua tali; polaroid digantung dengan posisi & kemiringan berbeda.
 const LINES = [[[0, 1, -4], [1, 34.5, 3], [2, 68, -2]], [[3, 2, 3], [4, 35, -3], [5, 67, 4]]];
 $("#lines").innerHTML = LINES.map((row, r) => `<div class="line-row rv" style="--d:${r * 0.1}s">
@@ -743,7 +751,7 @@ $("#lines").innerHTML = LINES.map((row, r) => `<div class="line-row rv" style="-
     const sag = (1 + 2 * t * (1 - t) * ((r ? 9 : 7) - 1)) * 4 - 6;
     return `<div class="polaroid" style="left:${x}%;top:${sag.toFixed(1)}px" data-idx="${i}" tabindex="0" role="button" aria-label="Perbesar foto: ${esc(p.cap)}">
       <div class="swing" data-amp="2.6" data-period="${(2.6 + Math.random() * 0.8).toFixed(2)}" data-tilt="${tilt}" data-gain="1.2"><span class="clip"></span>
-        <div class="card-p"><div class="ph"><img src="${p.src}" alt="${esc(p.cap)}" style="object-position:${p.pos}" loading="lazy"></div><div class="cap">${esc(p.cap)}</div></div>
+        <div class="card-p"><div class="ph"><picture><source type="image/webp" srcset="${webp(p.src)}"><img src="${p.src}" alt="${esc(p.cap)}" style="object-position:${p.pos}" loading="lazy"></picture></div><div class="cap">${esc(p.cap)}</div></div>
       </div></div>`;
   }).join("")}</div>`).join("");
 
@@ -980,7 +988,7 @@ function focusStage(img) {
   const box = img.getBoundingClientRect(), vh = innerHeight;
   const ih = img.naturalHeight * Math.max(box.width / img.naturalWidth, box.height / img.naturalHeight);
   if (ih <= box.height + 1) return;
-  const boxTop = box.top - img.parentElement.getBoundingClientRect().top;
+  const boxTop = box.top - img.closest(".ph").getBoundingClientRect().top;
   const p = (fy * ih + boxTop - 0.4 * vh) / (ih - box.height);
   img.style.objectPosition = `50% ${(Math.max(0, Math.min(1, p)) * 100).toFixed(1)}%`;
 }
@@ -1002,6 +1010,7 @@ const stageIO = new IntersectionObserver((es) => {
     // load yang tetap menyusul tidak menukar lapisan sekali lagi (tanpa itu, pergantian berikutnya tidak memudar).
     const swap = () => { img.onload = null; stageImgs[stageOn].classList.remove("on"); next.classList.add("on"); stageOn = 1 - stageOn; };
     img.onload = () => { focusStage(img); swap(); };
+    $("source", next).srcset = webp(src);
     img.src = src;
     if (img.complete && img.naturalWidth) swap();
   }
@@ -1180,6 +1189,45 @@ function setBusy(form, on) {
   if (on) { btn.dataset.label = btn.textContent; btn.textContent = "Mengirim…"; form.setAttribute("aria-busy", "true"); }
   else { btn.textContent = btn.dataset.label; form.removeAttribute("aria-busy"); }
 }
+// Pesan galat form (#rErr, #wErr) yang terikat ke isiannya. show(pesan, ...isian): isian yang salah diberi aria-invalid dan
+// aria-describedby ke pesan ini (id lain yang sudah ada tetap), lalu yang pertama difokus (grup pilihan: pilihan yang
+// tercentang), kecuali tamu sudah pindah ke bagian lain halaman selagi menunggu server. Tanpa isian, atau isiannya
+// tersembunyi (galat jaringan, kolom server yang tidak dikenal): pesan saja; show() mengembalikan false. Isian yang
+// ditandai diubah: tandanya dilepas, dan pesannya hilang bila tidak ada lagi isian yang ditandai. hide(): pesan
+// disembunyikan dan semua tanda dilepas.
+function fieldError(err) {
+  const form = err.closest("form");
+  let marked = [];
+  const unmark = (el) => {
+    el.removeAttribute("aria-invalid");
+    const ids = (el.getAttribute("aria-describedby") ?? "").split(/\s+/).filter((id) => id && id !== err.id);
+    if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+    else el.removeAttribute("aria-describedby");
+  };
+  const hide = () => { err.hidden = true; marked.forEach(unmark); marked = []; };
+  const show = (msg, ...els) => {
+    hide();
+    err.textContent = msg;
+    err.hidden = false;
+    marked = els.filter((el) => el instanceof Element && !el.closest("[hidden]"));
+    for (const el of marked) {
+      el.setAttribute("aria-invalid", "true");
+      el.setAttribute("aria-describedby", [el.getAttribute("aria-describedby"), err.id].filter(Boolean).join(" "));
+    }
+    const a = document.activeElement;
+    if (marked.length && (!a || a === document.body || form.contains(a))) ($("input:checked", marked[0]) ?? marked[0]).focus();
+    return marked.length > 0;
+  };
+  for (const type of ["input", "change"]) form.addEventListener(type, (e) => {
+    const el = marked.find((m) => m.contains(e.target));
+    if (!el) return;
+    unmark(el);
+    marked = marked.filter((m) => m !== el);
+    if (!marked.length) err.hidden = true;
+  });
+  return { show, hide };
+}
+const rsvpErr = fieldError($("#rErr")), wishErr = fieldError($("#wErr"));
 const rsvpForm = $("#rsvpForm"), rsvpThanks = $("#rsvpThanks");
 function showRsvp(r) {
   rsvpForm.hidden = !!r;
@@ -1200,7 +1248,7 @@ function closeRsvp() {
   if (rsvpClosed) return;
   for (const el of rsvpForm.elements) el.disabled = true;
   $("#rsvpEdit").hidden = true;
-  $("#rErr").hidden = true;
+  rsvpErr.hide();
   rsvpClosed = Object.assign(document.createElement("p"), { className: "note", tabIndex: -1, textContent: "Konfirmasi kehadiran sudah ditutup. Terima kasih atas doa dan perhatian Anda." });
   rsvpClosed.setAttribute("role", "status");
   (rsvpThanks.hidden ? $("[type=submit]", rsvpForm) : $("#rsvpEdit")).after(rsvpClosed);
@@ -1211,9 +1259,8 @@ rsvpForm.addEventListener("submit", async (e) => {
   // Masih menunggu server, atau konfirmasi sudah ditutup: Enter tidak mengirim lagi.
   if (rsvpForm.hasAttribute("aria-busy") || rsvpClosed) return;
   const name = $("#rName").value.trim();
-  const err = $("#rErr");
-  err.hidden = !!name;
-  if (!name) { err.textContent = "Nama wajib diisi."; $("#rName").focus(); return; }
+  if (!name) { rsvpErr.show("Nama wajib diisi.", $("#rName")); return; }
+  rsvpErr.hide();
   const r = { name, att: rsvpForm.att.value, pax: $("#rPax").value, phone: $("#rPhone").value.trim() };
   // Fokus di dalam form (tombol kirim atau isian) pindah ke hasilnya, supaya tidak jatuh ke <body> saat form
   // disembunyikan atau dinonaktifkan.
@@ -1224,7 +1271,8 @@ rsvpForm.addEventListener("submit", async (e) => {
     catch (x) {
       setBusy(rsvpForm, false);
       if (x.kode === "rsvp_ditutup") { closeRsvp(); if (focused) rsvpClosed.focus(); }
-      else { err.textContent = x.message; err.hidden = false; if (onBtn) btn.focus(); }
+      // Kolom yang ditolak server (x.kolom) ditandai di isiannya; kolom lain (mis. pesan, tidak ada di form ini): pesan saja.
+      else if (!rsvpErr.show(x.message, { nama: $("#rName"), kehadiran: $(".chips", rsvpForm), jumlah: $("#rPax"), telepon: $("#rPhone") }[x.kolom]) && onBtn) btn.focus();
       return;
     }
     setBusy(rsvpForm, false);
@@ -1259,10 +1307,15 @@ const SEED = [
   { name: "Tante Wulan", msg: "Barakallahu lakuma. Maaf belum bisa datang, doa terbaik dari Surabaya.", att: "Tidak hadir", at: Date.now() - 3 * 86400e3 },
 ];
 const ago = (t) => { const m = Math.floor((Date.now() - t) / 60000); return m < 1 ? "Baru saja" : m < 60 ? `${m} menit lalu` : m < 1440 ? `${Math.floor(m / 60)} jam lalu` : m < 2880 ? "Kemarin" : `${Math.floor(m / 1440)} hari lalu`; };
+// Ucapan demo yang tersimpan di perangkat. Isi yang rusak (bukan daftar, atau ucapan tanpa nama, isi, atau waktu) dilewati.
+const localWishes = () => {
+  const list = store.get("ps-wishes", []);
+  return Array.isArray(list) ? list.filter((w) => typeof w?.name === "string" && typeof w.msg === "string" && Number.isFinite(w.at)) : [];
+};
 // Undangan klien: halaman pertama ucapan gagal dimuat. Jumlah diganti pesan dan tombol "Coba lagi", bukan "0 ucapan".
 let wishFailed = false;
 function renderWishes() {
-  const all = ACARA.aktif ? ACARA.ucapan : [...store.get("ps-wishes", []), ...SEED];
+  const all = ACARA.aktif ? ACARA.ucapan : [...localWishes(), ...SEED];
   $("#wCount").textContent = wishFailed ? "Ucapan belum bisa dimuat." : `${ACARA.aktif ? ACARA.jumlahUcapan : all.length} ucapan`;
   $("#wRetry").hidden = !wishFailed;
   $("#wMore").hidden = wishFailed || !ACARA.adaLagi;
@@ -1311,17 +1364,18 @@ $("#wishForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   // Masih menunggu server: Enter tidak mengirim dua kali.
   if ($("#wishForm").hasAttribute("aria-busy")) return;
-  const name = $("#wName").value.trim(), msg = $("#wMsg").value.trim(), err = $("#wErr");
-  err.hidden = !!(name && msg);
-  if (!name || !msg) { err.textContent = "Nama dan ucapan wajib diisi."; $(name ? "#wMsg" : "#wName").focus(); return; }
+  const name = $("#wName").value.trim(), msg = $("#wMsg").value.trim();
+  if (!name || !msg) { wishErr.show("Nama dan ucapan wajib diisi.", !name && $("#wName"), !msg && $("#wMsg")); return; }
+  wishErr.hide();
   if (ACARA.aktif) {
     const btn = $("#wishForm [type=submit]"), focused = document.activeElement === btn;
+    let marked = false;
     setBusy($("#wishForm"), true);
     try { await ACARA.kirimUcapan({ nama: name, pesan: msg }, $("#wishForm")); }
-    catch (x) { err.textContent = x.message; err.hidden = false; return; }
-    finally { setBusy($("#wishForm"), false); if (focused) btn.focus(); }
+    catch (x) { marked = wishErr.show(x.message, { nama: $("#wName"), pesan: $("#wMsg") }[x.kolom]); return; }
+    finally { setBusy($("#wishForm"), false); if (focused && !marked) btn.focus(); }
   } else {
-    const mine = store.get("ps-wishes", []);
+    const mine = localWishes();
     mine.unshift({ name, msg, att: store.get("ps-rsvp", null)?.att, at: Date.now() });
     store.set("ps-wishes", mine.slice(0, 30));
   }
