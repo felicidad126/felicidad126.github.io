@@ -92,7 +92,7 @@ Review kode dan UI/UX kesepuluh tema pada 10 Desember 2026, dikerjakan di branch
 | 2 | Perbaikan khusus tiap tema dan target sentuh 44 px |
 | 3 | Pesan galat yang terikat ke isiannya, foto WebP, dan `<h1>` setelah sampul dibuka |
 
-Di tengah putaran, tanggal demo dipindah dari Sabtu, 12 Desember 2026 ke Minggu, 12 Desember 2027 (batas konfirmasi 5 Desember 2027), karena tanggal lama tinggal dua hari lagi. Jam, zona waktu, tempat, dan tahun di kisah tidak berubah. Tanggal 2026 di bagian lain dokumen ini mencatat keadaan saat bagian itu ditulis.
+Di tengah putaran, tanggal demo dipindah dari Sabtu, 12 Desember 2026 ke Minggu, 12 Desember 2027 (batas konfirmasi 5 Desember 2027), karena tanggal lama tinggal dua hari lagi. Jam, zona waktu, tempat, dan tahun di kisah tidak berubah. Tanggal 2026 di bagian lain dokumen ini mencatat keadaan saat bagian itu ditulis. Setelah itu `katalog/og.jpg`, gambar pratinjau tautan katalog dan bilah demo, dibuat ulang dengan sampul bertanggal 2027 dan token `DESIGN.md` (latar malam, Fredoka, kipas tiga HP) menggantikan skema krem-emas lama. Sumbernya kini ada di repo: `alat/og.html`, dibuat dengan `node alat/buat-og.cjs`.
 
 ### Standar baru
 
@@ -198,11 +198,10 @@ Di Biru Kabut, Riviera Kobalt, Kaca Patri, dan Kelopak Mimpi, seperti di Lengkun
 
 ### Masih terbuka
 
-1. `og.jpg`, gambar pratinjau saat tautan dibagikan, masih bertuliskan "Sabtu, 12 Desember 2026" dengan skema warna lama. Sumbernya tidak ada di repo, jadi perlu dibuat ulang mengikuti token di `DESIGN.md`. Menunggu keputusan desain.
-2. Bila `/acara.js` gagal dimuat, catatan "Preview: data tersimpan di perangkat ini saja." tetap tampil di undangan klien, padahal kiriman ditolak.
-3. Garis Editorial: di desktop, foto polaroid panggung yang berganti saat digulir masih dipasang skrip sebagai JPEG, bukan WebP (di uji 1280 px: `cover.jpg` dan `galeri-4.jpg`). Lightbox-nya juga menampilkan JPEG biasa sebelum versi HD.
-4. Edisi Monokrom: undangan klien masih memuat ucapan otomatis sampai 200 sekaligus, tidak per halaman seperti Parallax & Sway dan Garis Editorial.
-5. Belum diuji: Safari dan iPhone asli, Firefox, dan pembaca layar sungguhan.
+1. Bila `/acara.js` gagal dimuat, catatan "Preview: data tersimpan di perangkat ini saja." tetap tampil di undangan klien, padahal kiriman ditolak.
+2. Garis Editorial: di desktop, foto polaroid panggung yang berganti saat digulir masih dipasang skrip sebagai JPEG, bukan WebP (di uji 1280 px: `cover.jpg` dan `galeri-4.jpg`). Lightbox-nya juga menampilkan JPEG biasa sebelum versi HD.
+3. Edisi Monokrom: undangan klien masih memuat ucapan otomatis sampai 200 sekaligus, tidak per halaman seperti Parallax & Sway dan Garis Editorial.
+4. Belum diuji: Safari dan iPhone asli, Firefox, dan pembaca layar sungguhan.
 
 ---
 

@@ -70,7 +70,7 @@ katalog/            gambar sampul tiap tema, og.jpg, dan sampul Kelopak Mimpi ta
 helonoia/           logo dan maskot Helonoia beserta generatornya, noi.webp (Noi untuk halaman 404), dan avatar.png (logo bulat Noi di kepala dan kaki katalog)
 licenses/           lisensi font yang disimpan di repo
 docs/               catatan desain dan review (tidak dipakai situs)
-alat/               pengisi data undangan (disiapkan untuk fitur isi data di portal admin, yang belum dibuat), contoh data, uji tema (lihat docs/FORMAT-DATA.md), dan ukur kelancaran (ukur-performa.cjs)
+alat/               pengisi data undangan (disiapkan untuk fitur isi data di portal admin, yang belum dibuat), contoh data, uji tema (lihat docs/FORMAT-DATA.md), ukur kelancaran (ukur-performa.cjs), dan sumber gambar pratinjau tautan (og.html, dibuat dengan buat-og.cjs)
 _headers            aturan cache Cloudflare Pages (cadangan); di VM aturan yang sama dipasang di nginx
 favicon.ico         ikon bawaan untuk halaman tanpa ikon sendiri
 ```
@@ -86,13 +86,13 @@ Sejak Desember 2026 katalog memakai skema helonoia.com, sama dengan halaman [`br
 - Ring fokus: lime di latar malam, ungu tua di kertas, malam di kartu ungu.
 - [`helonoia/avatar.png`](helonoia/avatar.png) disalin dari `HTML/favicon.png` di repo `felicidad126/helonoia`. Bila maskot di helonoia.com berubah, salin ulang.
 - Huruf Italiana tetap dimuat karena dipakai nama tamu di HP tengah pembuka (sama dengan tema Kelopak Mimpi).
-- [`404.html`](404.html) dan bilah [`demo/`](demo/index.html) memakai skema yang sama: latar malam, tombol ungu Noia, ring fokus lime, dan judul Fredoka. Hanya gambar pratinjau `katalog/og.jpg` yang masih memakai skema krem-emas lama.
+- [`404.html`](404.html) dan bilah [`demo/`](demo/index.html) memakai skema yang sama: latar malam, tombol ungu Noia, ring fokus lime, dan judul Fredoka. Gambar pratinjau `katalog/og.jpg` juga, sejak Desember 2026.
 
 #### Toko dan nama tamu
 - Nama usaha dan nomor WhatsApp diisi di [`toko.js`](toko.js), dipakai katalog dan bilah demo. Selama nomornya kosong, tombol WhatsApp membuka WhatsApp dengan pesan terisi dan pengunjung memilih kontak sendiri. Bila nama usaha berubah, ganti juga `<title>` dan `og:title` di `index.html` dan `demo/index.html`, karena pratinjau tautan tidak menjalankan JavaScript.
 - Nama yang diketik di "Coba dengan nama Anda" disimpan selama sesi browser, jadi tetap terisi saat pengunjung kembali dari demo.
 - HP tengah di pembuka ikut menampilkan nama itu. Gambarnya [`katalog/kelopak-mimpi-tanpa-nama.jpg`](katalog/kelopak-mimpi-tanpa-nama.jpg) (sampul Kelopak Mimpi tanpa nama tamu), dan namanya ditulis di atasnya sebagai teks SVG berhuruf Italiana, dengan ukuran, warna, dan posisi yang sama dengan tema. Nama panjang dibuat dua baris seperti di tema (lebih suka dipecah sebelum "&"). Bila sampul Kelopak Mimpi berubah, buat ulang gambar ini juga dan cocokkan lagi posisi namanya (`HERO_MID` di skrip `index.html`).
-- Gambar sampul tiap tema dan gambar pratinjau tautan (`og.jpg`, 1200x630) ada di [`katalog/`](katalog/). Bila desain sampul berubah, gambarnya perlu dibuat ulang.
+- Gambar sampul tiap tema dan gambar pratinjau tautan (`og.jpg`, 1200x630) ada di [`katalog/`](katalog/). Bila desain sampul berubah, gambarnya perlu dibuat ulang. `og.jpg` dibuat dari [`alat/og.html`](alat/og.html) dengan `node alat/buat-og.cjs` dan memakai sampul Kelopak Mimpi, Riviera Kobalt, dan Kaca Patri dari `katalog/`, jadi jalankan lagi setelah sampul itu berubah (misalnya tanggal demo berganti).
 - Tautan lama Lengkung Sage di alamat utama (`/?to=`, `/?open`, `/?motion=full`) otomatis diteruskan ke `/lengkung-sage/`.
 
 ### Bilah demo

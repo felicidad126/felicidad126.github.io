@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Sumber katalog/og.jpg (gambar pratinjau tautan, 1200x630). Dibuat dengan: node alat/buat-og.cjs
+   Token, huruf, pola titik, dan kipas HP mengikuti DESIGN.md (pembuka katalog). Sampulnya diambil dari katalog/,
+   jadi bila sampul tema dibuat ulang (mis. tanggal demo berganti), jalankan lagi perintah di atas. */
+:root{
+  --night:#0B0712;--bg:#120B1E;--card:#211536;--line:#33224F;
+  --ink:#F4EFFF;--muted:#BFAFDA;--violet:#B26BFF;--lilac:#CDA6FF;--lime:#C6FF3D;
+  --f-d:"Fredoka","Trebuchet MS",system-ui,sans-serif;--f-t:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{position:relative;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--f-t)}
+/* Pola titik lilac 14%, 24px, memudar dalam elips di belakang kipas */
+body::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(205,166,255,.14) 1px,transparent 1.5px);background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(ellipse 34% 62% at 75% 50%,#000 0%,transparent 78%);mask-image:radial-gradient(ellipse 34% 62% at 75% 50%,#000 0%,transparent 78%)}
+
+.txt{position:absolute;left:72px;top:0;bottom:0;width:540px;display:flex;flex-direction:column;justify-content:center}
+.brand{position:absolute;left:72px;top:58px;display:flex;align-items:center;gap:14px}
+.brand img{width:52px;height:52px;border-radius:50%}
+.brand span{font:600 25px/1.15 var(--f-d)}
+h1{font:700 66px/1.04 var(--f-d);letter-spacing:-.01em;margin:22px 0 26px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--violet)}
+p{margin:0;font-size:24px;line-height:1.5;color:var(--muted);max-width:25em;text-wrap:pretty}
+.url{position:absolute;left:72px;bottom:56px;font:600 20px/1 var(--f-t);color:var(--lilac)}
+
+/* Kipas tiga HP: HP tengah lebih lebar dan terangkat, samping diputar 9 derajat dengan poros 50% 90% */
+.fan{position:absolute;left:902px;top:322px;width:0;height:0}
+.ph{position:absolute;left:0;top:0;width:var(--w);padding:7px;border-radius:28px;background:var(--night);
+  transform:translate(-50%,-50%) translateX(var(--x)) rotate(var(--r)) translateY(var(--y,0));transform-origin:50% 90%;
+  box-shadow:0 0 0 1.5px var(--line),0 34px 60px -26px rgba(0,0,0,.85)}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:540/1169;object-fit:cover;border-radius:21px;background:var(--card)}
+.ph:nth-child(1){--w:204px;--x:-57%;--r:-9deg;--y:14px;z-index:1}
+.ph:nth-child(2){--w:230px;--x:0%;--r:0deg;--y:-8px;z-index:3}
+.ph:nth-child(3){--w:204px;--x:57%;--r:9deg;--y:14px;z-index:2}
+</style>
+</head>
+<body>
+  <div class="brand"><img src="../helonoia/avatar.png" alt=""><span>Mengundang by Helonoia</span></div>
+  <div class="txt">
+    <h1>Menyapa setiap tamu <em>dengan namanya</em></h1>
+    <p>10 desain undangan pernikahan digital, lengkap dengan RSVP, galeri, dan amplop digital.</p>
+  </div>
+  <div class="url">invitation.helonoia.com</div>
+  <div class="fan">
+    <div class="ph"><img src="../katalog/kelopak-mimpi.jpg" alt=""></div>
+    <div class="ph"><img src="../katalog/riviera-kobalt.jpg" alt=""></div>
+    <div class="ph"><img src="../katalog/kaca-patri.jpg" alt=""></div>
+  </div>
+</body>
+</html>

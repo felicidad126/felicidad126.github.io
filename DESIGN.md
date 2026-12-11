@@ -241,7 +241,7 @@ Sistem ini adalah ruang tamu Helonoia di malam hari. Lampunya ungu, tuan rumahny
 
 Kepadatannya sedang dan lega. Latar bergantian dengan ritme helonoia.com: malam untuk pembuka, fitur, langkah, tanya jawab, dan ajakan akhir; kertas lilac untuk etalase tema, supaya warna setiap sampul tampil apa adanya. Semua yang diketuk berbentuk pil, semua wadah bersudut lembut dan besar, dan yang berbayang hanya bingkai HP yang memuat sampul tema dan Noi beserta balon ucapannya. Gerak kecil dan fungsional, dan setelan kurangi-animasi selalu dihormati.
 
-Cakupan sistem ini adalah katalog, halaman brand, halaman 404, dan bilah demo. Sepuluh folder tema (`lengkung-sage/`, `parallax-sway/`, `garis-editorial/`, `truntum-terakota/`, `edisi-monokrom/`, `amplop-linen/`, `biru-kabut/`, `riviera-kobalt/`, `kaca-patri/`, `kelopak-mimpi/`) adalah produk yang dijual, masing-masing dengan warna, huruf, dan geraknya sendiri. Mereka berada di luar sistem ini, dan perbedaannya bukan penyimpangan. `404.html` dan bilah demo di `demo/index.html` pindah ke token ini pada Desember 2026, menyusul beranda. Penyimpangan yang sudah diketahui dan belum dikerjakan: gambar pratinjau `katalog/og.jpg` masih memakai skema krem-emas lama (Cormorant Garamond dan emas); ketika gambar itu dibuat ulang, pakai token di dokumen ini. Halaman brand juga masih membawa beberapa elemen yang bukan bagian dari sistem ini: label kecil berhuruf kapital di atas setiap judul bagian, pil "Salam kenal" dengan titik berdenyut di atas logo, serta nomor 01 sampai 04 dan bayangan hover pada kartu Sifat. Jangan menyalinnya ke halaman baru.
+Cakupan sistem ini adalah katalog, halaman brand, halaman 404, dan bilah demo. Sepuluh folder tema (`lengkung-sage/`, `parallax-sway/`, `garis-editorial/`, `truntum-terakota/`, `edisi-monokrom/`, `amplop-linen/`, `biru-kabut/`, `riviera-kobalt/`, `kaca-patri/`, `kelopak-mimpi/`) adalah produk yang dijual, masing-masing dengan warna, huruf, dan geraknya sendiri. Mereka berada di luar sistem ini, dan perbedaannya bukan penyimpangan. `404.html` dan bilah demo di `demo/index.html` pindah ke token ini pada Desember 2026, menyusul beranda. Gambar pratinjau `katalog/og.jpg` dibuat ulang dengan token ini pada Desember 2026; sumbernya `alat/og.html` (lihat README). Penyimpangan yang sudah diketahui dan belum dikerjakan: halaman brand masih membawa beberapa elemen yang bukan bagian dari sistem ini: label kecil berhuruf kapital di atas setiap judul bagian, pil "Salam kenal" dengan titik berdenyut di atas logo, serta nomor 01 sampai 04 dan bayangan hover pada kartu Sifat. Jangan menyalinnya ke halaman baru.
 
 **Key Characteristics:**
 - Malam ungu sebagai latar utama, kertas lilac sebagai satu jeda terang untuk etalase tema.
@@ -431,7 +431,7 @@ Logo bulat Noi (`helonoia/avatar.png`, disalin dari `HTML/favicon.png` di repo h
 - **Do** tulis nama usaha lengkap "Mengundang by Helonoia" di samping avatar Noi, di kepala dan kaki halaman.
 - **Do** gambar ikon sebagai SVG garis 24 unit dengan ujung bulat dan tebal 1.6 sampai 1.8, berwarna lime di malam.
 - **Do** hormati setelan kurangi-animasi: matikan lompatan tombol, angkatan sampul, gerak masuk, dan gulir halus.
-- **Do** buat ulang `katalog/og.jpg` dengan token ini saat gambar itu dikerjakan lagi; hanya gambar itu yang masih krem-emas.
+- **Do** ubah `katalog/og.jpg` lewat `alat/og.html` dan `node alat/buat-og.cjs`, bukan dengan menyunting gambarnya, supaya gambar itu tetap memakai token ini.
 
 ### Don't:
 - **Don't** pakai Ungu Noia untuk teks atau tombol di atas kertas lilac atau kartu putih (2,9:1).

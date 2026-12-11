@@ -24,4 +24,4 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Keputusan terbuka
 
-- Halaman 404 dan bilah demo menyusul ke skema ini pada 5 Desember 2026 (lihat `404-dan-demo.md`). Hanya og.jpg yang masih memakai skema krem-emas.
+- Halaman 404 dan bilah demo menyusul ke skema ini pada 5 Desember 2026 (lihat `404-dan-demo.md`). og.jpg menyusul pada 11 Desember 2026 (sumber `alat/og.html`).
