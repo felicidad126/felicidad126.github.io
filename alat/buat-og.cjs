@@ -5,6 +5,7 @@
  *   node alat/buat-og.cjs [berkas-keluaran.jpg]
  *
  * Sampul di kipas HP diambil dari katalog/*.jpg, jadi buat ulang sampul tema lebih dulu bila sampulnya berubah.
+ * Sesudahnya ganti penanda ?v= di og:image pada index.html dan demo/index.html, supaya cache pratinjau ikut diperbarui.
  * Huruf Fredoka dan Plus Jakarta Sans dimuat dari Google Fonts; tanpa jaringan skrip ini berhenti, supaya gambar
  * tidak tersimpan dengan huruf cadangan. Halaman dirender pada skala 2 lalu dikecilkan di browser ke 1200x630,
  * agar teks dan sampul tetap tajam. Butuh Playwright (sudah terpasang di lingkungan pengembangan).
