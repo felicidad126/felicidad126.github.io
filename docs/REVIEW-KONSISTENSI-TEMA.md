@@ -99,7 +99,7 @@ Di tengah putaran, tanggal demo dipindah dari Sabtu, 12 Desember 2026 ke Minggu,
 | Hal | Standar | Sebelum | Sekarang |
 |---|---|---|---|
 | Jawaban API yang bukan JSON (halaman login Wi-Fi publik, proxy) | Dianggap gagal; bentuk jawaban diperiksa sebelum dipakai | `acara.js` menganggapnya berhasil: RSVP tampil "tercatat" padahal tidak tersimpan | Diperbaiki di `acara.js` |
-| `/acara.js` gagal dimuat di undangan klien | Setiap kiriman dan pemuatan ditolak dengan "Undangan belum termuat sempurna. Muat ulang halaman, lalu coba lagi." | 10 tema diam-diam memakai mode demo: RSVP tampil "tercatat" tanpa sampai ke server | Sama di 10 tema |
+| `/acara.js` gagal dimuat di undangan klien | Setiap kiriman dan pemuatan ditolak dengan "Undangan belum termuat sempurna. Muat ulang halaman, lalu coba lagi.", dan keterangan di bawah form berisi pesan yang sama, bukan "Preview: data tersimpan di perangkat ini saja." | 10 tema diam-diam memakai mode demo: RSVP tampil "tercatat" tanpa sampai ke server | Sama di 10 tema |
 | Daftar ucapan gagal dimuat | "Ucapan belum bisa dimuat." dan tombol "Coba lagi" di tempat jumlah ucapan, tanpa angka | 10 tema: toast singkat saat sampul masih tertutup, lalu "Memuat ucapan…" atau "(0)" selamanya | Sama di 10 tema |
 | Menunggu jawaban server | Tombol kirim bertuliskan "Mengirim…", form ber-`aria-busy`, Enter tidak mengirim dua kali | 10 tema: tombol nonaktif tanpa perubahan tampilan, sampai 15 detik | Sama di 10 tema |
 | `musik.mp3` gagal diunduh atau diputar | Tombol musik kembali mati; ketukan berikutnya mencoba lagi | 10 tema: tombol tertahan "memuat" | Sama di 10 tema, juga di demo |
@@ -133,6 +133,7 @@ Di tengah putaran, tanggal demo dipindah dari Sabtu, 12 Desember 2026 ke Minggu,
 - Bila jawaban RSVP tercatat tetapi doanya gagal terkirim, jawaban tetap tampil terkirim dengan pesan terpisah dan tombol "Kirim ulang doa", juga setelah halaman dimuat ulang.
 - Amplop: kartu di dalamnya inert selama amplop tertutup, segel dan tombol "Buka amplop" memakai `aria-expanded`, dan fokus pindah ke tombol "Salin" pertama setelah dibuka.
 - Lightbox: halaman di belakang foto tidak ikut tergulir.
+- Panggung polaroid desktop memakai WebP: kedua lapis fotonya `<picture>`, dan skrip mengisi `<source>` lapis berikutnya sebelum JPEG cadangannya. Di 1280 px tidak ada lagi JPEG biasa yang diunduh.
 
 **Truntum Terakota**
 
@@ -143,6 +144,7 @@ Di tengah putaran, tanggal demo dipindah dari Sabtu, 12 Desember 2026 ke Minggu,
 
 - Hitung mundur memakai `role="timer"`, jadi label aksesibelnya terbaca.
 - "Terima kasih" setelah RSVP kembali tampil besar.
+- Undangan klien: 50 ucapan terbaru dulu, lalu "Tampilkan lebih banyak" seperti di Parallax & Sway, menggantikan pemuatan otomatis sampai 200 ucapan. Fokus pindah ke ucapan pertama yang baru; bila gagal, pesan singkat tampil dan fokus kembali ke tombol.
 
 **Amplop Linen**
 
@@ -152,6 +154,8 @@ Di tengah putaran, tanggal demo dipindah dari Sabtu, 12 Desember 2026 ke Minggu,
 - Pita dan charm di kartu Ucapan hanya berayun saat kartu itu aktif, dan diam di mode halus.
 - Tanggal di kepala halaman memakai tinta cap pos (`#5f5141`), kontras 4,9:1.
 - Tanggal ucapan contoh dihitung mundur dari hari ini, supaya tidak pernah jatuh setelah hari ini.
+
+Di Amplop Linen dan Edisi Monokrom, `Object.hasOwn` diganti `Object.prototype.hasOwnProperty.call`, supaya isian yang ditolak server tetap ditandai di iOS 15.0 sampai 15.3.
 
 **Biru Kabut**
 
@@ -185,7 +189,7 @@ Di tengah putaran, tanggal demo dipindah dari Sabtu, 12 Desember 2026 ke Minggu,
 - Tombol musik mengikuti audio, juga bila musik diputar atau dijeda dari luar halaman.
 - Catatan "Preview" juga tampil di blok "Terima kasih" RSVP.
 
-Di Biru Kabut, Riviera Kobalt, Kaca Patri, dan Kelopak Mimpi, seperti di Lengkung Sage, lightbox menampilkan foto yang sudah diunduh halaman (WebP) selagi foto HD dimuat, jadi foto yang sama tidak diunduh lagi sebagai JPEG.
+Di Garis Editorial, Biru Kabut, Riviera Kobalt, Kaca Patri, dan Kelopak Mimpi, seperti di Lengkung Sage, lightbox menampilkan foto yang sudah diunduh halaman (WebP) selagi foto HD dimuat, jadi foto yang sama tidak diunduh lagi sebagai JPEG.
 
 ### Cara uji putaran ketiga
 
@@ -194,14 +198,23 @@ Di Biru Kabut, Riviera Kobalt, Kaca Patri, dan Kelopak Mimpi, seperti di Lengkun
 - Target sentuh diukur dengan `getBoundingClientRect` untuk setiap kontrol yang tampak di layar 390 px.
 - Foto: berkas yang benar-benar diunduh di 390 dan 1280 px (WebP, tanpa JPEG biasa), tinggi halaman sama dengan versi sebelumnya, dan tangkapan layar berdampingan.
 - `node alat/uji-tema.cjs biru-kabut` lulus.
+- Sisa daftar (12 Desember 2026): keterangan form di tiga keadaan (demo, klien, klien tanpa `/acara.js`) di 10 tema; panggung Garis Editorial di 1280 px melewati semua bagian lalu kembali ke atas, dengan foto HD yang diperlambat untuk melihat foto pertama lightbox; ucapan Edisi Monokrom dengan API tiruan berisi 120 ucapan (halaman kedua berhasil, lalu gagal). Uji Tahap 1, galat isian, `uji-tema` Biru Kabut, dan uji akhir di bawah diulang sesudahnya.
 - Setelah semua tahap, kesepuluh tema dimuat ulang di 360, 390, dan 1280 px (sampul tertutup, `?open` dengan nama tamu 89 karakter, dan `?motion=calm` di Kelopak Mimpi). Tidak ada scroll horizontal, error konsol, foto rusak, atau jawaban 4xx, dan setelah sampul dibuka tepat satu `<h1>` terbaca.
 
 ### Masih terbuka
 
-1. Bila `/acara.js` gagal dimuat, catatan "Preview: data tersimpan di perangkat ini saja." tetap tampil di undangan klien, padahal kiriman ditolak.
-2. Garis Editorial: di desktop, foto polaroid panggung yang berganti saat digulir masih dipasang skrip sebagai JPEG, bukan WebP (di uji 1280 px: `cover.jpg` dan `galeri-4.jpg`). Lightbox-nya juga menampilkan JPEG biasa sebelum versi HD.
-3. Edisi Monokrom: undangan klien masih memuat ucapan otomatis sampai 200 sekaligus, tidak per halaman seperti Parallax & Sway dan Garis Editorial.
-4. Belum diuji: Safari dan iPhone asli, Firefox, dan pembaca layar sungguhan.
+Butir 1 sampai 3 daftar sebelumnya selesai pada 12 Desember 2026: keterangan form saat `/acara.js` gagal dimuat (baris `/acara.js` di Standar baru), panggung WebP Garis Editorial, dan ucapan per halaman di Edisi Monokrom. Yang tersisa:
+
+1. Belum diuji di perangkat dan browser sungguhan: Safari dan iPhone, Firefox, serta pembaca layar (VoiceOver, TalkBack). Lingkungan pengembangan hanya punya Chromium. Pemindaian kode menemukan batas bawah berikut, jadi dukungan penuh berlaku mulai iOS 15.4 (Maret 2022), Firefox 121, dan Chrome 105:
+   - Sembilan tema (semua kecuali Lengkung Sage) memakai sintaks `??=` atau `||=`. Browser yang lebih lama dari iOS 14, Firefox 79, dan Chrome 85 tidak menjalankan skrip temanya sama sekali, jadi sampul tidak bisa dibuka.
+   - Lightbox Biru Kabut, Riviera Kobalt, Kaca Patri, dan Kelopak Mimpi memakai `<dialog>` (iOS 15.4, Firefox 98). Di bawahnya lightbox tidak terbuka.
+   - Satuan `svh`/`dvh` dipakai di sepuluh tema, sebagian dengan cadangan `vh`. Di bawah iOS 15.4, aturan tanpa cadangan diabaikan, misalnya ukuran huruf sampul Biru Kabut.
+   - Lebih ringan: tanpa `inert` (iOS 15.5, Firefox 112), isi di belakang sampul masih bisa difokus. Tanpa `:has()` (iOS 15.4, Firefox 121), galeri klien Biru Kabut memakai susunan 6 foto. Satuan `cqw` di Lengkung Sage, Garis Editorial, dan Amplop Linen butuh iOS 16 dan Firefox 110. Animasi terikat gulir hanya dipasang bila browser mendukungnya.
+
+   Uji manual yang disarankan:
+   - iPhone (Safari, versi terbaru dan iOS 15.4 bila ada): sampul dengan nama tamu panjang, musik saat tombol senyap aktif, RSVP dan ucapan di undangan klien, lightbox (geser dan tombol Back), bilah alamat yang muncul dan hilang, serta Kurangi Gerakan.
+   - Firefox desktop dan Android: sampul, panggung foto desktop (Parallax & Sway, Garis Editorial), galeri, lightbox, dan form.
+   - VoiceOver dan TalkBack: isi di belakang sampul tidak terbaca selama sampul tampil, `<h1>` terbaca setelah dibuka, pesan galat dibacakan saat isiannya difokus, dan "Mengirim…" serta pesan terkirim diumumkan.
 
 ---
 

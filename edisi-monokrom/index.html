@@ -380,6 +380,7 @@ textarea.inp{min-height:110px;resize:vertical}
 .wish-grid{display:grid;gap:56px}
 .wcount{margin:0 0 6px;font:500 11px/1.4 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--grey)}
 #wishRetry{margin:8px 0 24px}
+#wishMore{margin-top:8px}
 .wl{border-top:1px solid var(--line);padding:24px 0}
 .wl blockquote{margin:0;font:italic 400 clamp(18px,1.8vw,22px)/1.5 var(--serif);color:var(--ink)}
 .wl footer{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:12px}
@@ -658,6 +659,7 @@ textarea.inp{min-height:110px;resize:vertical}
           <p class="wcount rv" id="wishCount" tabindex="-1" aria-live="polite"></p>
           <button class="btn ghost sm rv" id="wishRetry" type="button" hidden>Coba lagi</button>
           <div id="wishList"></div>
+          <button class="btn ghost sm" id="wishMore" type="button" hidden>Tampilkan lebih banyak</button>
         </div>
       </div>
     </div>
@@ -731,7 +733,13 @@ const cover = $("#cover"), main = $("#main"), foot = $("#foot"), musicBtn = $("#
 const ACARA = window.Acara ?? (() => {
   const slug = (document.querySelector('meta[name="acara"]')?.content || "").trim();
   if (!slug) return { aktif: false, kunci: (k) => k };
-  const gagal = async () => { throw new Error("Undangan belum termuat sempurna. Muat ulang halaman, lalu coba lagi."); };
+  const PESAN = "Undangan belum termuat sempurna. Muat ulang halaman, lalu coba lagi.";
+  const gagal = async () => { throw new Error(PESAN); };
+  // Keterangan "Preview: data tersimpan di perangkat ini saja." di bawah form tidak benar di sini (kiriman ditolak, tidak
+  // disimpan di perangkat): diganti pesan yang sama dengan galat kirim, setelah tema selesai menyusun halamannya.
+  const tandai = () => { for (const el of document.querySelectorAll("[data-catatan]")) el.textContent = PESAN; };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tandai, { once: true });
+  else setTimeout(tandai);
   return {
     aktif: true, slug, ucapan: [], jumlahUcapan: 0, adaLagi: false,
     kunci: (k) => `acara:${slug}:${k}`,
@@ -1312,7 +1320,7 @@ rsvpForm.addEventListener("submit", async (e) => {
       else {
         err.textContent = x.message;
         err.hidden = false;
-        if (Object.hasOwn(RSVP_KOLOM, x.kolom)) markErr(err, RSVP_KOLOM[x.kolom]);
+        if (Object.prototype.hasOwnProperty.call(RSVP_KOLOM, x.kolom)) markErr(err, RSVP_KOLOM[x.kolom]);
       }
       return;
     }
@@ -1369,6 +1377,7 @@ function renderWishes(fresh) {
   const list = ACARA.aktif ? ACARA.ucapan : [...store.get("wishes", []), ...SAMPLE];
   $("#wishCount").textContent = wishFail ? "Ucapan belum bisa dimuat." : `${ACARA.aktif ? ACARA.jumlahUcapan : list.length} ucapan`;
   $("#wishRetry").hidden = !wishFail;
+  $("#wishMore").hidden = wishFail || !ACARA.adaLagi;
   const box = $("#wishList");
   box.textContent = "";
   list.forEach((w, i) => {
@@ -1382,8 +1391,9 @@ function renderWishes(fresh) {
   });
 }
 renderWishes();
-// Tema ini menampilkan semua ucapan tanpa tombol "lebih banyak": muat sampai 200 ucapan terbaru. Dipakai juga oleh "Coba lagi";
-// selama memuat tombolnya nonaktif bertuliskan "Memuat…". Fokus yang tadinya di tombol pindah ke jumlah ucapan bila berhasil.
+// Undangan klien: halaman pertama (50 ucapan terbaru). Dipakai juga oleh "Coba lagi"; selama memuat tombolnya nonaktif
+// bertuliskan "Memuat…". Fokus yang tadinya di tombol pindah ke jumlah ucapan bila berhasil. Halaman berikutnya lewat
+// "Tampilkan lebih banyak", seperti Parallax & Sway dan Garis Editorial; jumlah di atas daftar selalu total dari server.
 async function loadWishes() {
   const btn = $("#wishRetry"), had = document.activeElement === btn;
   if (btn.disabled) return;
@@ -1395,11 +1405,26 @@ async function loadWishes() {
   btn.textContent = "Coba lagi";
   renderWishes();
   if (keep) (wishFail ? btn : $("#wishCount")).focus({ preventScroll: true });
-  if (wishFail) return;
-  try { while (ACARA.adaLagi && ACARA.ucapan.length < 200) { await ACARA.muatLagi(); renderWishes(); } }
-  catch { toast("Ucapan belum bisa dimuat. Muat ulang halaman untuk mencoba lagi."); }
 }
 $("#wishRetry").addEventListener("click", loadWishes);
+// "Tampilkan lebih banyak": halaman berikutnya ditambahkan di bawah daftar, dan fokus pindah ke ucapan pertama yang baru
+// (tombolnya hilang setelah semua termuat). Gagal: pesan singkat, tombolnya tetap ada untuk dicoba lagi dan fokus kembali ke
+// sana (tombol yang dinonaktifkan selama memuat melepas fokusnya ke <body>).
+$("#wishMore").addEventListener("click", async () => {
+  const b = $("#wishMore"), first = ACARA.ucapan.length, focused = document.activeElement === b;
+  if (b.disabled) return;
+  b.disabled = true;
+  b.textContent = "Memuat…";
+  try { await ACARA.muatLagi(); } catch (x) { toast(x.message); }
+  b.disabled = false;
+  b.textContent = "Tampilkan lebih banyak";
+  renderWishes();
+  const w = $$(".wl", $("#wishList"))[first];
+  if (w) {
+    w.tabIndex = -1;
+    w.focus({ preventScroll: true });
+  } else if (focused && [document.body, b].includes(document.activeElement)) (b.hidden ? $("#wishCount") : b).focus({ preventScroll: true });
+});
 if (ACARA.aktif) {
   $("#wishCount").textContent = "Memuat ucapan…";
   loadWishes();

@@ -762,7 +762,13 @@ const SOFT = html.classList.contains("soft-motion");
 const ACARA = window.Acara ?? (() => {
   const slug = (document.querySelector('meta[name="acara"]')?.content || "").trim();
   if (!slug) return { aktif: false, kunci: (k) => k };
-  const gagal = async () => { throw new Error("Undangan belum termuat sempurna. Muat ulang halaman, lalu coba lagi."); };
+  const PESAN = "Undangan belum termuat sempurna. Muat ulang halaman, lalu coba lagi.";
+  const gagal = async () => { throw new Error(PESAN); };
+  // Keterangan "Preview: data tersimpan di perangkat ini saja." di bawah form tidak benar di sini (kiriman ditolak, tidak
+  // disimpan di perangkat): diganti pesan yang sama dengan galat kirim, setelah tema selesai menyusun halamannya.
+  const tandai = () => { for (const el of document.querySelectorAll("[data-catatan]")) el.textContent = PESAN; };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tandai, { once: true });
+  else setTimeout(tandai);
   return {
     aktif: true, slug, ucapan: [], jumlahUcapan: 0, adaLagi: false,
     kunci: (k) => `acara:${slug}:${k}`,

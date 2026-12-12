@@ -481,8 +481,9 @@ main:focus{outline:none}
     <svg class="sprig" viewBox="0 0 150 28" data-sprig></svg>
     <p class="lede">Undangan pernikahan</p>
     <div class="stack"><span class="back"></span><span class="tape"></span>
-      <!-- loading="lazy": panggung ini tersembunyi di bawah 1024 px, jadi fotonya tidak ikut diunduh di HP. -->
-      <figure class="polaroid"><div class="ph"><img src="../foto/cover.jpg" alt="" loading="lazy"><img class="off" alt=""></div><figcaption class="cap">Laras &amp; Bima</figcaption></figure>
+      <!-- loading="lazy": panggung ini tersembunyi di bawah 1024 px, jadi fotonya tidak ikut diunduh di HP. Dua lapis foto
+           bergantian; skrip mengisi WebP lapis berikutnya (<source>) dan JPEG cadangannya (<img>) sebelum memudarkannya. -->
+      <figure class="polaroid"><div class="ph"><picture><source type="image/webp" srcset="../foto/webp/cover.webp"><img src="../foto/cover.jpg" alt="" loading="lazy"></picture><picture><source type="image/webp"><img class="off" alt=""></picture></div><figcaption class="cap">Laras &amp; Bima</figcaption></figure>
     </div>
     <p class="when">Minggu, 12 Desember 2027</p>
     <p class="where">Denpasar, Bali</p>
@@ -673,6 +674,7 @@ main:focus{outline:none}
 // Foto dari folder foto/ (sama dengan tema lain); versi HD untuk tampilan layar penuh.
 const IMG = Object.fromEntries(["cover", "mempelai-wanita", "mempelai-pria", "galeri-1", "galeri-2", "galeri-3", "galeri-4", "galeri-5", "galeri-6"].map((k) => [k, `../foto/${k}.jpg`]));
 const HD = (k) => `../foto/hd/${k}.jpg`;
+const WEBP = (k) => `../foto/webp/${k}.webp`;
 const root = document.documentElement;
 const params = new URLSearchParams(location.search);
 // Animasi selalu aktif bila JS jalan (.anim). Mode halus: perangkat meminta kurangi gerak dan tidak ada ?motion=full
@@ -690,7 +692,13 @@ const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const ACARA = window.Acara ?? (() => {
   const slug = (document.querySelector('meta[name="acara"]')?.content || "").trim();
   if (!slug) return { aktif: false, kunci: (k) => k };
-  const gagal = async () => { throw new Error("Undangan belum termuat sempurna. Muat ulang halaman, lalu coba lagi."); };
+  const PESAN = "Undangan belum termuat sempurna. Muat ulang halaman, lalu coba lagi.";
+  const gagal = async () => { throw new Error(PESAN); };
+  // Keterangan "Preview: data tersimpan di perangkat ini saja." di bawah form tidak benar di sini (kiriman ditolak, tidak
+  // disimpan di perangkat): diganti pesan yang sama dengan galat kirim, setelah tema selesai menyusun halamannya.
+  const tandai = () => { for (const el of document.querySelectorAll("[data-catatan]")) el.textContent = PESAN; };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tandai, { once: true });
+  else setTimeout(tandai);
   return {
     aktif: true, slug, ucapan: [], jumlahUcapan: 0, adaLagi: false,
     kunci: (k) => `acara:${slug}:${k}`,
@@ -739,7 +747,7 @@ const PHOTOS = [
   ["galeri-6", "Pulang bersama", "48% 60%", "Laras dan Bima berjalan di sawah terasering Bali saat senja"],
 ];
 // alt menjelaskan isi foto; keterangan puitis tampil sebagai teks. Label tombol memuat keduanya, masing-masing sekali.
-$("#reel").innerHTML = PHOTOS.map(([k, cap, pos, alt], i) => `<button class="frame" type="button" data-i="${i}" aria-label="Perbesar foto: ${cap}. ${alt}"><div class="ph"><picture><source type="image/webp" srcset="../foto/webp/${k}.webp"><img src="${IMG[k]}" alt="${alt}" draggable="false" style="object-position:${pos}" loading="lazy"></picture></div><span>${cap}</span></button>`).join("");
+$("#reel").innerHTML = PHOTOS.map(([k, cap, pos, alt], i) => `<button class="frame" type="button" data-i="${i}" aria-label="Perbesar foto: ${cap}. ${alt}"><div class="ph"><picture><source type="image/webp" srcset="${WEBP(k)}"><img src="${IMG[k]}" alt="${alt}" draggable="false" style="object-position:${pos}" loading="lazy"></picture></div><span>${cap}</span></button>`).join("");
 
 /* ---------- acara ---------- */
 {
@@ -984,6 +992,7 @@ const stIO = new IntersectionObserver((es) => {
     const k = e.target.dataset.stage; if (k === stKey) continue; stKey = k;
     const next = stImgs[1 - stOn];
     next.onload = () => { stImgs[stOn].classList.add("off"); next.classList.remove("off"); stOn = 1 - stOn; };
+    next.previousElementSibling.srcset = WEBP(k);
     next.src = IMG[k];
   }
 }, { rootMargin: "-45% 0px -45% 0px" });
@@ -1260,12 +1269,14 @@ function trapTab(e, box) {
 const Lightbox = (() => {
   const lb = $("#lb"), img = $("img", lb), bar = $(".bar", lb);
   let i = 0, start = null, last = null;
-  // Versi biasa tampil dulu, lalu diganti versi HD begitu selesai diunduh.
+  // Foto yang sudah termuat di galeri (WebP, atau JPEG di browser lama) tampil dulu, lalu diganti versi HD begitu selesai
+  // diunduh. Foto galeri yang belum termuat (loading="lazy") diganti JPEG biasa.
+  const thumbs = $$("#reel img");
   const show = (n) => {
     i = (n + PHOTOS.length) % PHOTOS.length;
     const k = PHOTOS[i][0], hd = new Image();
     img.classList.remove("anim"); img.style.transform = "translate(-50%,-50%)";
-    img.src = IMG[k]; img.alt = PHOTOS[i][3]; bar.textContent = PHOTOS[i][1];
+    img.src = (thumbs[i]?.complete && thumbs[i].currentSrc) || IMG[k]; img.alt = PHOTOS[i][3]; bar.textContent = PHOTOS[i][1];
     hd.onload = () => { if (PHOTOS[i][0] === k) img.src = hd.src; };
     hd.src = HD(k);
   };
