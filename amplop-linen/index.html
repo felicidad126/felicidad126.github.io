@@ -1061,7 +1061,7 @@ $("#dateLine").textContent = EVENT.date.long;
     dates: `${z(first.startsAt)}/${z(AKHIR.endsAt || AKHIR.startsAt)}`,
     details: `${EVS.map((ev) => `${ev.label} ${ev.timeStart} ${ev.zone} di ${ev.venue}.`).join(" ")} ${location.href.split("?")[0]}`,
     // Lokasi = tempat acara pertama, karena entri kalender dimulai dari sana.
-    location: `${first.venue}, ${first.address}`,
+    location: [first.venue, first.address].filter(Boolean).join(", "),
   });
 }
 function tick() {

@@ -1119,7 +1119,7 @@ $$("[data-map]").forEach((a) => {
     dates: `${z(EVS[0].startsAt)}/${z(AKHIR.endsAt || AKHIR.startsAt)}`,
     details: `${EVS.map((ev) => `${ev.label} ${fmtTime(ev.startsAt, ev.timezone)} ${ev.zone} di ${ev.venue}.`).join(" ")} ${location.href.split("?")[0]}`,
     // Lokasi = tempat acara pertama (akad), karena entri kalender dimulai dari sana.
-    location: `${EVS[0].venue}, ${EVS[0].address}`,
+    location: [EVS[0].venue, EVS[0].address].filter(Boolean).join(", "),
   });
   $("#calBtn").href = `https://calendar.google.com/calendar/render?${q}`;
 }

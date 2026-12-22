@@ -201,6 +201,8 @@
     } else {
       g.address = null;
     }
+    // Tanpa rekening dan alamat, bagian hadiah hanya menyisakan judul kosong.
+    if (!g.accounts.length && !g.address) d.sections.gifts = false;
     return d;
   }
 
