@@ -145,6 +145,7 @@
       const z = ZONA[e.timezone];
       zonaUtama = zonaUtama || e.timezone;
       const mulai = bacaWaktu(e.startsAt), selesai = bacaWaktu(e.endsAt);
+      if (!selesai) delete e.endsAt; // "" dan null disamakan dengan tidak ada: skrip tema cukup memakai `endsAt ?? startsAt`
       const tgl = tanggal(e.startsAt);
       e.dateLong = tgl ? tgl.long : "";
       e.zone = z.short;

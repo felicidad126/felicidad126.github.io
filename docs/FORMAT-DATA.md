@@ -1,13 +1,13 @@
 # Format data undangan
 
-> **Status:** portal admin sudah berjalan di `https://invitation.helonoia.com/admin/` (repo [`mengundang-api`](https://github.com/felicidad126/mengundang-api)), tetapi baru mengelola acara, RSVP, dan ucapan. Fitur yang memakai dokumen ini, yaitu mengisi tema dengan data klien, pratinjau, dan menerbitkan undangan, belum ada di portal; rencananya di [`RENCANA-MENGUNDANG.md`](RENCANA-MENGUNDANG.md). Yang sudah jalan hanya sisi tema: format data, penanda `data-isi…`, [`alat/isi-undangan.js`](../alat/isi-undangan.js), dan uji tema. Kata "portal" di bawah berarti fitur isi data yang direncanakan itu.
+> **Status:** fitur yang memakai dokumen ini (isi data, foto, pratinjau, terbit) sudah dibuat di aplikasi Laravel `invitation-helonoia`, yang akan berjalan di `/kelola`, tetapi belum dipasang di server. Kata "portal" di bawah berarti aplikasi itu.
 
-Supaya portal admin kelak bisa membuat undangan klien dari tema mana pun, setiap tema membaca datanya dari satu format yang sama. Dokumen ini menjelaskan format itu, cara tema ditandai, dan cara mengujinya.
+Supaya portal bisa membuat undangan klien dari tema mana pun, setiap tema membaca datanya dari satu format yang sama. Dokumen ini menjelaskan format itu, cara tema ditandai, dan cara mengujinya.
 
 ## Cara kerjanya
 
 - **Demo di katalog** tidak berubah. Tema tetap berisi data contoh (Laras & Bima) langsung di HTML, jadi halaman demo tidak butuh langkah tambahan.
-- **Undangan klien** (rencana) dibuat portal dengan [`alat/isi-undangan.js`](../alat/isi-undangan.js). Portal mengambil `index.html` tema, mengganti setiap teks yang bertanda `data-isi…` dengan data klien, lalu menyimpan hasilnya sebagai halaman statis di `/<slug>/`. Halaman yang sama dipakai untuk pratinjau di editor.
+- **Undangan klien** dibuat portal dengan [`alat/isi-undangan.js`](../alat/isi-undangan.js). Portal mengambil `index.html` tema, mengganti setiap teks yang bertanda `data-isi…` dengan data klien, lalu menyimpan hasilnya sebagai halaman statis di `/<slug>/`. Halaman yang sama dipakai untuk pratinjau di editor.
 - Data juga disimpan utuh di blok `<script type="application/json" id="data-undangan">`. Skrip tema (hitung mundur, kalender, pesan RSVP) membacanya dari sana, sebagai `EVENT`.
 
 ```js
@@ -18,7 +18,7 @@ const html = IsiUndangan.isiHtml(htmlTema, dataKlien, {
 });
 ```
 
-Di Node, berikan parser lewat `opsi.parse` (misalnya `linkedom`). Bila ada data yang dirujuk tema tapi tidak ada, atau data yang tidak sah (tautan peta bukan `https://`, nama berkas atau titik fokus foto yang salah bentuk), fungsi ini melempar galat. Undangan tidak pernah terbit dengan isi setengah jadi.
+Di Node, berikan parser lewat `opsi.parse` (portal memakai `jsdom`). Bila ada data yang dirujuk tema tapi tidak ada, atau data yang tidak sah (tautan peta bukan `https://`, nama berkas atau titik fokus foto yang salah bentuk), fungsi ini melempar galat. Undangan tidak pernah terbit dengan isi setengah jadi.
 
 ## Data (versi 1)
 
@@ -90,6 +90,7 @@ Aturan:
 - **Orang tua tidak lengkap.** Penyambung "& Ibu …" dibungkus dua `data-isi-tampil` bersarang (`bride.father`, lalu `bride.mother`), jadi hanya tampil bila ayah dan ibu sama-sama ada. `childOfFather`, `parents`, dan `family` sudah menyesuaikan sendiri bila salah satunya kosong.
 - **Skrip tema membaca `EVENT`**, bukan teks di halaman, dan tidak boleh menulis data contoh secara langsung. Contoh yang sudah diganti di Biru Kabut: zona waktu di tautan kalender, tanggal di pesan RSVP, jalur foto HD di lightbox.
 - **Catatan "data contoh"** di catatan kaki dibungkus `<span data-isi-tampil="demo">`, supaya hilang di undangan klien.
+- **Isian yang boleh kosong** tidak boleh menghentikan skrip: jam selesai (`endsAt`), batas RSVP, alamat, tautan peta, kisah, hadiah, dan acara kedua. Pengisi menghapus `endsAt` yang kosong, jadi skrip cukup memakai `endsAt ?? startsAt`. Skrip yang berhenti di tengah membuat tamu terkunci di sampul.
 - Bagian yang bisa dimatikan dari portal (`sections.countdown`) harus aman bila elemennya tidak ada. Skrip tema perlu memeriksanya lebih dulu.
 
 ### Salam
@@ -114,7 +115,7 @@ Uji ini membuka tema di Chromium (Playwright) dan memeriksa lima hal:
 2. **Identik:** diisi data contoh, teks dan atribut halaman tidak berubah.
 3. **Bersih:** diisi data uji (Nadia & Raka, salam Kristiani, WIB, 2 momen kisah, 1 rekening), tidak tersisa satu pun data contoh di luar skrip, dan setiap `<source>` WebP menunjuk foto yang sama dengan `<img>`-nya.
 4. **Tampil:** hasilnya terbuka tanpa galat, nama dan tanggal baru terlihat, foto termuat, tautan kalender memakai data baru, contoh ucapan tidak memakai ungkapan islami, dan sesudah sampul dibuka ada tepat satu h1 berisi nama mempelai baru.
-5. **Batas:** galeri 0 sampai 6 foto tetap bisa diterbitkan dan terbuka tanpa galat, dan di lebar 390 dan 1280 setiap sel grid galeri terisi dan setiap petak ada di dalam kotak galeri; tanpa ibu atau tanpa ayah tidak menyisakan "&"; tautan peta `javascript:`, titik fokus berisi CSS lain, dan nama berkas berisi jalur ditolak.
+5. **Batas:** galeri 0 sampai 6 foto tetap bisa diterbitkan dan terbuka tanpa galat, dan di lebar 390 dan 1280 setiap sel grid galeri terisi dan setiap petak ada di dalam kotak galeri; tanpa ibu atau tanpa ayah tidak menyisakan "&"; tautan peta `javascript:`, titik fokus berisi CSS lain, dan nama berkas berisi jalur ditolak. Varian tanpa foto galeri sekaligus menguji undangan paling sederhana (satu acara, tanpa jam selesai, batas RSVP, kisah, dan hadiah). Tema yang galerinya sengaja renggang (Kelopak Mimpi) dilewati untuk sel kosong; susunannya diperiksa dengan mata lewat `--foto`.
 
 Hasil isian ditulis ke `uji-keluaran/` (diabaikan git), jadi bisa dibuka langsung di browser. Dengan `--foto`, tangkapan layar sampul, halaman, dan galeri 1–6 foto disimpan ke folder itu.
 
@@ -122,8 +123,7 @@ Hasil isian ditulis ke `uji-keluaran/` (diabaikan git), jadi bisa dibuka langsun
 
 | Tema | Format data v1 | Catatan |
 |---|---|---|
-| Biru Kabut | Siap | Tema percontohan. `sections.wishes` belum bisa dimatikan |
-| Lengkung Sage | Belum | Sudah dirender dari data (`DOC` + `EVENT`), tapi galeri, rekening, dan teks lain belum |
-| Parallax & Sway, Garis Editorial, Truntum Terakota, Edisi Monokrom, Amplop Linen, Riviera Kobalt, Kaca Patri, Kelopak Mimpi | Belum | Data contoh masih tertulis langsung di HTML (20–30 tempat per tema) |
+| Biru Kabut | Siap | Tema percontohan |
+| Lengkung Sage, Parallax & Sway, Garis Editorial, Truntum Terakota, Edisi Monokrom, Amplop Linen, Riviera Kobalt, Kaca Patri, Kelopak Mimpi | Siap | |
 
 Belum didukung di tema mana pun: lagu pilihan klien (`music`), dan mematikan buku ucapan (`sections.wishes`).

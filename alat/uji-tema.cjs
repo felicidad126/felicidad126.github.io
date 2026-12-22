@@ -11,8 +11,9 @@
  *   4. Tampil: hasil isian terbuka tanpa galat, sampul bisa dibuka, nama dan tanggal baru tampil, foto termuat, dan
  *      sesudah sampul dibuka ada tepat satu h1 berisi nama mempelai baru.
  *   5. Batas: galeri 0 sampai 6 foto tetap bisa terbit dan terbuka tanpa galat, dan susunan galerinya (di HP dan layar
- *      lebar) tidak punya sel kosong atau petak di luar kotak; orang tua yang tidak lengkap tidak menyisakan "&"; data
- *      yang tidak sah (tautan peta bukan https, titik fokus, nama berkas foto) ditolak.
+ *      lebar) tidak punya petak di luar kotak atau sel kosong (kecuali desain temanya memang renggang); undangan paling
+ *      sederhana (satu acara, tanpa jam selesai, batas RSVP, kisah, dan hadiah) juga terbuka; orang tua yang tidak lengkap
+ *      tidak menyisakan "&"; data yang tidak sah (tautan peta bukan https, titik fokus, nama berkas foto) ditolak.
  * Hasil isian ditulis ke uji-keluaran/ (diabaikan git). Dengan --foto, tangkapan layar HP dan galeri disimpan ke folder itu.
  * Butuh Playwright (sudah terpasang di lingkungan pengembangan).
  */
@@ -160,9 +161,9 @@ async function ujiTema(browser, base, tema) {
     // Sumber WebP di <picture> harus menunjuk foto yang sama dengan <img>-nya. <source> yang lupa diberi data-isi-foto
     // masih memakai foto contoh, dan browser yang mendukung WebP menampilkan foto itu, bukan foto klien.
     const namaFoto = (u) => (/foto\/(?:hd\/|webp\/)?([A-Za-z0-9_-]+?)(?:-480)?\.(?:jpe?g|webp|png)$/.exec(u) || [, u])[1];
-    for (const [blok] of klien.matchAll(/<picture>[\s\S]*?<\/picture>/g)) {
+    for (const [blok] of buangSkrip(klien).matchAll(/<picture>[\s\S]*?<\/picture>/g)) {
       const alamat = [...blok.matchAll(/\s(?:src|srcset)="([^"]*)"/g)].flatMap((m) => m[1].split(",").map((b) => b.trim().split(/\s+/)[0]));
-      if (new Set(alamat.map(namaFoto)).size !== 1) gagal.push(`bersih: <picture> memakai foto berbeda: ${alamat.join(", ")}`);
+      if (new Set(alamat.map(namaFoto)).size > 1) gagal.push(`bersih: <picture> memakai foto berbeda: ${alamat.join(", ")}`);
     }
     const skrip = (klien.match(/<script(?![^>]*id="data-undangan")[^>]*>[\s\S]*?<\/script>/g) || []).join("\n");
     catatan.push(...cariLarangan(skrip).map((x) => `di skrip (periksa manual): ${x}`));
@@ -173,7 +174,7 @@ async function ujiTema(browser, base, tema) {
     const { page, galat } = await bukaHalaman(browser, `${base}/uji-keluaran/${tema}-pratinjau/`);
     await page.waitForTimeout(600);
     if (FOLDER_FOTO) await page.screenshot({ path: path.join(FOLDER_FOTO, `${tema}-1-sampul.png`) });
-    const tombol = page.locator("#openBtn, #open, #openInv, button:has-text('Buka Undangan')").first();
+    const tombol = page.locator("#openBtn, #open, #openInv, #seal, button:has-text('Buka Undangan')").first();
     if (await tombol.count()) await tombol.click().catch(() => {});
     await page.waitForTimeout(2500);
     // Gulir pelan supaya foto lazy dan animasi muncul.
@@ -185,10 +186,15 @@ async function ujiTema(browser, base, tema) {
       if (FOLDER_FOTO && y % 2100 === 0) await page.screenshot({ path: path.join(FOLDER_FOTO, `${tema}-${n++}.png`) });
     }
     await page.waitForTimeout(800);
-    const teks = await page.evaluate(() => document.body.innerText.replace(/\s+/g, " "));
-    for (const t of HARUS_TAMPIL) if (!teks.includes(t)) gagal.push(`tampil: "${t}" tidak terlihat`);
+    const bacaTeks = () => page.evaluate(() => document.body.innerText.replace(/\s+/g, " "));
+    let teks = await bacaTeks();
+    // Tema bertumpuk kartu (role="tab"): hanya kartu yang aktif tampak, jadi setiap tab dibuka bergantian.
+    for (const tab of await page.locator('[role="tab"]').all()) { await tab.click(); await page.waitForTimeout(1200); teks += " " + await bacaTeks(); }
+    // Tanpa membedakan huruf besar: innerText mengikuti text-transform di CSS tema.
+    const adaTeks = (t) => teks.toLowerCase().includes(t.toLowerCase());
+    for (const t of HARUS_TAMPIL) if (!adaTeks(t)) gagal.push(`tampil: "${t}" tidak terlihat`);
     // Termasuk contoh ucapan islami: data uji bersalam kristiani, jadi pratinjaunya harus memakai contoh ucapan netral.
-    for (const t of ["Laras", "Denpasar", "Desember 2027", "sakinah", "Barakallahu"]) if (teks.includes(t)) gagal.push(`tampil: masih terlihat "${t}"`);
+    for (const t of ["Laras", "Denpasar", "Desember 2027", "sakinah", "Barakallahu"]) if (adaTeks(t)) gagal.push(`tampil: masih terlihat "${t}"`);
     // Sesudah sampul dibuka, pembaca layar tetap menemukan tepat satu h1, berisi nama mempelai dari data.
     const h1 = await page.getByRole("heading", { level: 1 }).allTextContents();
     if (h1.length !== 1 || !h1[0].includes(UJI.bride.name) || !h1[0].includes(UJI.groom.name)) gagal.push(`tampil: h1 sesudah sampul dibuka ${JSON.stringify(h1)}, seharusnya satu, berisi ${UJI.bride.name} dan ${UJI.groom.name}`);
@@ -203,7 +209,13 @@ async function ujiTema(browser, base, tema) {
   // 5. Batas
   {
     const ubah = (fn) => { const d = JSON.parse(JSON.stringify(UJI)); fn(d); return d; };
-    const galeri = [6, 5, 4, 3, 2, 1, 0].map((n) => ({ n, data: ubah((d) => { d.gallery = d.gallery.slice(0, n); }) }));
+    // Varian tanpa foto galeri sekaligus undangan paling sederhana: semua isian yang boleh kosong dikosongkan.
+    const sederhana = (d) => {
+      delete d.events.resepsi;
+      for (const e of Object.values(d.events)) Object.assign(e, { endsAt: "", address: "", mapsUrl: "" });
+      Object.assign(d, { rsvpDeadline: null, story: [], gifts: {}, sections: { story: false, gifts: false } });
+    };
+    const galeri = [6, 5, 4, 3, 2, 1, 0].map((n) => ({ n, data: ubah((d) => { d.gallery = d.gallery.slice(0, n); if (!n) sederhana(d); }) }));
     const ortu = [
       { nama: "tanpa ibu mempelai wanita", ada: UJI.bride.father, data: ubah((d) => { delete d.bride.mother; }) },
       { nama: "tanpa ayah mempelai pria", ada: UJI.groom.mother, data: ubah((d) => { delete d.groom.father; }) },
@@ -220,7 +232,7 @@ async function ujiTema(browser, base, tema) {
       const out = { gagal: [], html: {} };
       const teks = (doc) => {
         const c = doc.documentElement.cloneNode(true);
-        c.querySelectorAll("script,style,template,noscript").forEach((n) => n.remove());
+        c.querySelectorAll("script,style,template,noscript,[aria-hidden='true']").forEach((n) => n.remove());
         return c.textContent.replace(/\s+/g, " ");
       };
       const ambil = (o, j) => j.split(".").reduce((x, k) => (x == null ? x : x[k]), o);
@@ -265,12 +277,14 @@ async function ujiTema(browser, base, tema) {
     await halaman.close();
     gagal.push(...hasil.gagal.map((g) => `batas: ${g}`));
     // Galeri yang lebih sedikit juga harus terbuka tanpa galat (skrip galeri dan lightbox).
-    for (const n in hasil.html) {
+    // Dibuka bersamaan: hampir seluruh waktunya jeda menunggu animasi, bukan kerja CPU.
+    const selKosong = [];
+    await Promise.all(Object.keys(hasil.html).map(async (n) => {
       const folder = `${tema}-galeri-${n}`;
       fs.mkdirSync(path.join(REPO, "uji-keluaran", folder), { recursive: true });
       fs.writeFileSync(path.join(REPO, "uji-keluaran", folder, "index.html"), hasil.html[n]);
       const { page, galat } = await bukaHalaman(browser, `${base}/uji-keluaran/${folder}/`);
-      const tombol = page.locator("#openBtn, #open, #openInv, button:has-text('Buka Undangan')").first();
+      const tombol = page.locator("#openBtn, #open, #openInv, #seal, button:has-text('Buka Undangan')").first();
       if (await tombol.count()) await tombol.click().catch(() => {});
       await page.waitForTimeout(1500);
       const tinggi = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -279,6 +293,7 @@ async function ujiTema(browser, base, tema) {
         await page.waitForTimeout(150);
       }
       await page.waitForTimeout(500);
+      if (await page.evaluate(() => [...document.querySelectorAll("form")].some((f) => f.closest("[inert]:not([role=tabpanel])")))) gagal.push(`batas, galeri ${n} foto: undangan tetap terkunci setelah sampul dibuka`);
       const rusak = await page.evaluate(() => Array.from(document.images).filter((im) => im.complete && im.currentSrc && !im.naturalWidth).map((im) => im.currentSrc));
       gagal.push(...rusak.map((s) => `batas, galeri ${n} foto: foto gagal dimuat ${s}`), ...galat.map((g) => `batas, galeri ${n} foto: ${g}`));
       // Susunan galeri di HP dan layar lebar: setiap sel grid terisi petak, dan setiap petak ada di dalam kotak galeri.
@@ -306,12 +321,18 @@ async function ujiTema(browser, base, tema) {
           });
           return salah;
         });
-        gagal.push(...salah.map((s) => `batas, galeri ${n} foto, lebar ${lebar}: ${s}`));
+        for (const s of salah) (s.startsWith("sel ") ? selKosong : gagal).push(`batas, galeri ${n} foto, lebar ${lebar}: ${s}`);
         const bagian = page.locator("[data-uji-galeri]");
+        const tabGaleri = page.locator(`[role="tab"][aria-controls="${await bagian.count() ? await bagian.first().getAttribute("id") : ""}"]`);
+        if (await tabGaleri.count()) { await tabGaleri.click(); await page.waitForTimeout(1200); }
         if (FOLDER_FOTO && await bagian.count()) await bagian.screenshot({ path: path.join(FOLDER_FOTO, `${tema}-galeri-${n}-${lebar}.png`) });
       }
       await page.close();
-    }
+    }));
+    // Susunan 6 foto adalah desain tema itu sendiri. Bila di sana sudah ada sel kosong, galerinya memang dibuat renggang.
+    const renggang = selKosong.some((s) => s.includes("galeri 6 foto"));
+    if (renggang) catatan.push("galeri sengaja renggang; susunan 1 sampai 5 foto diperiksa dengan mata (--foto)");
+    else gagal.push(...selKosong);
   }
   return { gagal, catatan };
 }

@@ -119,6 +119,7 @@ Demo tema di katalog menyimpan RSVP dan ucapan di HP tamu saja (keterangan "Prev
 - Undangan klien menandai dirinya dengan satu tag di `<head>`: `<meta name="acara" content="<slug>">`. Slug dibuat admin di [portal admin](https://invitation.helonoia.com/admin/) (Buat acara, lalu Salin tag) atau dengan perintah CLI `acara:buat` (lihat `docs/operasi.md` di repo API). Keduanya memberikan tag ini.
 - Tanpa tag itu, tema bekerja persis seperti sebelumnya dan tidak memanggil server sama sekali. Jangan pernah menambahkan tag acara ke folder tema demo.
 - Semua tema memuat [`acara.js`](acara.js) di `<head>`. Skrip itu menyediakan `window.Acara` (kirim RSVP, muat dan kirim ucapan), mengganti keterangan "Preview" dengan keterangan ke mana data dikirim (atribut `data-catatan`), dan menambahkan kolom jebakan anti-bot yang tidak terlihat ke setiap form.
+- Tautan per tamu membawa `?u=<kode>`. `acara.js` mengirimnya sebagai `kode_tamu`, supaya jawaban tercatat atas nama yang diundang. `mengundang-api` mengabaikannya.
 - Satu HP satu jawaban RSVP per acara: kirim ulang dari HP yang sama memperbarui jawaban sebelumnya. Data yang diingat di HP diberi awalan slug, jadi tamu yang diundang ke dua pernikahan tidak melihat jawaban undangan lain.
 - RSVP (termasuk nomor WhatsApp) hanya bisa dibaca admin Helonoia, lewat portal admin atau perintah CLI. Portal untuk mempelai belum ada. Ucapan tampil untuk semua tamu undangan itu. Di Garis Editorial, doa di kartu balasan juga dikirim sebagai ucapan karena tema ini menampilkannya di bagian "Doa & ucapan".
 - Konfirmasi kehadiran ditutup mulai tengah malam sesudah hari acara terakhir, menurut zona waktu acara. Tema menghitungnya dari data acaranya sendiri, lalu menonaktifkan isian dan menampilkan keterangan bahwa konfirmasi sudah ditutup. Server menolak RSVP sesudah batas RSVP acara (tanpa batas: sesudah hari acara) dengan galat `rsvp_ditutup`, dan tema yang menerima galat itu langsung menutup form-nya. Form ucapan tetap terbuka. Demo tidak pernah ditutup.
@@ -127,12 +128,12 @@ Demo tema di katalog menyimpan RSVP dan ucapan di HP tamu saja (keterangan "Prev
 - Server menghapus RSVP dan ucapan 90 hari setelah tanggal acara.
 - Mengubah alur RSVP atau ucapan di sebuah tema: pertahankan kedua jalur (dengan dan tanpa `ACARA.aktif`), dan uji keduanya.
 
-### Format data untuk portal admin (fitur isi data belum dibuat)
-> **Status:** portal admin sudah berjalan di [`/admin/`](https://invitation.helonoia.com/admin/) (kodenya di repo [`mengundang-api`](https://github.com/felicidad126/mengundang-api)), tetapi baru untuk membuat dan menghapus acara, melihat dan mengunduh RSVP, serta menyembunyikan ucapan. Mengisi tema dengan data klien, unggah foto, pratinjau, dan menerbitkan undangan belum ada di portal. Yang sudah ada untuk fitur itu hanya sisi tema di repo ini: format data, penanda `data-isi…`, pengisi data, dan uji tema. Sampai fitur itu jadi, data undangan klien diisi secara manual.
+### Format data untuk portal
+> **Status:** isi data, foto, pratinjau, dan terbit sudah dibuat di aplikasi Laravel `invitation-helonoia` (nantinya di `/kelola`), tetapi belum dipasang di server. Portal yang sekarang berjalan di [`/admin/`](https://invitation.helonoia.com/admin/) baru mengelola acara, RSVP, dan ucapan.
 
-Rencananya portal admin membuat undangan klien dengan mengisi tema memakai data klien. Supaya bisa, tema membaca datanya dari blok `<script type="application/json" id="data-undangan">` dan menandai setiap teks data dengan atribut `data-isi…`. Format, aturan menandai tema, dan cara mengujinya ada di [`docs/FORMAT-DATA.md`](docs/FORMAT-DATA.md).
+Portal membuat undangan klien dengan mengisi tema memakai data klien. Supaya bisa, tema membaca datanya dari blok `<script type="application/json" id="data-undangan">` dan menandai setiap teks data dengan atribut `data-isi…`. Format, aturan menandai tema, dan cara mengujinya ada di [`docs/FORMAT-DATA.md`](docs/FORMAT-DATA.md).
 
-- Sejauh ini baru Biru Kabut yang sudah ditandai. Tema lain masih menulis data contoh langsung di HTML.
+- Kesepuluh tema sudah ditandai. Undangan yang sudah terbit tidak ikut berubah saat tema diperbaiki, sampai diterbitkan ulang dari portal.
 - Mengubah teks data contoh di tema yang sudah ditandai: ubah juga [`alat/contoh-data.json`](alat/contoh-data.json) dan blok `data-undangan`-nya, lalu jalankan `node alat/uji-tema.cjs <tema>`.
 
 ### Hosting
