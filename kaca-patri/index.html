@@ -518,7 +518,7 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 .gift{background:var(--ivory);padding:26px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 0 0 1px rgba(90,58,34,.25),0 20px 34px -28px rgba(58,36,20,.6);border-top:5px solid var(--c,var(--green));border-radius:2px}
 .gift:nth-child(2){--c:var(--teal)}.gift:nth-child(3){--c:var(--berry)}
 .gift .val{font:400 var(--fs-serif-m)/1.3 var(--f-d);letter-spacing:.04em;font-variant-numeric:lining-nums}
-.gift .val.addr{font-size:var(--fs-serif-s);letter-spacing:0}
+.gift .val.addr{text-wrap:balance;font-size:var(--fs-serif-s);letter-spacing:0}
 .gift .nm{color:var(--ink-2);margin-bottom:10px}
 @media (min-width:760px){.gifts{display:flex;justify-content:center}.gift{flex:0 1 calc((100% - 32px) / 3)}}
 
@@ -836,8 +836,8 @@ html.lb-open{overflow:hidden}
 
 <footer class="foot">
   <p class="foot-mark" data-isi="couple">Laras &amp; Bima <span class="nw" data-isi="· {date.dotsSpaced}">· 12 · 12 · 2027</span></p>
-  <p>Tema <b>Kaca Patri</b> · cahaya pagi melalui kaca berwarna jendela orsi.<span data-isi-tampil="demo"> Nama, tanggal, alamat, dan rekening adalah data contoh; foto contoh dibuat dengan AI.</span></p>
-  <p>Font Playfair Display &amp; Spectral, SIL Open Font License 1.1.</p>
+  <p data-isi-tampil="demo">Tema <b>Kaca Patri</b> · cahaya pagi melalui kaca berwarna jendela orsi. Nama, tanggal, alamat, dan rekening adalah data contoh; foto contoh dibuat dengan AI.</p>
+  <p data-isi-tampil="demo">Font Playfair Display &amp; Spectral, SIL Open Font License 1.1.</p>
 </footer>
 
 <button class="music" id="music" type="button" aria-label="Putar musik" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="slash" d="M4 4l16 16"/></svg></button>

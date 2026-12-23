@@ -322,7 +322,7 @@ main:focus{outline:none}
 .envelope.open .cards{grid-template-rows:1fr}
 .cardlist{display:flex;flex-direction:column;gap:12px;padding:0 14px 70px;translate:0 60px;transition:translate .9s var(--ease) .35s}
 .envelope.open .cardlist{translate:0 0}
-.acct{background:var(--deep);color:var(--mist);padding:22px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 12px}
+.acct{background:var(--deep);color:var(--mist);padding:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px 12px}
 .acct:nth-child(2){background:var(--navy-3)}
 .acct .bn{grid-column:1/-1;font:italic 500 var(--fs-label)/1.2 var(--serif);color:var(--gold)}
 .acct .no{font:500 clamp(var(--fs-lede),6.4vw,var(--fs-sub))/1.15 var(--serif);letter-spacing:.03em;white-space:nowrap;font-variant-numeric:tabular-nums;color:#fff}
@@ -659,7 +659,7 @@ main:focus{outline:none}
         <p class="salam" data-isi-salam="penutup">Wassalamu'alaikum Wr. Wb.</p>
         <p class="sign script" data-isi="couple">Laras &amp; Bima</p>
       </article>
-      <p class="imprint">Garis Editorial · Midnight Indigo.<span data-isi-tampil="demo"> Nama, alamat, dan rekening adalah data contoh; foto dibuat dengan AI.</span></p>
+      <p class="imprint" data-isi-tampil="demo">Garis Editorial · Midnight Indigo. Nama, alamat, dan rekening adalah data contoh; foto dibuat dengan AI.</p>
     </section>
   </main>
 </div>
@@ -980,7 +980,7 @@ function fitLine(el, ratio = 0.6) {
 }
 // Nama mempelai yang tetap tidak muat di kolomnya: foto dan nama ditumpuk supaya kata tidak terpotong.
 function fitNames() {
-  $$(".polaroid .cap").forEach((el) => fitLine(el));
+  $$(".polaroid .cap, .acct .no").forEach((el) => fitLine(el));
   for (const el of $$(".who .name")) {
     const person = el.closest(".person");
     person.classList.remove("long");

@@ -14,6 +14,8 @@
  *      lebar) tidak punya petak di luar kotak atau sel kosong (kecuali desain temanya memang renggang); undangan paling
  *      sederhana (satu acara, tanpa jam selesai, batas RSVP, kisah, dan hadiah) juga terbuka; orang tua yang tidak lengkap
  *      tidak menyisakan "&"; data yang tidak sah (tautan peta bukan https, titik fokus, nama berkas foto) ditolak.
+ *   6. Muat: di HP selebar 360 px, nama mempelai yang panjang dan nomor rekening 18 angka tampil utuh dalam satu baris,
+ *      halamannya tidak melebar, dan tombol sampul ada di dalam layar.
  * Hasil isian ditulis ke uji-keluaran/ (diabaikan git). Dengan --foto, tangkapan layar HP dan galeri disimpan ke folder itu.
  * Butuh Playwright (sudah terpasang di lingkungan pengembangan).
  */
@@ -195,6 +197,9 @@ async function ujiTema(browser, base, tema) {
     for (const t of HARUS_TAMPIL) if (!adaTeks(t)) gagal.push(`tampil: "${t}" tidak terlihat`);
     // Termasuk contoh ucapan islami: data uji bersalam kristiani, jadi pratinjaunya harus memakai contoh ucapan netral.
     for (const t of ["Laras", "Denpasar", "Desember 2027", "sakinah", "Barakallahu"]) if (adaTeks(t)) gagal.push(`tampil: masih terlihat "${t}"`);
+    // Catatan nama tema dan font hanya untuk demo.
+    const namaTema = /<title[^>]*>[^<]*· ([^<]+)</.exec(asli)[1].replace(/&amp;/g, "&");
+    for (const t of [namaTema, "Open Font License"]) if (adaTeks(t) || (await page.title()).includes(t)) gagal.push(`tampil: catatan tema "${t}" ikut ke undangan klien`);
     // Sesudah sampul dibuka, pembaca layar tetap menemukan tepat satu h1, berisi nama mempelai dari data.
     const h1 = await page.getByRole("heading", { level: 1 }).allTextContents();
     if (h1.length !== 1 || !h1[0].includes(UJI.bride.name) || !h1[0].includes(UJI.groom.name)) gagal.push(`tampil: h1 sesudah sampul dibuka ${JSON.stringify(h1)}, seharusnya satu, berisi ${UJI.bride.name} dan ${UJI.groom.name}`);
@@ -333,6 +338,41 @@ async function ujiTema(browser, base, tema) {
     const renggang = selKosong.some((s) => s.includes("galeri 6 foto"));
     if (renggang) catatan.push("galeri sengaja renggang; susunan 1 sampai 5 foto diperiksa dengan mata (--foto)");
     else gagal.push(...selKosong);
+  }
+
+  // 6. Muat
+  {
+    const data = JSON.parse(JSON.stringify(UJI)), nomor = "821394712847198749";
+    data.bride.name = "Kristiana"; data.groom.name = "Alexander"; data.gifts.accounts[0].number = nomor;
+    const page = await browser.newPage({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+    await page.goto(`${base}/alat/`);
+    await page.addScriptTag({ path: LIB });
+    const html = await page.evaluate(({ html, data, folderTema }) => IsiUndangan.isiHtml(html, data, { folderTema }), { html: asli, data, folderTema: `/${tema}/` });
+    fs.mkdirSync(path.join(REPO, "uji-keluaran", `${tema}-panjang`), { recursive: true });
+    fs.writeFileSync(path.join(REPO, "uji-keluaran", `${tema}-panjang`, "index.html"), html);
+    await page.goto(`${base}/uji-keluaran/${tema}-panjang/`, { waitUntil: "load" });
+    await page.waitForTimeout(1200);
+    const periksa = () => page.evaluate((nomor) => {
+      const salah = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      if (innerWidth > 360) salah.push(`halaman melebar menjadi ${innerWidth} px`);
+      while (w.nextNode()) {
+        const n = w.currentNode, t = n.nodeValue.trim(), angka = t.replace(/\s/g, "") === nomor;
+        if (!(angka || t === "Kristiana" || t === "Alexander") || n.parentElement.closest("script,.sr") || !n.parentElement.checkVisibility({ visibilityProperty: true })) continue;
+        const r = document.createRange(); r.selectNodeContents(n);
+        const k = [...r.getClientRects()].filter((x) => x.width > 1);
+        if (k.some((x) => x.left < 0 || x.right > 360)) salah.push(`"${t}" keluar layar (${Math.round(k[0].left)} sampai ${Math.round(k[0].right)})`);
+        if (angka && k.length > 1) salah.push(`nomor rekening patah menjadi ${k.length} baris`);
+      }
+      return salah;
+    }, nomor);
+    const tombol = page.locator("#openBtn, #open, #openInv, #seal, button:has-text('Buka Undangan')").first();
+    const salah = await periksa(), kotak = await tombol.boundingBox();
+    if (kotak && kotak.y + kotak.height > 740) salah.push("tombol sampul di luar layar");
+    await tombol.click({ timeout: 5000 }).catch(() => salah.push("tombol sampul tidak bisa diketuk"));
+    await page.waitForTimeout(2500);
+    salah.push(...await periksa());
+    gagal.push(...new Set(salah.map((s) => `muat: ${s}`)));
+    await page.close();
   }
   return { gagal, catatan };
 }
