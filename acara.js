@@ -31,6 +31,8 @@
   const tag = document.querySelector('meta[name="acara"]');
   const slug = tag && POLA_SLUG.test(tag.content) ? tag.content : null;
   const dasar = slug ? `/api/acara/${slug}` : null;
+  // Kode dari tautan per tamu (?u=…), supaya jawaban tercatat atas nama yang diundang. Boleh tidak ada.
+  const kodeTamu = new URLSearchParams(location.search).get("u") || undefined;
   const HALAMAN = 50;
 
   const CATATAN = {
@@ -137,7 +139,7 @@
     },
 
     async kirimRsvp({ nama, kehadiran, jumlah, telepon, pesan }, form) {
-      const isi = { perangkat_id: perangkatId(), nama, kehadiran, situs: jebakan(form) };
+      const isi = { perangkat_id: perangkatId(), nama, kehadiran, kode_tamu: kodeTamu, situs: jebakan(form) };
       if (kehadiran !== "tidak" && Number.isInteger(+jumlah) && +jumlah > 0) isi.jumlah = +jumlah;
       if (telepon) isi.telepon = telepon;
       if (pesan) isi.pesan = pesan;
@@ -174,7 +176,7 @@
     },
 
     async kirimUcapan({ nama, pesan }, form) {
-      const data = await minta("POST", "/ucapan", { nama, pesan, situs: jebakan(form) });
+      const data = await minta("POST", "/ucapan", { nama, pesan, kode_tamu: kodeTamu, situs: jebakan(form) });
       harus(data.ucapan && typeof data.ucapan === "object");
       const u = keUcapan(data.ucapan);
       this._terkirim.push(u);

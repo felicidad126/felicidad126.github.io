@@ -640,7 +640,7 @@ html.lb-open{overflow:hidden}
       <span class="sprig" data-sprig="small" aria-hidden="true"></span>
       <p class="kick">Konfirmasi Kehadiran</p>
       <h2 class="h2" id="h-rsvp">Akankah Anda Hadir?</h2>
-      <p class="txt">Mohon kabari kami paling lambat <b data-isi="rsvpDeadlineLong">5 Desember 2027</b>.</p>
+      <p class="txt">Mohon kabari kami<span data-isi-tampil="rsvpDeadlineLong"> paling lambat <b data-isi="rsvpDeadlineLong">5 Desember 2027</b></span>.</p>
       <p class="note closed-note" id="rsvpClosed" role="status" tabindex="-1" hidden>Konfirmasi kehadiran sudah ditutup. Terima kasih atas doa dan perhatian Anda.</p>
       <form class="form" id="rsvpForm" novalidate>
         <div class="f"><label for="rName">Nama</label><input id="rName" name="name" maxlength="80" autocomplete="name" placeholder="Nama Anda" required></div>
@@ -978,7 +978,8 @@ if (!SOFT && !SDA) {
 
 /* ---------- Hitung mundur: angka berganti dengan cross-fade lembut ---------- */
 const evs = Object.values(EVENT.events).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
-const start = new Date(evs[0].startsAt).getTime(), end = new Date(evs[evs.length - 1].endsAt).getTime();
+const last = evs[evs.length - 1], endAt = last.endsAt ?? last.startsAt; // jam selesai boleh kosong
+const start = new Date(evs[0].startsAt).getTime(), end = new Date(endAt).getTime();
 // Hitung mundur bisa dimatikan dari portal (sections.countdown); elemennya lalu tidak ada di halaman.
 const count = $("#count"), cells = count ? Object.fromEntries($$("[data-u]", count).map((b) => [b.dataset.u, b])) : {};
 function swap(el, text) {
@@ -1016,10 +1017,10 @@ function tick() {
   const q = new URLSearchParams({
     action: "TEMPLATE",
     text: `Pernikahan ${EVENT.bride.name} & ${EVENT.groom.name}`,
-    dates: `${z(evs[0].startsAt)}/${z(evs[evs.length - 1].endsAt)}`,
+    dates: `${z(evs[0].startsAt)}/${z(endAt)}`,
     details: `${evs.map((ev) => `${ev.label} ${fmt(ev)} ${ev.zone} di ${ev.venue}.`).join(" ")} ${location.href.split("?")[0]}`,
     // Lokasi = tempat acara pertama, karena entri kalender dimulai dari sana.
-    location: `${evs[0].venue}, ${evs[0].address}`,
+    location: [evs[0].venue, evs[0].address].filter(Boolean).join(", "),
   });
   $("#calBtn").href = `https://calendar.google.com/calendar/render?${q}`;
 })();

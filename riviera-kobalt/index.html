@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1d4aa0">
-<title>Laras &amp; Bima · Riviera Kobalt</title>
-<meta name="description" content="Undangan pernikahan Laras &amp; Bima, Minggu 12 Desember 2027, Denpasar, Bali.">
+<title data-isi="{couple} · Riviera Kobalt">Laras &amp; Bima · Riviera Kobalt</title>
+<meta name="description" content="Undangan pernikahan Laras &amp; Bima, Minggu 12 Desember 2027, Denpasar, Bali." data-isi-attr='{"content": "Undangan pernikahan {couple}, {date.dayName} {date.short}, {city}."}'>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Undangan Pernikahan Laras &amp; Bima">
-<meta property="og:description" content="Minggu, 12 Desember 2027 · Denpasar, Bali">
-<meta property="og:image" content="https://invitation.helonoia.com/foto/cover.jpg">
+<meta property="og:title" content="Undangan Pernikahan Laras &amp; Bima" data-isi-attr='{"content": "Undangan Pernikahan {couple}"}'>
+<meta property="og:description" content="Minggu, 12 Desember 2027 · Denpasar, Bali" data-isi-attr='{"content": "{date.long} · {city}"}'>
+<meta property="og:image" content="https://invitation.helonoia.com/foto/cover.jpg" data-isi-foto="cover">
 <!-- Riviera Kobalt: pernikahan ala beach club Riviera Italia di Bali. Kobalt, putih, kuning lemon, dan hijau daun; ubin majolika,
      ranting lemon, dan kanopi bergaris dilukis sebagai SVG. Data mempelai, alamat, dan rekening adalah data contoh. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -374,6 +374,11 @@ html.motion .menu.rv{transform:perspective(1400px) rotateX(-32deg) translateY(40
 .gi img{width:100%;height:100%;object-fit:cover;border-radius:3px;box-shadow:0 0 0 3px var(--white)}
 .gi:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 26px 34px -20px rgba(22,40,90,.65)}
 html.motion .grid .rv{transform:translateY(30px) scale(.94)}
+/* Galeri klien bisa kurang dari 6 foto (petak yang tidak dipakai dihapus saat diisi): petak dilebarkan menurut jumlah
+   fotonya supaya tidak ada sel kosong. Susunan layar lebar ada di blok DESKTOP. */
+.grid li:first-child:nth-last-child(4) ~ :last-child{grid-column:span 2}
+.grid li:first-child:nth-last-child(2) ~ li{grid-row:span 2}
+.grid li:only-child{grid-area:span 2/span 2}
 .g-note{text-align:center;margin-top:22px;font-size:13px;color:var(--ink-2)}
 
 /* =========================================================== RESERVASI (RSVP) */
@@ -522,8 +527,13 @@ html.lb-open{overflow:hidden}
   .ac-intro,.rs-intro{justify-items:start;text-align:left}
   .ac-intro .hd,.rs-intro .hd{text-align:left;justify-items:start}
   .grid{grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(180px,17vw,240px)}
+  .grid li:first-child:nth-last-child(5) ~ :is(:nth-child(3),:nth-child(4)),.grid li:first-child:nth-last-child(4) ~ :nth-child(2){grid-column:span 2}
+  .grid li:first-child:nth-last-child(4) ~ :nth-child(3),.grid li:first-child:nth-last-child(3) ~ :nth-child(3){grid-row:span 2}
+  .grid li:first-child:nth-last-child(3) ~ :nth-child(2),.grid li:nth-last-child(2):first-child,.grid li:first-child:nth-last-child(2) ~ li{grid-area:span 2/span 2}
+  .grid:has(> :only-child){grid-template-columns:1fr 1fr;max-width:50%;margin:0 auto}
   .wish-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
-  .gifts{grid-template-columns:repeat(3,1fr)}
+  .gifts{display:flex;justify-content:center}
+  .gift{flex:0 1 calc((100% - 36px) / 3)}
   .date h2{grid-auto-flow:column;align-items:center;column-gap:clamp(18px,3vw,40px)}
   .d-day{justify-self:end}
   .d-my{justify-self:start;text-align:left;max-width:5.4em}
@@ -538,11 +548,11 @@ html.lb-open{overflow:hidden}
     <div class="g-text">
       <div class="g-orn" data-lemon="divider" aria-hidden="true"></div>
       <p class="kick">Undangan Pernikahan</p>
-      <h1 class="g-names">Laras <span class="amp">&amp;</span> Bima</h1>
-      <p class="g-date"><span>Minggu, 12 Desember 2027</span><span class="sep"> · </span><span class="city">Denpasar, Bali</span></p>
+      <h1 class="g-names"><span data-isi="bride.name">Laras</span> <span class="amp">&amp;</span> <span data-isi="groom.name">Bima</span></h1>
+      <p class="g-date"><span data-isi="date.long">Minggu, 12 Desember 2027</span><span class="sep"> · </span><span class="city" data-isi="city">Denpasar, Bali</span></p>
     </div>
     <figure class="g-photo">
-      <div class="frame"><picture><source type="image/webp" srcset="../foto/webp/cover-480.webp 480w, ../foto/webp/cover.webp 800w" sizes="(min-width: 880px) 40vw, (max-width: 440px) calc(100vw - 72px), 360px"><img src="../foto/cover.jpg" alt="Laras dan Bima berjalan bergandengan tangan di jalan setapak" fetchpriority="high"></picture></div>
+      <div class="frame"><picture><source type="image/webp" data-isi-foto="cover" srcset="../foto/webp/cover-480.webp 480w, ../foto/webp/cover.webp 800w" sizes="(min-width: 880px) 40vw, (max-width: 440px) calc(100vw - 72px), 360px"><img data-isi-foto="cover" src="../foto/cover.jpg" alt="Laras dan Bima berjalan bergandengan tangan di jalan setapak" fetchpriority="high"></picture></div>
       <div class="lemon a" data-lemon="corner" aria-hidden="true"></div>
       <div class="lemon b" data-lemon="corner" aria-hidden="true"></div>
     </figure>
@@ -558,12 +568,12 @@ html.lb-open{overflow:hidden}
 
 <main id="main" tabindex="-1">
   <!-- Judul halaman untuk pembaca layar; <h1> di sampul ikut hilang begitu sampul dibuka. -->
-  <h1 class="sr">Undangan pernikahan Laras &amp; Bima</h1>
+  <h1 class="sr" data-isi="Undangan pernikahan {couple}">Undangan pernikahan Laras &amp; Bima</h1>
   <section class="sec salam" aria-labelledby="h-salam">
     <div class="wrap">
       <div class="medal tiles" data-tiles="1" aria-hidden="true"></div>
-      <h2 id="h-salam" class="rv">Assalamu'alaikum<small>Warahmatullahi Wabarakatuh</small></h2>
-      <p class="rv" style="--d:.15">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir di hari pernikahan kami, di bawah langit Bali yang cerah.</p>
+      <h2 id="h-salam" class="rv" data-isi-salam="judul">Assalamu'alaikum<small data-isi-salam="sub">Warahmatullahi Wabarakatuh</small></h2>
+      <p class="rv" style="--d:.15" data-isi-salam="pembuka">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir di hari pernikahan kami<span data-isi-tampil="demo">, di bawah langit Bali yang cerah</span>.</p>
       <div class="lemon" data-lemon="divider" aria-hidden="true"></div>
     </div>
   </section>
@@ -573,51 +583,51 @@ html.lb-open{overflow:hidden}
       <header class="hd"><p class="kick rv">Mempelai</p><h2 id="h-couple" class="rv" style="--d:.1">Kami yang <em>Berbahagia</em></h2></header>
       <div class="pair">
         <article class="person">
-          <div class="plate" data-io><div class="plate-base"></div><picture><source type="image/webp" srcset="../foto/webp/mempelai-wanita-480.webp 480w, ../foto/webp/mempelai-wanita.webp 640w" sizes="(max-width: 440px) 50vw, 234px"><img src="../foto/mempelai-wanita.jpg" alt="Larasati Pramesti memegang buket bunga putih" loading="lazy"></picture><svg class="rim" viewBox="-160 -160 320 320" data-rim="3" aria-hidden="true"></svg><div class="gloss"></div></div>
+          <div class="plate" data-io><div class="plate-base"></div><picture><source type="image/webp" data-isi-foto="bride.photo" srcset="../foto/webp/mempelai-wanita-480.webp 480w, ../foto/webp/mempelai-wanita.webp 640w" sizes="(max-width: 440px) 50vw, 234px"><img data-isi-foto="bride.photo" src="../foto/mempelai-wanita.jpg" alt="Larasati Pramesti memegang buket bunga putih" loading="lazy"></picture><svg class="rim" viewBox="-160 -160 320 320" data-rim="3" aria-hidden="true"></svg><div class="gloss"></div></div>
           <p class="role rv">Mempelai Wanita</p>
-          <p class="nick rv" style="--d:.08" aria-hidden="true">Laras</p>
-          <h3 class="rv" style="--d:.14">Larasati Pramesti</h3>
-          <p class="par rv" style="--d:.2">Putri dari Bapak Wiryo Hadi &amp; Ibu Sekar Arum</p>
+          <p class="nick rv" style="--d:.08" aria-hidden="true" data-isi="bride.name">Laras</p>
+          <h3 class="rv" style="--d:.14" data-isi="bride.fullName">Larasati Pramesti</h3>
+          <p class="par rv" style="--d:.2" data-isi="bride.parents">Putri dari Bapak Wiryo Hadi &amp; Ibu Sekar Arum</p>
           <!-- handle Instagram contoh: teks biasa, bukan link (akun sungguhan diisi saat dipakai klien) -->
-          <p class="ig rv" style="--d:.26"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg><span><span class="sr">Instagram </span>@laras.contoh</span></p>
+          <p class="ig rv" data-isi-tampil="bride.instagram" style="--d:.26"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg><span data-isi="bride.instagramHandle"><span class="sr">Instagram </span>@laras.contoh</span></p>
         </article>
         <p class="amp-big rv" aria-hidden="true">&amp;</p>
         <article class="person">
-          <div class="plate" data-io><div class="plate-base"></div><picture><source type="image/webp" srcset="../foto/webp/mempelai-pria-480.webp 480w, ../foto/webp/mempelai-pria.webp 640w" sizes="(max-width: 440px) 50vw, 234px"><img src="../foto/mempelai-pria.jpg" alt="Bima Arya Nugraha berdiri di jalan setapak berpohon" loading="lazy"></picture><svg class="rim" viewBox="-160 -160 320 320" data-rim="8" aria-hidden="true"></svg><div class="gloss"></div></div>
+          <div class="plate" data-io><div class="plate-base"></div><picture><source type="image/webp" data-isi-foto="groom.photo" srcset="../foto/webp/mempelai-pria-480.webp 480w, ../foto/webp/mempelai-pria.webp 640w" sizes="(max-width: 440px) 50vw, 234px"><img data-isi-foto="groom.photo" src="../foto/mempelai-pria.jpg" alt="Bima Arya Nugraha berdiri di jalan setapak berpohon" loading="lazy"></picture><svg class="rim" viewBox="-160 -160 320 320" data-rim="8" aria-hidden="true"></svg><div class="gloss"></div></div>
           <p class="role rv">Mempelai Pria</p>
-          <p class="nick rv" style="--d:.08" aria-hidden="true">Bima</p>
-          <h3 class="rv" style="--d:.14">Bima Arya Nugraha</h3>
-          <p class="par rv" style="--d:.2">Putra dari Bapak Arif Hidayat &amp; Ibu Siti Aminah</p>
-          <p class="ig rv" style="--d:.26"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg><span><span class="sr">Instagram </span>@bima.contoh</span></p>
+          <p class="nick rv" style="--d:.08" aria-hidden="true" data-isi="groom.name">Bima</p>
+          <h3 class="rv" style="--d:.14" data-isi="groom.fullName">Bima Arya Nugraha</h3>
+          <p class="par rv" style="--d:.2" data-isi="groom.parents">Putra dari Bapak Arif Hidayat &amp; Ibu Siti Aminah</p>
+          <p class="ig rv" data-isi-tampil="groom.instagram" style="--d:.26"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg><span data-isi="groom.instagramHandle"><span class="sr">Instagram </span>@bima.contoh</span></p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="sec story" aria-labelledby="h-story">
+  <section class="sec story" aria-labelledby="h-story" data-isi-tampil="sections.story">
     <div class="wrap">
       <header class="hd"><p class="kick rv">Kisah Kami</p><h2 id="h-story" class="rv" style="--d:.1">Tujuh Tahun, <em>Tiga Babak</em></h2></header>
       <div class="track">
         <svg class="coast" aria-hidden="true"><path class="bg"/><path class="ln" pathLength="1"/></svg>
         <div class="pins" aria-hidden="true"></div>
         <ol class="chapters">
-          <li class="ch">
-            <figure class="pc rv"><picture><source type="image/webp" srcset="../foto/webp/galeri-1.webp"><img src="../foto/galeri-1.jpg" alt="Laras dan Bima di jalan setapak berpohon kelapa" loading="lazy" style="object-position:50% 62%"></picture></figure>
-            <p class="yr rv">2019</p>
-            <h3 class="rv" style="--d:.06">Bertemu</h3>
-            <p class="t rv" style="--d:.12">Sebuah acara kampus mempertemukan dua orang yang sama-sama datang terlambat. Kursi yang tersisa hanya dua, bersebelahan di barisan paling belakang.</p>
+          <li class="ch" data-isi-tampil="story.0">
+            <figure class="pc rv"><picture><source type="image/webp" data-isi-foto="story.0.photo" srcset="../foto/webp/galeri-1.webp"><img data-isi-foto="story.0.photo" src="../foto/galeri-1.jpg" alt="Laras dan Bima di jalan setapak berpohon kelapa" loading="lazy" style="object-position:50% 62%"></picture></figure>
+            <p class="yr rv" data-isi="story.0.year">2019</p>
+            <h3 class="rv" style="--d:.06" data-isi="story.0.title">Bertemu</h3>
+            <p class="t rv" style="--d:.12" data-isi="story.0.text">Sebuah acara kampus mempertemukan dua orang yang sama-sama datang terlambat.<span data-isi-tampil="demo"> Kursi yang tersisa hanya dua, bersebelahan di barisan paling belakang.</span></p>
           </li>
-          <li class="ch">
-            <figure class="pc rv"><picture><source type="image/webp" srcset="../foto/webp/galeri-3.webp"><img src="../foto/galeri-3.jpg" alt="Laras dan Bima berpiknik di padang rumput" loading="lazy" style="object-position:50% 58%"></picture></figure>
-            <p class="yr rv">2023</p>
-            <h3 class="rv" style="--d:.06">Bersama</h3>
-            <p class="t rv" style="--d:.12">Dari obrolan singkat menjadi kebiasaan; dari kebiasaan menjadi rumah. Kami belajar menunggu, belajar mengalah, dan belajar pulang.</p>
+          <li class="ch" data-isi-tampil="story.1">
+            <figure class="pc rv"><picture><source type="image/webp" data-isi-foto="story.1.photo" srcset="../foto/webp/galeri-3.webp"><img data-isi-foto="story.1.photo" src="../foto/galeri-3.jpg" alt="Laras dan Bima berpiknik di padang rumput" loading="lazy" style="object-position:50% 58%"></picture></figure>
+            <p class="yr rv" data-isi="story.1.year">2023</p>
+            <h3 class="rv" style="--d:.06" data-isi="story.1.title">Bersama</h3>
+            <p class="t rv" style="--d:.12" data-isi="story.1.text">Dari obrolan singkat menjadi kebiasaan; dari kebiasaan menjadi rumah.<span data-isi-tampil="demo"> Kami belajar menunggu, belajar mengalah, dan belajar pulang.</span></p>
           </li>
-          <li class="ch">
-            <figure class="pc rv"><picture><source type="image/webp" srcset="../foto/webp/galeri-4.webp"><img src="../foto/galeri-4.jpg" alt="Tangan Laras dan Bima dengan cincin di atas buket mawar putih" loading="lazy" style="object-position:50% 40%"></picture></figure>
-            <p class="yr rv">2026</p>
-            <h3 class="rv" style="--d:.06">Selamanya</h3>
-            <p class="t rv" style="--d:.12">Lamaran sederhana di hadapan keluarga, lalu kami memilih satu tanggal: Minggu, 12 Desember 2027.</p>
+          <li class="ch" data-isi-tampil="story.2">
+            <figure class="pc rv"><picture><source type="image/webp" data-isi-foto="story.2.photo" srcset="../foto/webp/galeri-4.webp"><img data-isi-foto="story.2.photo" src="../foto/galeri-4.jpg" alt="Tangan Laras dan Bima dengan cincin di atas buket mawar putih" loading="lazy" style="object-position:50% 40%"></picture></figure>
+            <p class="yr rv" data-isi="story.2.year">2026</p>
+            <h3 class="rv" style="--d:.06" data-isi="story.2.title">Selamanya</h3>
+            <p class="t rv" style="--d:.12" data-isi="story.2.text">Lamaran sederhana di hadapan keluarga, lalu kami memilih satu tanggal.<span data-isi-tampil="demo"> Minggu, 12 Desember 2027.</span></p>
           </li>
         </ol>
       </div>
@@ -627,9 +637,9 @@ html.lb-open{overflow:hidden}
   <section class="date" aria-labelledby="h-date">
     <div class="wrap">
       <p class="kick rv">Simpan Tanggalnya</p>
-      <h2 id="h-date" class="rv" style="--d:.1"><span class="d-day">Minggu</span><span class="d-num">12</span><span class="d-my">Desember 2027</span></h2>
+      <h2 id="h-date" class="rv" style="--d:.1"><span class="d-day" data-isi="date.dayName">Minggu</span><span class="d-num" data-isi="date.day">12</span><span class="d-my" data-isi="date.monthYear">Desember 2027</span></h2>
       <div>
-        <div class="count rv" id="count" style="--d:.2" role="timer" aria-label="Hitung mundur menuju akad nikah">
+        <div class="count rv" id="count" style="--d:.2" role="timer" aria-label="Hitung mundur menuju hari pernikahan" data-isi-tampil="sections.countdown">
           <div class="cd"><div class="box"><div class="face"><b class="num" data-u="d"></b></div></div><small>Hari</small></div>
           <div class="cd"><div class="box"><div class="face"><b class="num" data-u="h"></b></div></div><small>Jam</small></div>
           <div class="cd"><div class="box"><div class="face"><b class="num" data-u="m"></b></div></div><small>Menit</small></div>
@@ -644,48 +654,48 @@ html.lb-open{overflow:hidden}
     <div class="wrap">
       <div class="ac-intro">
         <header class="hd"><p class="kick rv">Rangkaian Acara</p><h2 id="h-acara" class="rv" style="--d:.1">Menu <em>Hari Bahagia</em></h2></header>
-        <p class="lead rv" style="--d:.2">Seperti hidangan di beach club tepi pantai, hari kami tersaji dalam dua bagian: akad di pagi hari dan resepsi saat malam tiba.</p>
+        <p class="lead rv" style="--d:.2">Seperti hidangan di beach club tepi pantai, hari kami tersaji<span data-isi-tampil="events.akad"><span data-isi-tampil="events.resepsi"> dalam dua bagian</span></span><span data-isi-tampil="demo">: akad di pagi hari dan resepsi saat malam tiba</span>.</p>
         <div class="lemon" data-lemon="corner" aria-hidden="true"></div>
       </div>
       <article class="menu rv" aria-label="Kartu menu acara">
         <div class="menu-top" aria-hidden="true"></div>
         <div class="menu-body">
-          <p class="menu-kick">Minggu, 12 Desember 2027</p>
+          <p class="menu-kick" data-isi="date.long">Minggu, 12 Desember 2027</p>
           <p class="menu-name" aria-hidden="true">il Menu</p>
-          <div class="course">
-            <p class="c-no">Primo · pagi</p>
-            <h3>Akad Nikah</h3>
-            <p class="c-time">09.00 – 10.30 WITA</p>
-            <p class="c-venue">Rumah Keluarga Mempelai Wanita</p>
-            <p class="c-addr">Jl. Contoh Raya No. 1, Denpasar, Bali</p>
-            <a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=-8.65,115.2167" target="_blank" rel="noopener">Lihat Peta <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <div class="course" data-isi-tampil="events.akad">
+            <p class="c-no">Primo<span data-isi-tampil="demo"> · pagi</span></p>
+            <h3 data-isi="events.akad.label">Akad Nikah</h3>
+            <p class="c-time" data-isi="events.akad.timeRangeZone">09.00 – 10.30 WITA</p>
+            <p class="c-venue" data-isi="events.akad.venue">Rumah Keluarga Mempelai Wanita</p>
+            <p class="c-addr" data-isi="events.akad.address">Jl. Contoh Raya No. 1, Denpasar, Bali</p>
+            <a class="lnk" data-isi-attr='{"href": "{events.akad.mapsUrl}"}' href="https://www.google.com/maps/search/?api=1&amp;query=-8.65,115.2167" target="_blank" rel="noopener">Lihat Peta <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
           </div>
-          <div class="menu-sep lemon" data-lemon="sprig" aria-hidden="true"></div>
-          <div class="course">
-            <p class="c-no">Secondo · malam</p>
-            <h3>Resepsi</h3>
-            <p class="c-time">19.00 – 21.30 WITA</p>
-            <p class="c-venue">Gedung Serbaguna Contoh</p>
-            <p class="c-addr">Jl. Contoh Kedua No. 2, Denpasar, Bali</p>
-            <a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=-8.66,115.21" target="_blank" rel="noopener">Lihat Peta <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <div class="menu-sep lemon" data-isi-tampil="events.resepsi" data-lemon="sprig" aria-hidden="true"></div>
+          <div class="course" data-isi-tampil="events.resepsi">
+            <p class="c-no" data-isi-tampil="events.akad">Secondo<span data-isi-tampil="demo"> · malam</span></p>
+            <h3 data-isi="events.resepsi.label">Resepsi</h3>
+            <p class="c-time" data-isi="events.resepsi.timeRangeZone">19.00 – 21.30 WITA</p>
+            <p class="c-venue" data-isi="events.resepsi.venue">Gedung Serbaguna Contoh</p>
+            <p class="c-addr" data-isi="events.resepsi.address">Jl. Contoh Kedua No. 2, Denpasar, Bali</p>
+            <a class="lnk" data-isi-attr='{"href": "{events.resepsi.mapsUrl}"}' href="https://www.google.com/maps/search/?api=1&amp;query=-8.66,115.21" target="_blank" rel="noopener">Lihat Peta <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
           </div>
           <a class="btn" id="calBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Simpan ke Kalender</a>
-          <p class="menu-note">Waktu dalam WITA (Waktu Indonesia Tengah).</p>
+          <p class="menu-note" data-isi="Waktu dalam {zone.short} ({zone.long}).">Waktu dalam WITA (Waktu Indonesia Tengah).</p>
         </div>
       </article>
     </div>
   </section>
 
-  <section class="sec galeri" aria-labelledby="h-gal">
+  <section class="sec galeri" aria-labelledby="h-gal" data-isi-tampil="gallery">
     <div class="wrap">
       <header class="hd"><p class="kick rv">Galeri</p><h2 id="h-gal" class="rv" style="--d:.1">Kartu Pos <em>Kami</em></h2></header>
       <ul class="grid">
-        <li class="tall rv"><button class="gi" type="button" aria-label="Perbesar foto: Laras dan Bima di jalan setapak berpohon kelapa"><picture><source type="image/webp" srcset="../foto/webp/galeri-1.webp"><img src="../foto/galeri-1.jpg" alt="" loading="lazy" style="object-position:50% 60%"></picture></button></li>
-        <li class="rv" style="--d:.08"><button class="gi" type="button" aria-label="Perbesar foto: Laras dan Bima tertawa berdekatan"><picture><source type="image/webp" srcset="../foto/webp/galeri-2.webp"><img src="../foto/galeri-2.jpg" alt="" loading="lazy"></picture></button></li>
-        <li class="rv" style="--d:.16"><button class="gi" type="button" aria-label="Perbesar foto: Piknik sore di padang rumput"><picture><source type="image/webp" srcset="../foto/webp/galeri-3.webp"><img src="../foto/galeri-3.jpg" alt="" loading="lazy"></picture></button></li>
-        <li class="wide rv" style="--d:.1"><button class="gi" type="button" aria-label="Perbesar foto: Berjalan di sawah terasering saat senja"><picture><source type="image/webp" srcset="../foto/webp/galeri-6.webp"><img src="../foto/galeri-6.jpg" alt="" loading="lazy" style="object-position:50% 45%"></picture></button></li>
-        <li class="rv" style="--d:.14"><button class="gi" type="button" aria-label="Perbesar foto: Cincin pernikahan di atas buket mawar putih"><picture><source type="image/webp" srcset="../foto/webp/galeri-4.webp"><img src="../foto/galeri-4.jpg" alt="" loading="lazy"></picture></button></li>
-        <li class="rv" style="--d:.2"><button class="gi" type="button" aria-label="Perbesar foto: Laras dan Bima di depan pelaminan bunga putih"><picture><source type="image/webp" srcset="../foto/webp/galeri-5.webp"><img src="../foto/galeri-5.jpg" alt="" loading="lazy" style="object-position:50% 40%"></picture></button></li>
+        <li class="tall rv" data-isi-tampil="gallery.0"><button class="gi" type="button" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.0.alt}"}' aria-label="Perbesar foto: Laras dan Bima di jalan setapak berpohon kelapa"><picture><source type="image/webp" data-isi-foto="gallery.0" srcset="../foto/webp/galeri-1.webp"><img data-isi-foto="gallery.0" src="../foto/galeri-1.jpg" alt="" loading="lazy" style="object-position:50% 60%"></picture></button></li>
+        <li class="rv" data-isi-tampil="gallery.1" style="--d:.08"><button class="gi" type="button" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.1.alt}"}' aria-label="Perbesar foto: Laras dan Bima tertawa berdekatan"><picture><source type="image/webp" data-isi-foto="gallery.1" srcset="../foto/webp/galeri-2.webp"><img data-isi-foto="gallery.1" src="../foto/galeri-2.jpg" alt="" loading="lazy"></picture></button></li>
+        <li class="rv" data-isi-tampil="gallery.2" style="--d:.16"><button class="gi" type="button" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.2.alt}"}' aria-label="Perbesar foto: Piknik sore di padang rumput"><picture><source type="image/webp" data-isi-foto="gallery.2" srcset="../foto/webp/galeri-3.webp"><img data-isi-foto="gallery.2" src="../foto/galeri-3.jpg" alt="" loading="lazy"></picture></button></li>
+        <li class="wide rv" data-isi-tampil="gallery.5" style="--d:.1"><button class="gi" type="button" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.5.alt}"}' aria-label="Perbesar foto: Berjalan di sawah terasering saat senja"><picture><source type="image/webp" data-isi-foto="gallery.5" srcset="../foto/webp/galeri-6.webp"><img data-isi-foto="gallery.5" src="../foto/galeri-6.jpg" alt="" loading="lazy" style="object-position:50% 45%"></picture></button></li>
+        <li class="rv" data-isi-tampil="gallery.3" style="--d:.14"><button class="gi" type="button" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.3.alt}"}' aria-label="Perbesar foto: Cincin pernikahan di atas buket mawar putih"><picture><source type="image/webp" data-isi-foto="gallery.3" srcset="../foto/webp/galeri-4.webp"><img data-isi-foto="gallery.3" src="../foto/galeri-4.jpg" alt="" loading="lazy"></picture></button></li>
+        <li class="rv" data-isi-tampil="gallery.4" style="--d:.2"><button class="gi" type="button" data-isi-attr='{"aria-label": "Perbesar foto: {gallery.4.alt}"}' aria-label="Perbesar foto: Laras dan Bima di depan pelaminan bunga putih"><picture><source type="image/webp" data-isi-foto="gallery.4" srcset="../foto/webp/galeri-5.webp"><img data-isi-foto="gallery.4" src="../foto/galeri-5.jpg" alt="" loading="lazy" style="object-position:50% 40%"></picture></button></li>
       </ul>
       <p class="g-note rv">Ketuk foto untuk memperbesar.</p>
     </div>
@@ -695,11 +705,11 @@ html.lb-open{overflow:hidden}
     <div class="wrap">
       <div class="rs-intro">
         <header class="hd"><p class="kick rv">Konfirmasi Kehadiran</p><h2 id="h-rsvp" class="rv" style="--d:.1">Reservasi <em>Meja Anda</em></h2></header>
-        <p class="lead rv" style="--d:.2">Mohon kabari kami paling lambat <b>5 Desember 2027</b>, agar kami dapat menyiapkan tempat untuk Anda.</p>
+        <p class="lead rv" style="--d:.2">Mohon kabari kami<span data-isi-tampil="rsvpDeadlineLong"> paling lambat <b data-isi="rsvpDeadlineLong">5 Desember 2027</b></span>, agar kami dapat menyiapkan tempat untuk Anda.</p>
         <div class="lemon" data-lemon="divider" aria-hidden="true"></div>
       </div>
       <div class="ticket rv">
-        <div class="tk-head"><span class="sc" aria-hidden="true">Reservasi</span><small>Laras &amp; Bima · 12.12.2027</small></div>
+        <div class="tk-head"><span class="sc" aria-hidden="true">Reservasi</span><small data-isi="{couple} · {date.dots}">Laras &amp; Bima · 12.12.2027</small></div>
         <p class="note tk-closed" id="rsvpClosed" role="status" tabindex="-1" hidden>Konfirmasi kehadiran sudah ditutup. Terima kasih atas doa dan perhatian Anda.</p>
         <form class="form" id="rsvpForm" novalidate>
           <label class="field"><span>Nama</span><input class="inp" id="rName" name="name" maxlength="80" autocomplete="name" placeholder="Nama lengkap" required></label>
@@ -749,27 +759,27 @@ html.lb-open{overflow:hidden}
     </div>
   </section>
 
-  <section class="sec kasih" aria-labelledby="h-kasih">
+  <section class="sec kasih" aria-labelledby="h-kasih" data-isi-tampil="sections.gifts">
     <div class="wrap">
       <header class="hd" style="margin-bottom:16px"><p class="kick rv">Tanda Kasih</p><h2 id="h-kasih" class="rv" style="--d:.1">Amplop <em>Digital</em></h2></header>
       <p class="lead rv" style="--d:.15">Doa restu Anda adalah hadiah terbaik bagi kami. Bila ingin memberi tanda kasih, Anda dapat mengirimkannya melalui:</p>
       <ul class="gifts">
-        <li class="gift rv"><p class="kick">Bank Contoh</p><p class="val">1234 5678 90</p><p class="nm">a.n. Larasati Pramesti</p><button class="btn btn-line sm" type="button" data-copy="1234567890" data-what="Nomor rekening">Salin Nomor</button></li>
-        <li class="gift rv" style="--d:.1"><p class="kick">Dompet Digital</p><p class="val">0812 3456 7890</p><p class="nm">a.n. Bima Arya Nugraha</p><button class="btn btn-line sm" type="button" data-copy="081234567890" data-what="Nomor dompet digital">Salin Nomor</button></li>
-        <li class="gift rv" style="--d:.2"><p class="kick">Kirim Hadiah</p><p class="val addr">Jl. Contoh Raya No. 1, Denpasar, Bali</p><p class="nm">a.n. Larasati Pramesti</p><button class="btn btn-line sm" type="button" data-copy="Jl. Contoh Raya No. 1, Denpasar, Bali (a.n. Larasati Pramesti)" data-what="Alamat">Salin Alamat</button></li>
+        <li class="gift rv" data-isi-tampil="gifts.accounts.0"><p class="kick" data-isi="gifts.accounts.0.bank">Bank Contoh</p><p class="val" data-isi="gifts.accounts.0.numberDisplay">1234 5678 90</p><p class="nm" data-isi="a.n. {gifts.accounts.0.holder}">a.n. Larasati Pramesti</p><button class="btn btn-line sm" type="button" data-isi-attr='{"data-copy": "{gifts.accounts.0.number}", "data-what": "{gifts.accounts.0.copyWhat}"}' data-copy="1234567890" data-what="Nomor rekening">Salin Nomor</button></li>
+        <li class="gift rv" style="--d:.1" data-isi-tampil="gifts.accounts.1"><p class="kick" data-isi="gifts.accounts.1.bank">Dompet Digital</p><p class="val" data-isi="gifts.accounts.1.numberDisplay">0812 3456 7890</p><p class="nm" data-isi="a.n. {gifts.accounts.1.holder}">a.n. Bima Arya Nugraha</p><button class="btn btn-line sm" type="button" data-isi-attr='{"data-copy": "{gifts.accounts.1.number}", "data-what": "{gifts.accounts.1.copyWhat}"}' data-copy="081234567890" data-what="Nomor dompet digital">Salin Nomor</button></li>
+        <li class="gift rv" style="--d:.2" data-isi-tampil="gifts.address"><p class="kick">Kirim Hadiah</p><p class="val addr" data-isi="gifts.address.text">Jl. Contoh Raya No. 1, Denpasar, Bali</p><p class="nm" data-isi="a.n. {gifts.address.holder}">a.n. Larasati Pramesti</p><button class="btn btn-line sm" type="button" data-isi-attr='{"data-copy": "{gifts.address.copy}"}' data-copy="Larasati Pramesti, Jl. Contoh Raya No. 1, Denpasar, Bali" data-what="Alamat">Salin Alamat</button></li>
       </ul>
     </div>
   </section>
 
   <section class="close" aria-labelledby="h-close">
-    <figure class="cl-photo"><picture><source type="image/webp" srcset="../foto/webp/galeri-6.webp"><img src="../foto/galeri-6.jpg" alt="Laras dan Bima berjalan berdua di sawah terasering saat matahari terbenam" loading="lazy"></picture></figure>
+    <figure class="cl-photo"><picture><source type="image/webp" data-isi-foto="gallery.5 | cover" srcset="../foto/webp/galeri-6.webp"><img data-isi-foto="gallery.5 | cover" src="../foto/galeri-6.jpg" alt="Laras dan Bima berjalan berdua di sawah terasering saat matahari terbenam" loading="lazy"></picture></figure>
     <div class="cl-in wrap">
       <div class="lemon" data-lemon="divider" aria-hidden="true"></div>
       <p class="rv">Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
-      <p class="wass rv" style="--d:.1">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+      <p class="wass rv" style="--d:.1" data-isi-salam="penutup">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
       <p class="kick rv" style="--d:.15">Kami yang Berbahagia</p>
-      <h2 class="cl-names rv" id="h-close" style="--d:.2">Laras <span class="amp">&amp;</span> Bima</h2>
-      <p class="fam rv" style="--d:.28">Keluarga Bapak Wiryo Hadi &amp; Ibu Sekar Arum<br>Keluarga Bapak Arif Hidayat &amp; Ibu Siti Aminah</p>
+      <h2 class="cl-names rv" id="h-close" style="--d:.2"><span data-isi="bride.name">Laras</span> <span class="amp">&amp;</span> <span data-isi="groom.name">Bima</span></h2>
+      <p class="fam rv" style="--d:.28"><span data-isi-tampil="bride.family" data-isi="bride.family">Keluarga Bapak Wiryo Hadi &amp; Ibu Sekar Arum<br></span><span data-isi-tampil="groom.family" data-isi="groom.family">Keluarga Bapak Arif Hidayat &amp; Ibu Siti Aminah</span></p>
     </div>
     <div class="waves" aria-hidden="true">
       <svg class="w2" viewBox="0 0 1600 80" preserveAspectRatio="none"><path d="M0 34Q100 14 200 34T400 34T600 34T800 34T1000 34T1200 34T1400 34T1600 34V80H0Z" fill="#4a78cc" opacity=".7"/></svg>
@@ -779,8 +789,8 @@ html.lb-open{overflow:hidden}
 </main>
 
 <footer class="foot">
-  <p class="foot-mark">Laras &amp; Bima · 12.12.2027</p>
-  <p>Tema <b>Riviera Kobalt</b> · pernikahan ala beach club Riviera di Bali: ubin majolika, ranting lemon, dan kanopi bergaris yang dilukis tangan. Nama, tanggal, alamat, dan rekening adalah data contoh; foto contoh dibuat dengan AI.</p>
+  <p class="foot-mark" data-isi="{couple} · {date.dots}">Laras &amp; Bima · 12.12.2027</p>
+  <p>Tema <b>Riviera Kobalt</b> · pernikahan ala beach club Riviera di Bali: ubin majolika, ranting lemon, dan kanopi bergaris yang dilukis tangan.<span data-isi-tampil="demo"> Nama, tanggal, alamat, dan rekening adalah data contoh; foto contoh dibuat dengan AI.</span></p>
   <p>Font DM Serif Display, Yellowtail &amp; DM Sans, SIL Open Font License 1.1.</p>
 </footer>
 
@@ -798,8 +808,10 @@ html.lb-open{overflow:hidden}
 </dialog>
 <noscript><style>.gate,.curtain{display:none}body.locked{overflow:auto;height:auto}.rv{opacity:1!important;transform:none!important}.music{display:none}</style></noscript>
 
+<!-- Data undangan. Portal admin mengganti isi blok ini (dan teks bertanda data-isi) dengan data klien; lihat docs/FORMAT-DATA.md. -->
+<script type="application/json" id="data-undangan">{"version":1,"demo":true,"eventType":"wedding","greeting":"islami","city":"Denpasar, Bali","rsvpDeadline":"2027-12-05","photoBase":"../foto/","bride":{"name":"Laras","fullName":"Larasati Pramesti","child":"Putri","father":"Bapak Wiryo Hadi","mother":"Ibu Sekar Arum","instagram":"laras.contoh","photo":{"file":"mempelai-wanita","alt":"Larasati Pramesti memegang buket bunga putih"},"parents":"Putri dari Bapak Wiryo Hadi & Ibu Sekar Arum","childOfFather":"Putri dari Bapak Wiryo Hadi","family":"Keluarga Bapak Wiryo Hadi & Ibu Sekar Arum","instagramHandle":"@laras.contoh","instagramUrl":"https://instagram.com/laras.contoh"},"groom":{"name":"Bima","fullName":"Bima Arya Nugraha","child":"Putra","father":"Bapak Arif Hidayat","mother":"Ibu Siti Aminah","instagram":"bima.contoh","photo":{"file":"mempelai-pria","alt":"Bima Arya Nugraha berdiri di jalan setapak berpohon"},"parents":"Putra dari Bapak Arif Hidayat & Ibu Siti Aminah","childOfFather":"Putra dari Bapak Arif Hidayat","family":"Keluarga Bapak Arif Hidayat & Ibu Siti Aminah","instagramHandle":"@bima.contoh","instagramUrl":"https://instagram.com/bima.contoh"},"events":{"akad":{"label":"Akad Nikah","startsAt":"2027-12-12T09:00:00+08:00","endsAt":"2027-12-12T10:30:00+08:00","timezone":"Asia/Makassar","venue":"Rumah Keluarga Mempelai Wanita","address":"Jl. Contoh Raya No. 1, Denpasar, Bali","lat":-8.65,"lng":115.2167,"dateLong":"Minggu, 12 Desember 2027","zone":"WITA","timeStart":"09.00","timeRange":"09.00 – 10.30","timeRangeZone":"09.00 – 10.30 WITA","mapsUrl":"https://www.google.com/maps/search/?api=1&query=-8.65,115.2167"},"resepsi":{"label":"Resepsi","startsAt":"2027-12-12T19:00:00+08:00","endsAt":"2027-12-12T21:30:00+08:00","timezone":"Asia/Makassar","venue":"Gedung Serbaguna Contoh","address":"Jl. Contoh Kedua No. 2, Denpasar, Bali","lat":-8.66,"lng":115.21,"dateLong":"Minggu, 12 Desember 2027","zone":"WITA","timeStart":"19.00","timeRange":"19.00 – 21.30","timeRangeZone":"19.00 – 21.30 WITA","mapsUrl":"https://www.google.com/maps/search/?api=1&query=-8.66,115.21"}},"cover":{"file":"cover","alt":"Laras dan Bima berjalan bergandengan tangan di jalan setapak"},"story":[{"year":"2019","title":"Bertemu","text":"Sebuah acara kampus mempertemukan dua orang yang sama-sama datang terlambat.","photo":{"file":"galeri-1","alt":"Laras dan Bima di jalan setapak berpohon kelapa"}},{"year":"2023","title":"Bersama","text":"Dari obrolan singkat menjadi kebiasaan; dari kebiasaan menjadi rumah.","photo":{"file":"galeri-3","alt":"Laras dan Bima piknik di padang rumput"}},{"year":"2026","title":"Selamanya","text":"Lamaran sederhana di hadapan keluarga, lalu kami memilih satu tanggal.","photo":{"file":"galeri-4","alt":"Tangan mempelai dengan cincin pernikahan"}}],"gallery":[{"file":"galeri-1","alt":"Laras dan Bima di jalan setapak berpohon kelapa","caption":"Awal cerita"},{"file":"galeri-2","alt":"Laras dan Bima tertawa bersama","caption":"Tawa kita"},{"file":"galeri-3","alt":"Laras dan Bima piknik di padang rumput","caption":"Piknik sore"},{"file":"galeri-4","alt":"Tangan mempelai dengan cincin pernikahan","caption":"Cincin"},{"file":"galeri-5","alt":"Laras dan Bima di pelaminan","caption":"Hari bahagia"},{"file":"galeri-6","alt":"Laras dan Bima berjalan di sawah terasering saat senja","caption":"Pulang bersama"}],"gifts":{"accounts":[{"bank":"Bank Contoh","number":"1234567890","numberDisplay":"1234 5678 90","holder":"Larasati Pramesti","copyWhat":"Nomor rekening"},{"bank":"Dompet Digital","number":"081234567890","numberDisplay":"0812 3456 7890","holder":"Bima Arya Nugraha","copyWhat":"Nomor dompet digital"}],"address":{"text":"Jl. Contoh Raya No. 1, Denpasar, Bali","holder":"Larasati Pramesti","copy":"Larasati Pramesti, Jl. Contoh Raya No. 1, Denpasar, Bali"}},"music":null,"sections":{"story":true,"gifts":true,"countdown":true,"wishes":true},"couple":"Laras & Bima","coupleAnd":"Laras dan Bima","date":{"iso":"2027-12-12","long":"Minggu, 12 Desember 2027","short":"12 Desember 2027","dayName":"Minggu","day":"12","month":"Desember","year":"2027","monthYear":"Desember 2027","dots":"12.12.2027","dotsSpaced":"12 · 12 · 2027"},"zone":{"short":"WITA","long":"Waktu Indonesia Tengah","iana":"Asia/Makassar"},"rsvpDeadlineLong":"5 Desember 2027"}</script>
 <script>
-const EVENT = {"bride":{"name":"Laras","fullName":"Larasati Pramesti","parents":"Putri dari Bapak Wiryo Hadi & Ibu Sekar Arum","instagram":"laras.contoh"},"groom":{"name":"Bima","fullName":"Bima Arya Nugraha","parents":"Putra dari Bapak Arif Hidayat & Ibu Siti Aminah","instagram":"bima.contoh"},"events":{"akad":{"startsAt":"2027-12-12T09:00:00+08:00","endsAt":"2027-12-12T10:30:00+08:00","timezone":"Asia/Makassar","venue":"Rumah Keluarga Mempelai Wanita","address":"Jl. Contoh Raya No. 1, Denpasar, Bali","lat":-8.65,"lng":115.2167},"resepsi":{"startsAt":"2027-12-12T19:00:00+08:00","endsAt":"2027-12-12T21:30:00+08:00","timezone":"Asia/Makassar","venue":"Gedung Serbaguna Contoh","address":"Jl. Contoh Kedua No. 2, Denpasar, Bali","lat":-8.66,"lng":115.21}}};
+const EVENT = JSON.parse(document.getElementById("data-undangan").textContent);
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const html = document.documentElement;
@@ -917,9 +929,9 @@ addEventListener("resize", () => {
   clearTimeout(rzT);
   rzT = setTimeout(() => {
     tileEls.forEach(buildTiles);
-    if (innerWidth === rzW) return Coast.measure();
+    if (innerWidth === rzW) return Coast?.measure();
     rzW = innerWidth;
-    Coast.build();
+    Coast?.build();
   }, 200);
 });
 
@@ -990,7 +1002,10 @@ function openInvite() {
    nilainya berubah. Garis sengaja tetap satu path di lapisan halaman: bila dipecah per potongan pendek (supaya yang
    digambar ulang lebih sedikit), sambungan antarpotongan tampak sedikit lebih gelap; bila dipindah ke lapisannya
    sendiri (will-change), isi halaman sesudahnya ikut berpindah lapisan dan tepi gambarnya di-raster sedikit berbeda. */
-const Coast = (() => {
+// Kisah bisa dimatikan dari portal (sections.story); garis pantainya lalu tidak ada.
+const Coast = $(".track") && (() => {
+  // Judul contoh menyebut "Tujuh Tahun, Tiga Babak"; kisah klien punya tahun dan jumlah momen sendiri.
+  if (!EVENT.demo) $("#h-story").innerHTML = "Perjalanan <em>Menuju Hari Ini</em>";
   const track = $(".track"), svg = $(".coast"), paths = $$(".coast path"), pinBox = $(".pins"), chs = $$(".ch");
   let pins = [], H = 0, top0 = 0, vh = innerHeight, off = "";
   chs.forEach(() => {
@@ -1089,8 +1104,10 @@ const Coast = (() => {
 
 /* ---------- Hitung mundur: angka di atas ubin berbalik seperti kartu saat berganti ---------- */
 const evs = Object.values(EVENT.events).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
-const start = new Date(evs[0].startsAt).getTime(), end = new Date(evs[evs.length - 1].endsAt).getTime();
-const count = $("#count"), cells = Object.fromEntries($$("[data-u]", count).map((b) => [b.dataset.u, b]));
+const endAt = evs[evs.length - 1].endsAt ?? evs[evs.length - 1].startsAt; // jam selesai boleh kosong
+const start = new Date(evs[0].startsAt).getTime(), end = new Date(endAt).getTime();
+// Hitung mundur bisa dimatikan dari portal (sections.countdown); elemennya lalu tidak ada di halaman.
+const count = $("#count"), cells = count ? Object.fromEntries($$("[data-u]", count).map((b) => [b.dataset.u, b])) : {};
 function swap(el, text) {
   const old = el.lastElementChild;
   if (old && old.textContent === text) return;
@@ -1105,6 +1122,7 @@ function swap(el, text) {
 let tickT;
 function tick() {
   clearTimeout(tickT);
+  if (!count) return;
   const now = Date.now(), left = start - now;
   if (left <= 0) {
     count.hidden = true;
@@ -1123,14 +1141,14 @@ tick();
 // Google Calendar: dari mulai akad sampai selesai resepsi.
 (() => {
   const z = (iso) => new Date(iso).toISOString().replace(/[-:]|\.\d{3}/g, "");
-  const fmt = (iso) => new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Makassar" }).format(new Date(iso)).replace(":", ".");
+  const fmt = (ev) => new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: ev.timezone }).format(new Date(ev.startsAt)).replace(":", ".");
   const q = new URLSearchParams({
     action: "TEMPLATE",
     text: `Pernikahan ${EVENT.bride.name} & ${EVENT.groom.name}`,
-    dates: `${z(evs[0].startsAt)}/${z(evs[evs.length - 1].endsAt)}`,
-    details: `Akad ${fmt(EVENT.events.akad.startsAt)} WITA di ${EVENT.events.akad.venue}. Resepsi ${fmt(EVENT.events.resepsi.startsAt)} WITA di ${EVENT.events.resepsi.venue}. ${location.href.split("?")[0]}`,
+    dates: `${z(evs[0].startsAt)}/${z(endAt)}`,
+    details: `${evs.map((ev) => `${ev.label} ${fmt(ev)} ${ev.zone} di ${ev.venue}.`).join(" ")} ${location.href.split("?")[0]}`,
     // Lokasi = tempat acara pertama (akad), karena entri kalender dimulai dari sana.
-    location: `${evs[0].venue}, ${evs[0].address}`,
+    location: [evs[0].venue, evs[0].address].filter(Boolean).join(", "),
   });
   $("#calBtn").href = `https://calendar.google.com/calendar/render?${q}`;
 })();
@@ -1140,7 +1158,7 @@ const lb = $("#lb"), lbImg = $("#lbImg"), items = $$(".gi");
 let cur = 0, opener = 0;
 function show(i, dir = 0) {
   cur = (i + items.length) % items.length;
-  const im = items[cur].querySelector("img"), sd = im.getAttribute("src"), hd = sd.replace("../foto/", "../foto/hd/");
+  const im = items[cur].querySelector("img"), sd = im.getAttribute("src"), hd = sd.replace(/\/([^/]+)$/, "/hd/$1");
   // currentSrc: berkas yang sudah tampil di galeri (WebP bila didukung), jadi foto langsung muncul tanpa diunduh lagi; HD menyusul.
   const kini = im.currentSrc || sd;
   lbImg.src = kini;
@@ -1253,7 +1271,7 @@ const syncCount = () => {
 rsvpForm.addEventListener("change", syncCount);
 function showDone(r, focus) {
   $("#rsvpMsg").textContent = r.att === "Hadir"
-    ? `${r.name}, reservasi Anda tercatat untuk ${r.count} orang. Sampai jumpa pada 12 Desember 2027.`
+    ? `${r.name}, reservasi Anda tercatat untuk ${r.count} orang. Sampai jumpa pada ${EVENT.date.short}.`
     : `${r.name}, terima kasih telah mengabari kami. Doa dan restu Anda sangat berarti.`;
   rsvpForm.hidden = true;
   rsvpDone.hidden = false;
@@ -1328,10 +1346,12 @@ $("#rsvpEdit").addEventListener("click", () => {
 if (ACARA.aktif && Date.now() >= rsvpEnd) closeRsvp();
 
 /* ---------- Ucapan ---------- */
+// Contoh ucapan untuk demo dan pratinjau. Agama klien belum tentu sama dengan demo (salam islami), jadi di luar demo
+// ucapannya tanpa ungkapan keagamaan.
 const SEED = [
-  { name: "Rani & Keluarga", msg: "Selamat menempuh hidup baru! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.", at: Date.now() - 2 * 3600e3 },
-  { name: "Dimas", msg: "Bahagia selalu untuk kalian berdua. Sampai jumpa di Denpasar!", at: Date.now() - 26 * 3600e3 },
-  { name: "Tante Wulan", msg: "Barakallahu lakuma. Maaf belum bisa datang, doa terbaik dari Surabaya.", at: Date.now() - 3 * 86400e3 },
+  { name: "Rani & Keluarga", msg: EVENT.demo ? "Selamat menempuh hidup baru! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah." : "Selamat menempuh hidup baru! Semoga selalu rukun dan bahagia sampai tua.", at: Date.now() - 2 * 3600e3 },
+  { name: "Dimas", msg: `Bahagia selalu untuk kalian berdua. Sampai jumpa di ${EVENT.city.split(",")[0] || "hari bahagia"}!`, at: Date.now() - 26 * 3600e3 },
+  { name: "Tante Wulan", msg: EVENT.demo ? "Barakallahu lakuma. Maaf belum bisa datang, doa terbaik dari Surabaya." : "Selamat berbahagia! Maaf belum bisa datang, doa terbaik dari Surabaya.", at: Date.now() - 3 * 86400e3 },
 ];
 const rtf = new Intl.RelativeTimeFormat("id", { numeric: "auto" });
 const ago = (t) => {
