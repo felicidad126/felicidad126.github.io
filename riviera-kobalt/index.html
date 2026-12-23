@@ -220,9 +220,9 @@ html.motion .rv.in,html.calm .rv.in,html.motion .menu.rv.in,html.motion .grid .r
   background:radial-gradient(120% 60% at 88% 4%,rgba(248,223,140,.55),rgba(248,223,140,0) 60%),radial-gradient(90% 50% at 0% 100%,rgba(169,192,234,.35),rgba(169,192,234,0) 70%),var(--paper);
   --awr:clamp(30px,6svh,52px)}
 .g-in{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(8px,1.6svh,16px);padding:calc(var(--awr) + 14px + var(--sw) / 2 + clamp(10px,2.2svh,26px)) 20px max(14px,env(safe-area-inset-bottom),2.2svh)}
-.g-text{display:grid;justify-items:center;gap:clamp(2px,.6svh,6px)}
+.g-text{width:100%;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(2px,.6svh,6px)}
 .g-orn{display:none;width:clamp(220px,22vw,320px);margin-bottom:8px}
-.g-names{font:400 clamp(44px,min(16vw,9.4svh),88px)/1 var(--f-s);color:var(--cob);letter-spacing:0;padding:0 .12em;white-space:nowrap}
+.g-names{justify-self:stretch;font:400 clamp(44px,min(16vw,9.4svh),88px)/1 var(--f-s);color:var(--cob);letter-spacing:0;padding:0 .12em;white-space:nowrap}
 .g-names .amp{font:italic 400 .62em/1 var(--f-d);color:var(--coral);margin:0 .06em;position:relative;top:-.05em}
 .g-date{font:400 clamp(16px,2.4svh,20px)/1.3 var(--f-d);color:var(--ink)}
 .g-date span{white-space:nowrap}
@@ -447,8 +447,8 @@ select.inp{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
 .gift{position:relative;display:grid;justify-items:center;gap:6px;text-align:center;background:var(--white);border-radius:18px;padding:34px 22px 26px;overflow:hidden;box-shadow:0 22px 36px -26px rgba(22,40,90,.55),inset 0 0 0 1px var(--line)}
 .gift::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,var(--cob) 0 14px,var(--white) 14px 28px)}
 .gift .kick{color:var(--ink-2)}
-.gift .val{font:400 clamp(24px,5vw,30px)/1.2 var(--f-d);color:var(--cob);letter-spacing:.02em}
-.gift .val.addr{font-size:20px;line-height:1.35}
+.gift .val{font:400 clamp(24px,5vw,30px)/1.2 var(--f-d);color:var(--cob);letter-spacing:.02em;white-space:nowrap}
+.gift .val.addr{white-space:normal;text-wrap:balance;font-size:20px;line-height:1.35}
 .gift .nm{font-size:14px;color:var(--ink-2);margin-bottom:10px}
 
 /* =========================================================== PENUTUP: golden hour */
@@ -464,6 +464,8 @@ select.inp{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
 .cl-names{font:400 clamp(56px,13vw,104px)/1 var(--f-s);color:var(--cob)}
 .cl-names .amp{font:italic 400 .6em/1 var(--f-d);color:var(--coral)}
 .fam{font-size:15px}
+.fam > span{display:block;text-wrap:balance}
+.fam br{display:none}
 .close .waves{--wh:clamp(46px,7vw,80px);margin-top:-1px}
 
 /* =========================================================== FOOTER */
@@ -790,8 +792,8 @@ html.lb-open{overflow:hidden}
 
 <footer class="foot">
   <p class="foot-mark" data-isi="{couple} · {date.dots}">Laras &amp; Bima · 12.12.2027</p>
-  <p>Tema <b>Riviera Kobalt</b> · pernikahan ala beach club Riviera di Bali: ubin majolika, ranting lemon, dan kanopi bergaris yang dilukis tangan.<span data-isi-tampil="demo"> Nama, tanggal, alamat, dan rekening adalah data contoh; foto contoh dibuat dengan AI.</span></p>
-  <p>Font DM Serif Display, Yellowtail &amp; DM Sans, SIL Open Font License 1.1.</p>
+  <p data-isi-tampil="demo">Tema <b>Riviera Kobalt</b> · pernikahan ala beach club Riviera di Bali: ubin majolika, ranting lemon, dan kanopi bergaris yang dilukis tangan. Nama, tanggal, alamat, dan rekening adalah data contoh; foto contoh dibuat dengan AI.</p>
+  <p data-isi-tampil="demo">Font DM Serif Display, Yellowtail &amp; DM Sans, SIL Open Font License 1.1.</p>
 </footer>
 
 <button class="music" id="music" type="button" aria-label="Putar musik" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
@@ -908,6 +910,24 @@ const Lemon = (() => {
   $$("[data-lemon]").forEach((el) => { el.innerHTML = KIND[el.dataset.lemon]; el.classList.add("lemon"); });
   return { lemon };
 })();
+
+// Nama panjang dan nomor rekening: huruf mengecil sampai muat satu baris (paling kecil 60% ukuran semula), baru setelah itu
+// boleh turun baris. Lebarnya diukur dari tata letak, jadi animasi masuk tidak ikut terhitung.
+function fitLine(el) {
+  const s = el.style;
+  s.fontSize = s.whiteSpace = s.flexWrap = "";
+  const cs = getComputedStyle(el), sisip = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), ruang = el.clientWidth - sisip;
+  if (ruang < 2 || cs.whiteSpace !== "nowrap") return;
+  s.width = "max-content"; s.maxWidth = "none";
+  const skala = ruang / (el.offsetWidth - sisip);
+  s.width = s.maxWidth = "";
+  if (skala < 1) s.fontSize = `${Math.floor(parseFloat(cs.fontSize) * Math.max(skala, 0.6) * 10) / 10}px`;
+  if (skala < 0.6) { s.whiteSpace = "normal"; s.flexWrap = "wrap"; }
+}
+const fitNames = () => $$(".g-names, .gift .val").forEach(fitLine);
+fitNames();
+document.fonts?.ready.then(fitNames);
+addEventListener("resize", fitNames);
 
 /* ---------- Ubin majolika: dibangun selebar wadahnya, tiap ubin diberi jeda lukis berurutan ---------- */
 let tileId = 0;

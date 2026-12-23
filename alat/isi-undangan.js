@@ -51,6 +51,8 @@
     },
   };
   const LABEL_ACARA = { akad: "Akad Nikah", pemberkatan: "Pemberkatan", resepsi: "Resepsi" };
+  // "No. 5" dan "5 Januari" tidak boleh terpisah baris.
+  const POLA_RAPAT = new RegExp(`(\\bNo\\.(?= \\d)|\\b\\d{1,2}(?= (?:${BULAN.join("|")})\\b)) `, "g");
   const POLA_SLUG = /^[a-z0-9]([a-z0-9-]{0,48}[a-z0-9])?$/;
   const POLA_DOMPET = /dompet|dana\b|ovo\b|gopay|shopeepay|linkaja|e-?wallet/i;
   // Foto tema selalu diambil dari folder foto/ dengan tiga versi: <nama>.jpg, hd/<nama>.jpg, webp/<nama>[-480].webp.
@@ -234,6 +236,7 @@
 
     // Elemen dengan anak elemen (ikon, <br>, <span>): hanya teks langsung pertama yang diganti.
     function gantiTeks(el, isi) {
+      isi = isi.replace(POLA_RAPAT, "$1\u00a0");
       if (!el.children.length) { el.textContent = isi; return; }
       for (const n of Array.from(el.childNodes)) {
         if (n.nodeType === 3 && n.nodeValue.trim()) {
@@ -272,6 +275,8 @@
       gantiTeks(el, templat(el.getAttribute("data-isi")));
       el.removeAttribute("data-isi");
     }
+    // Judul tab di tema memuat nama tema; undangan klien cukup nama mempelai.
+    if (!v.demo) for (const el of semua("title")) el.textContent = `Undangan Pernikahan ${v.couple}`;
     for (const el of semua("[data-isi-attr]")) {
       const peta = JSON.parse(el.getAttribute("data-isi-attr"));
       for (const a in peta) el.setAttribute(a, templat(peta[a]));

@@ -303,7 +303,7 @@ section{position:relative;overflow:hidden}
 .closing{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;color:#fff;padding:0 30px 90px}
 .closing>.ph{position:absolute;inset:0}
 .closing>.ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#151a3540,#151a3500 25%,#151a35d0 62%,#151a35)}
-.closing .body{position:relative;z-index:2}
+.closing .body{position:relative;z-index:2;width:100%}
 .closing p{font:400 19px/1.7 var(--serif);color:var(--on-night);max-width:360px;margin:18px auto 0}
 .closing .names{font:400 clamp(46px,13vw,60px)/1.1 var(--script);margin:22px 0 0;white-space:nowrap;text-wrap:balance}
 .closing .names i{font:italic 400 .62em/1 var(--serif);color:var(--gold)}
@@ -596,9 +596,9 @@ footer a{color:var(--gold)}
         <div class="names rv" style="--d:.2s"><span data-isi="bride.name">Laras</span> <i>&amp;</i> <span data-isi="groom.name">Bima</span></div>
       </div>
     </section>
-    <footer>
-      Tema <b>Parallax &amp; Sway</b> · palet Nila Senja.<span data-isi-tampil="demo"><br>
-      Nama, tanggal, alamat, dan rekening adalah data contoh. Foto contoh dibuat dengan AI.</span>
+    <footer data-isi-tampil="demo">
+      Tema <b>Parallax &amp; Sway</b> · palet Nila Senja.<br>
+      Nama, tanggal, alamat, dan rekening adalah data contoh. Foto contoh dibuat dengan AI.
     </footer>
   </main>
 </div>
@@ -1039,7 +1039,7 @@ function fitLine(el, ratio = 0.6) {
   // Muat: tetap "nowrap"; tanpa itu selisih kurang dari 1px (atau text-wrap: balance) masih memecah barisnya.
   el.style.whiteSpace = el.scrollWidth > el.clientWidth + 1 ? "normal" : "nowrap";
 }
-const NAMES = ".gate .names, .stage-txt .names, .hero .names, .person h3, .closing .names, .polaroid .cap";
+const NAMES = ".gate .names, .stage-txt .names, .hero .names, .person h3, .closing .names, .polaroid .cap, .bank .no";
 const fitNames = () => $$(NAMES).forEach((el) => fitLine(el));
 fitNames();
 document.fonts?.ready.then(fitNames);

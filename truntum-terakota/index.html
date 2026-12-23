@@ -301,6 +301,8 @@ main:focus{outline:none}
 .closing .salam{font:italic 300 17px/1.6 var(--serif);color:var(--ink)}
 .closing .names{margin-top:26px;font-size:clamp(44px,12vw,58px);line-height:1.05}
 .fam{margin-top:20px;font-size:13px;line-height:1.8;color:var(--ink-2)}
+.fam > span{display:block;text-wrap:balance}
+.fam br{display:none}
 footer{padding:26px 24px max(92px,calc(env(safe-area-inset-bottom) + 76px));border-top:1px solid #f6ecdf1f;background:var(--grain),var(--bata);color:var(--ink-2);font-size:12px;line-height:1.7;text-align:center}
 footer a{color:var(--ink)}
 
@@ -709,9 +711,9 @@ footer a{color:var(--ink)}
         <div class="fam rv" style="--d:.3s">Kami yang berbahagia,<span data-isi-tampil="bride.family" data-isi="bride.family"><br>Keluarga Bapak Wiryo Hadi &amp; Ibu Sekar Arum</span><span data-isi-tampil="groom.family" data-isi="groom.family"><br>Keluarga Bapak Arif Hidayat &amp; Ibu Siti Aminah</span></div>
       </div>
     </section>
-    <footer>
-      Tema <b>Truntum Terakota</b> · terakota &amp; tinta putih, aksen motif truntum.<span data-isi-tampil="demo"><br>
-      Nama, tanggal, alamat, dan rekening adalah data contoh. Foto contoh dibuat dengan AI.</span>
+    <footer data-isi-tampil="demo">
+      Tema <b>Truntum Terakota</b> · terakota &amp; tinta putih, aksen motif truntum.<br>
+      Nama, tanggal, alamat, dan rekening adalah data contoh. Foto contoh dibuat dengan AI.
     </footer>
   </main>
 </div>
@@ -930,7 +932,7 @@ function fitLine(el, ratio = 0.6) {
   el.style.whiteSpace = el.scrollWidth > el.clientWidth + 1 ? "normal" : "";
 }
 // Nama tamu ikut dikecilkan (paling kecil 70%) sebelum turun baris, supaya tombol sampul tetap terlihat di layar pendek.
-const fitNames = () => { $$(".gate .names, .stage .names, .hero .names, .person h3, .closing .names").forEach((el) => fitLine(el)); fitLine($("#guest"), 0.7); };
+const fitNames = () => { $$(".gate .names, .stage .names, .hero .names, .person h3, .closing .names, .bank .no").forEach((el) => fitLine(el)); fitLine($("#guest"), 0.7); };
 // Bunga taburan yang menimpa teks, foto (termasuk bunga sudutnya), atau tombol disembunyikan. Letak teks
 // bergantung ukuran layar dan panjang nama, jadi dihitung ulang tiap kali tata letak berubah. Pergeseran
 // animasi masuk (.gi) dikurangkan supaya yang diukur posisi akhirnya.

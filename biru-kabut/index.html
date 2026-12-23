@@ -162,10 +162,10 @@ html.soft-motion .emerge{transform:none}
 .g-fog .fog:nth-child(2){--bh:30svh;--y:20svh;--o:.34;--t:130s}
 .g-fog .fog:nth-child(3){--bh:46svh;--y:60svh;--o:.9;--t:80s}
 .g-in{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:calc(env(safe-area-inset-top) + clamp(18px,4.6svh,46px)) 18px calc(env(safe-area-inset-bottom) + clamp(14px,3svh,34px))}
-.g-top{display:flex;flex-direction:column;align-items:center}
+.g-top{display:flex;flex-direction:column;align-items:center;width:100%}
 .g-top .sprig{width:min(210px,54vw)}
 .g-kick{margin-top:clamp(4px,1svh,10px)}
-.g-names{display:flex;align-items:center;justify-content:center;gap:.16em;margin:clamp(6px,1.5svh,16px) 0 clamp(4px,1.1svh,12px);font:400 clamp(42px,min(13.6vw,7.9svh),66px)/1.08 var(--f-d);color:var(--ink);white-space:nowrap;letter-spacing:.01em}
+.g-names{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:.16em;margin:clamp(6px,1.5svh,16px) 0 clamp(4px,1.1svh,12px);font:400 clamp(42px,min(13.6vw,7.9svh),66px)/1.08 var(--f-d);color:var(--ink);white-space:nowrap;letter-spacing:.01em}
 .g-names .amp{font-size:1.3em;line-height:.8;transform:translateY(.07em)}
 .g-date{font:400 clamp(15px,2.3svh,19px)/1.4 var(--f-d);letter-spacing:.16em;color:var(--slate-2)}
 .g-card{width:min(100%,420px);padding:clamp(14px,2.2svh,20px) 20px clamp(16px,2.4svh,22px)}
@@ -225,7 +225,8 @@ html.soft-motion .g-photo img{animation-name:appear}
 }
 
 /* ---------- Bagian umum ---------- */
-main{display:block}
+/* Isi yang terlalu lebar tidak boleh melebarkan halaman: browser HP lalu memperkecil semuanya, dan tombol sampul keluar layar. */
+main{display:block;overflow-x:clip}
 /* main hanya menerima fokus dari skrip (tabindex="-1"); `main{outline:none}` kalah dari :focus-visible, jadi pakai :focus. */
 main:focus{outline:none}
 .sec{position:relative;padding:clamp(76px,9vw,112px) 20px;text-align:center}
@@ -379,6 +380,7 @@ fieldset.f{border:0;margin:0;padding:0;min-width:0}
 .wish-grid .form{margin-top:0}
 @media (min-width:900px){.wish-grid{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:44px}}
 .wcount{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;color:var(--slate-2)}
+@media (max-width:899px){.wcount{justify-content:center}}
 .wcount b{font:400 40px/1 var(--f-d);color:var(--deep);display:grid}
 .wcount b span{grid-area:1/1}
 .wcount:focus{outline:none}
@@ -394,11 +396,12 @@ fieldset.f{border:0;margin:0;padding:0;min-width:0}
 
 /* ---------- Tanda kasih ---------- */
 .kasih{background:linear-gradient(var(--paper),var(--haze))}
-.gifts{list-style:none;margin:36px auto 0;padding:0;display:grid;gap:16px;max-width:980px}
-@media (min-width:900px){.gifts{grid-template-columns:repeat(3,1fr);gap:22px}}
+.gifts{list-style:none;margin:36px auto 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:980px}
+@media (min-width:900px){.gifts{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}}
 .gift{padding:28px 22px 26px;display:flex;flex-direction:column;align-items:center}
 .gift .kick{color:var(--deep)}
-.gift .val{font:400 var(--fs-num)/1.3 var(--f-d);color:var(--ink);letter-spacing:.06em;margin:10px 0 4px;font-variant-numeric:lining-nums;text-wrap:balance}
+.gift .val{font:400 var(--fs-num)/1.3 var(--f-d);color:var(--ink);letter-spacing:.06em;margin:10px 0 4px;font-variant-numeric:lining-nums;white-space:nowrap;max-width:100%}
+.gift .addr{white-space:normal;text-wrap:balance}
 .gift .val.addr{font-size:var(--fs-serif-s);letter-spacing:0;line-height:1.45}
 .gift .nm{font-size:var(--fs-small);color:var(--slate-2);margin-bottom:18px}
 .gift .btn{margin-top:auto}
@@ -423,6 +426,8 @@ fieldset.f{border:0;margin:0;padding:0;min-width:0}
 .foot{position:relative;background:var(--mist);padding:34px 20px calc(84px + env(safe-area-inset-bottom));text-align:center;font-size:var(--fs-meta);line-height:1.75;color:var(--slate-2)}
 .foot p{max-width:720px;margin:0 auto 6px}
 .foot a{color:var(--deep)}
+/* Undangan klien: tanpa catatan tema, tersisa ruang untuk tombol musik. */
+.foot:not(:has(p)){padding-top:0}
 
 /* ---------- Musik, toast, lightbox ---------- */
 /* Tombol musik gelap seperti tombol lain, supaya tidak terbaca sebagai bagian dari kartu kaca di belakangnya. */
@@ -727,8 +732,8 @@ html.lb-open{overflow:hidden}
 </main>
 
 <footer class="foot">
-  <p>Tema <b>Biru Kabut</b> · pagi berkabut biru pastel, panel kaca buram, dan ilustrasi hydrangea.<span data-isi-tampil="demo"> Nama, tanggal, alamat, dan rekening adalah data contoh; foto contoh dibuat dengan AI.</span></p>
-  <p>Font Gilda Display, Corinthia &amp; Figtree, SIL Open Font License 1.1.</p>
+  <p data-isi-tampil="demo">Tema <b>Biru Kabut</b> · pagi berkabut biru pastel, panel kaca buram, dan ilustrasi hydrangea. Nama, tanggal, alamat, dan rekening adalah data contoh; foto contoh dibuat dengan AI.</p>
+  <p data-isi-tampil="demo">Font Gilda Display, Corinthia &amp; Figtree, SIL Open Font License 1.1.</p>
 </footer>
 
 <button class="music" id="music" type="button" aria-label="Putar musik" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="slash" d="M4 4l16 16"/></svg></button>
@@ -801,6 +806,24 @@ if (GUEST) {
   $("#rName").value = GUEST_FULL;
   $("#wName").value = GUEST_FULL;
 }
+
+// Nama panjang dan nomor rekening: huruf mengecil sampai muat satu baris (paling kecil 60% ukuran semula), baru setelah itu
+// boleh turun baris. Lebarnya diukur dari tata letak, jadi animasi masuk tidak ikut terhitung.
+function fitLine(el) {
+  const s = el.style;
+  s.fontSize = s.whiteSpace = s.flexWrap = "";
+  const cs = getComputedStyle(el), sisip = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), ruang = el.clientWidth - sisip;
+  if (ruang < 2 || cs.whiteSpace !== "nowrap") return;
+  s.width = "max-content"; s.maxWidth = "none";
+  const skala = ruang / (el.offsetWidth - sisip);
+  s.width = s.maxWidth = "";
+  if (skala < 1) s.fontSize = `${Math.floor(parseFloat(cs.fontSize) * Math.max(skala, 0.6) * 10) / 10}px`;
+  if (skala < 0.6) { s.whiteSpace = "normal"; s.flexWrap = "wrap"; }
+}
+const fitNames = () => $$(".g-names, .close-names, .gift .val").forEach(fitLine);
+fitNames();
+document.fonts?.ready.then(fitNames);
+addEventListener("resize", fitNames);
 
 /* ---------- Ornamen hydrangea & baby's breath (SVG garis halus, digambar ulang di setiap tempat supaya bisa dianimasikan) ---------- */
 const Sprig = (() => {

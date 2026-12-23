@@ -89,7 +89,7 @@ Aturan:
 - **Foto tema selalu dari `foto/`.** Pengisi mengenali foto lewat jalur `foto/`, `foto/hd/`, `foto/webp/`. Foto hiasan (latar RSVP, penutup) diikat ke salah satu foto galeri dengan cadangan sampul (`gallery.4 | cover`), supaya undangan tetap bisa terbit walau galeri klien lebih sedikit. Bagian galerinya sendiri bertanda `data-isi-tampil="gallery"`, jadi hilang bila tidak ada foto sama sekali.
 - **Orang tua tidak lengkap.** Penyambung "& Ibu …" dibungkus dua `data-isi-tampil` bersarang (`bride.father`, lalu `bride.mother`), jadi hanya tampil bila ayah dan ibu sama-sama ada. `childOfFather`, `parents`, dan `family` sudah menyesuaikan sendiri bila salah satunya kosong.
 - **Skrip tema membaca `EVENT`**, bukan teks di halaman, dan tidak boleh menulis data contoh secara langsung. Contoh yang sudah diganti di Biru Kabut: zona waktu di tautan kalender, tanggal di pesan RSVP, jalur foto HD di lightbox.
-- **Catatan "data contoh"** di catatan kaki dibungkus `<span data-isi-tampil="demo">`, supaya hilang di undangan klien.
+- **Catatan kaki tema** (nama tema, font, dan "data contoh") diberi `data-isi-tampil="demo"`, supaya hilang di undangan klien. Judul tab klien diisi "Undangan Pernikahan {couple}" oleh pengisi.
 - **Isian yang boleh kosong** tidak boleh menghentikan skrip: jam selesai (`endsAt`), batas RSVP, alamat, tautan peta, kisah, hadiah, dan acara kedua. Pengisi menghapus `endsAt` yang kosong, jadi skrip cukup memakai `endsAt ?? startsAt`. Skrip yang berhenti di tengah membuat tamu terkunci di sampul.
 - Bagian yang bisa dimatikan dari portal (`sections.countdown`) harus aman bila elemennya tidak ada. Skrip tema perlu memeriksanya lebih dulu.
 
@@ -109,13 +109,14 @@ Untuk `islami`, teks salam tema dipakai apa adanya. Untuk salam lain, teksnya di
 node alat/uji-tema.cjs biru-kabut --foto /tmp/foto-uji
 ```
 
-Uji ini membuka tema di Chromium (Playwright) dan memeriksa lima hal:
+Uji ini membuka tema di Chromium (Playwright) dan memeriksa enam hal:
 
 1. **Demo:** demo terbuka tanpa galat, dan blok `data-undangan` sama dengan `normalisasi(contoh-data.json)`.
 2. **Identik:** diisi data contoh, teks dan atribut halaman tidak berubah.
 3. **Bersih:** diisi data uji (Nadia & Raka, salam Kristiani, WIB, 2 momen kisah, 1 rekening), tidak tersisa satu pun data contoh di luar skrip, dan setiap `<source>` WebP menunjuk foto yang sama dengan `<img>`-nya.
 4. **Tampil:** hasilnya terbuka tanpa galat, nama dan tanggal baru terlihat, foto termuat, tautan kalender memakai data baru, contoh ucapan tidak memakai ungkapan islami, dan sesudah sampul dibuka ada tepat satu h1 berisi nama mempelai baru.
 5. **Batas:** galeri 0 sampai 6 foto tetap bisa diterbitkan dan terbuka tanpa galat, dan di lebar 390 dan 1280 setiap sel grid galeri terisi dan setiap petak ada di dalam kotak galeri; tanpa ibu atau tanpa ayah tidak menyisakan "&"; tautan peta `javascript:`, titik fokus berisi CSS lain, dan nama berkas berisi jalur ditolak. Varian tanpa foto galeri sekaligus menguji undangan paling sederhana (satu acara, tanpa jam selesai, batas RSVP, kisah, dan hadiah). Tema yang galerinya sengaja renggang (Kelopak Mimpi) dilewati untuk sel kosong; susunannya diperiksa dengan mata lewat `--foto`.
+6. **Muat:** di HP selebar 360 px, nama mempelai yang panjang dan nomor rekening 18 angka tampil utuh dalam satu baris, halamannya tidak melebar, dan tombol sampul ada di dalam layar.
 
 Hasil isian ditulis ke `uji-keluaran/` (diabaikan git), jadi bisa dibuka langsung di browser. Dengan `--foto`, tangkapan layar sampul, halaman, dan galeri 1–6 foto disimpan ke folder itu.
 

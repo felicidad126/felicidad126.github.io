@@ -203,9 +203,9 @@ html.motion .ph.rv:not(.in) .ps{opacity:0;transform:scale(.5)}
 /* Kelopak dan berkas cahaya di sampul tidak boleh menambah panjang gulir sampul. */
 .gate > .petals{overflow:hidden}
 .gate > .rays{height:100%}
-.g-in{position:relative;z-index:2;min-height:100%;overflow:hidden;display:grid;grid-template-areas:"head" "ph" "foot";grid-template-rows:auto minmax(190px,1fr) auto;justify-items:center;align-items:center;row-gap:clamp(10px,2svh,22px);padding:max(26px,calc(env(safe-area-inset-top) + 14px)) 18px max(22px,calc(env(safe-area-inset-bottom) + 16px));text-align:center}
-.g-head{grid-area:head;display:flex;flex-direction:column;align-items:inherit;gap:clamp(4px,1svh,10px)}
-.g-names{font-size:clamp(44px,min(15vw,8.2svh),76px);color:var(--ink);letter-spacing:.01em;white-space:nowrap}
+.g-in{position:relative;z-index:2;min-height:100%;overflow:hidden;display:grid;grid-template-areas:"head" "ph" "foot";grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(190px,1fr) auto;justify-items:center;align-items:center;row-gap:clamp(10px,2svh,22px);padding:max(26px,calc(env(safe-area-inset-top) + 14px)) 18px max(22px,calc(env(safe-area-inset-bottom) + 16px));text-align:center}
+.g-head{grid-area:head;width:100%;display:flex;flex-direction:column;align-items:inherit;gap:clamp(4px,1svh,10px)}
+.g-names{align-self:stretch;font-size:clamp(44px,min(15vw,8.2svh),76px);color:var(--ink);letter-spacing:.01em;white-space:nowrap}
 .g-names .amp{font-size:.82em;padding:0 .08em;color:var(--champ-d)}
 .g-date{font:500 clamp(14px,2.1svh,16px)/1.4 var(--f-t);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 /* Di HP tanggal dan tempat selalu dua baris, supaya tidak patah di tengah ("·" atau "Bali" tertinggal sendirian). */
@@ -431,8 +431,8 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 @media (min-width:820px){.gifts{display:flex;justify-content:center}.gift{flex:0 1 calc((100% - 36px) / 3)}}
 .gift{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:34px 22px 28px;background:var(--paper);border-radius:26px 70px 26px 70px;box-shadow:0 24px 48px -36px rgba(74,51,64,.5)}
 .gift::before{content:"";width:22px;height:22px;border-radius:50%;margin-bottom:6px;background:radial-gradient(circle at 36% 34%,#fffaf0,var(--champ-l) 45%,var(--champ) 100%);box-shadow:0 0 0 6px rgba(232,211,166,.25)}
-.gift .val{font:400 clamp(22px,5vw,27px)/1.3 var(--f-t);color:var(--ink);letter-spacing:.06em}
-.gift .val.addr{font-size:clamp(18px,4vw,21px);letter-spacing:.01em}
+.gift .val{font:400 clamp(22px,5vw,27px)/1.3 var(--f-t);color:var(--ink);letter-spacing:.06em;white-space:nowrap}
+.gift .val.addr{white-space:normal;text-wrap:balance;font-size:clamp(18px,4vw,21px);letter-spacing:.01em}
 .gift .nm{color:var(--ink-2);font-size:14px;margin-bottom:10px}
 
 /* Penutup */
@@ -444,6 +444,8 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 .sign{font-size:clamp(46px,12vw,92px)}
 .sign .amp{font-size:.8em;color:var(--champ-d)}
 .fam{font-size:14px}
+.fam > span{display:block;text-wrap:balance}
+.fam br{display:none}
 
 /* Kaki halaman */
 .foot{background:var(--plum);color:var(--mist);text-align:center;padding:42px 20px calc(92px + env(safe-area-inset-bottom));font-size:12px;line-height:1.7}
@@ -766,8 +768,8 @@ html.lb-open{overflow:hidden}
 
 <footer class="foot">
   <p class="foot-mark" data-isi="{couple} ·">Laras &amp; Bima · <span style="white-space:nowrap" data-isi="date.dotsSpaced">12 · 12 · 2027</span></p>
-  <p>Tema <b>Kelopak Mimpi</b> · taman kelopak abstrak di bawah cahaya kubah, palet powdery dan sampanye.<span data-isi-tampil="demo"> Nama, tanggal, alamat, dan rekening adalah data contoh; foto contoh dibuat dengan AI.</span></p>
-  <p>Font Italiana, Urbanist &amp; Ephesis, SIL Open Font License 1.1.</p>
+  <p data-isi-tampil="demo">Tema <b>Kelopak Mimpi</b> · taman kelopak abstrak di bawah cahaya kubah, palet powdery dan sampanye. Nama, tanggal, alamat, dan rekening adalah data contoh; foto contoh dibuat dengan AI.</p>
+  <p data-isi-tampil="demo">Font Italiana, Urbanist &amp; Ephesis, SIL Open Font License 1.1.</p>
 </footer>
 
 <button class="music" id="music" type="button" aria-label="Putar musik" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="slash" d="M4 4l16 16"/></svg></button>
@@ -941,6 +943,24 @@ $$(".split").forEach((el) => {
     } else { n.classList.add("w"); n.style.setProperty("--i", i++); }
   }
 });
+// Nama panjang dan nomor rekening: huruf mengecil sampai muat satu baris (paling kecil 60% ukuran semula), baru setelah itu
+// boleh turun baris. Lebarnya diukur dari tata letak, jadi animasi masuk tidak ikut terhitung.
+function fitLine(el) {
+  const s = el.style;
+  s.fontSize = s.whiteSpace = s.flexWrap = "";
+  const cs = getComputedStyle(el), sisip = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), ruang = el.clientWidth - sisip;
+  if (ruang < 2 || cs.whiteSpace !== "nowrap") return;
+  s.width = "max-content"; s.maxWidth = "none";
+  const skala = ruang / (el.offsetWidth - sisip);
+  s.width = s.maxWidth = "";
+  if (skala < 1) s.fontSize = `${Math.floor(parseFloat(cs.fontSize) * Math.max(skala, 0.6) * 10) / 10}px`;
+  if (skala < 0.6) { s.whiteSpace = "normal"; s.flexWrap = "wrap"; }
+}
+const fitNames = () => $$(".g-names, .gift .val").forEach(fitLine);
+fitNames();
+document.fonts?.ready.then(fitNames);
+addEventListener("resize", fitNames);
+
 const reveal = new IntersectionObserver((es) => es.forEach((e) => {
   if (!e.isIntersecting) return;
   e.target.classList.add("in");
