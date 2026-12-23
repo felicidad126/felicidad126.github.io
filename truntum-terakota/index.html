@@ -932,7 +932,11 @@ function fitLine(el, ratio = 0.6) {
   el.style.whiteSpace = el.scrollWidth > el.clientWidth + 1 ? "normal" : "";
 }
 // Nama tamu ikut dikecilkan (paling kecil 70%) sebelum turun baris, supaya tombol sampul tetap terlihat di layar pendek.
-const fitNames = () => { $$(".gate .names, .stage .names, .hero .names, .person h3, .closing .names, .bank .no").forEach((el) => fitLine(el)); fitLine($("#guest"), 0.7); };
+const fitNames = () => { $$(".gate .names, .stage .names, .hero .names, .person h3, .closing .names, .bank .no").forEach((el) => fitLine(el)); fitLine($("#guest"), 0.7);
+  // Nomor di semua kartu memakai ukuran yang sama, yaitu yang terkecil.
+  const no = $$(".bank .no"), kecil = Math.min(...no.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+  for (const el of no) el.style.fontSize = `${kecil}px`;
+};
 // Bunga taburan yang menimpa teks, foto (termasuk bunga sudutnya), atau tombol disembunyikan. Letak teks
 // bergantung ukuran layar dan panjang nama, jadi dihitung ulang tiap kali tata letak berubah. Pergeseran
 // animasi masuk (.gi) dikurangkan supaya yang diukur posisi akhirnya.

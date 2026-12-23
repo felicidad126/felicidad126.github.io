@@ -924,7 +924,12 @@ function fitLine(el) {
   if (skala < 1) s.fontSize = `${Math.floor(parseFloat(cs.fontSize) * Math.max(skala, 0.6) * 10) / 10}px`;
   if (skala < 0.6) { s.whiteSpace = "normal"; s.flexWrap = "wrap"; }
 }
-const fitNames = () => $$(".g-names, .gift .val").forEach(fitLine);
+const fitNames = () => {
+  $$(".g-names, .gift .val").forEach(fitLine);
+  // Nomor di semua kartu hadiah memakai ukuran yang sama, yaitu yang terkecil.
+  const no = $$(".gift .val:not(.addr)"), kecil = Math.min(...no.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+  for (const el of no) el.style.fontSize = `${kecil}px`;
+};
 fitNames();
 document.fonts?.ready.then(fitNames);
 addEventListener("resize", fitNames);

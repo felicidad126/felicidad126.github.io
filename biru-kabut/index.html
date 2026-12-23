@@ -103,7 +103,8 @@ html.motion .fog.rev{animation-direction:reverse}
 html.soft-motion .fog{animation:fog-breathe calc(var(--t,80s) / 8) ease-in-out infinite;will-change:opacity}
 @keyframes fog-breathe{50%{opacity:calc(var(--o,.8) * .55)}}
 /* Pita kabut di sambungan antarbagian; posisinya ikut bergeser pelan saat halaman digulir (mode halus: diam). */
-.seam{position:relative;z-index:1;height:300px;margin:-150px 0;overflow:hidden;pointer-events:none}
+/* Atas dan bawah tidak dipotong: pita yang bergeser memudar sendiri di tepinya, sedangkan potongan lurus meninggalkan garis. */
+.seam{position:relative;z-index:1;height:300px;margin:-150px 0;overflow:hidden;overflow:clip visible;pointer-events:none}
 .seam .drift{position:absolute;inset:0}
 /* will-change: transform yang ditulis skrip gulir (upd) diperbarui langsung di GPU, tanpa menyusun ulang lapisan setiap frame. */
 html.motion .seam .drift{will-change:transform}
@@ -201,8 +202,10 @@ html.soft-motion .g-photo img{animation-name:appear}
   .g-photo{left:50%;width:min(48vw,700px);transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
   .g-photo img{object-position:50% 60%}
   .g-photo::after{background:linear-gradient(180deg,rgba(238,242,246,.96) 0%,rgba(238,242,246,.6) 18%,rgba(238,242,246,.25) 34%,rgba(238,242,246,0) 46%,rgba(238,242,246,0) 64%,rgba(238,242,246,.7) 84%,rgba(238,242,246,.95) 100%),rgba(201,216,230,.12)}
-  .g-names{position:absolute;left:0;right:0;top:34%;transform:translateY(-50%);justify-content:space-between;padding:0 clamp(36px,6vw,110px);font-size:clamp(78px,9vw,140px);margin:0}
-  .g-names .amp{font-size:1.15em;text-shadow:0 0 24px rgba(247,248,249,.9)}
+  /* "Laras &" di kiri foto, "Bima" di kanan. Tengahnya dikosongkan: letak wajah di foto klien tidak bisa ditebak. */
+  .g-names{position:absolute;left:0;right:0;top:34%;transform:translateY(-50%);justify-content:flex-start;padding:0 clamp(36px,6vw,110px);font-size:clamp(78px,9vw,140px);margin:0}
+  .g-names .amp{font-size:1.15em;margin-right:auto;text-shadow:0 0 24px rgba(247,248,249,.9)}
+  .g-names > :last-child{margin-left:3.2em}
   .g-fog .fog:nth-child(2){--y:20svh;--o:.55}
   .g-corner{display:block;position:absolute;z-index:2;bottom:4svh;width:clamp(300px,30vw,440px);opacity:.85;pointer-events:none}
   .g-corner.l{left:-2vw;transform:rotate(-14deg)}
@@ -220,7 +223,8 @@ html.soft-motion .g-photo img{animation-name:appear}
   .g-corner,.g-top .sprig{display:none}
   .g-in{margin-left:42%;justify-content:center;gap:clamp(10px,3svh,18px);padding-left:12px;padding-right:max(18px,env(safe-area-inset-right))}
   .g-names{position:static;transform:none;justify-content:center;padding:0;margin:4px 0 6px;font-size:clamp(34px,10svh,48px)}
-  .g-names .amp{font-size:1.3em;text-shadow:none}
+  .g-names .amp{font-size:1.3em;margin-right:0;text-shadow:none}
+  .g-names > :last-child{margin-left:0}
   .g-card{width:min(100%,400px)}
 }
 
@@ -296,7 +300,7 @@ html.motion .portrait.in .ring .st{stroke-dashoffset:0}
 
 /* ---------- Acara ---------- */
 .acara{background:linear-gradient(var(--haze),var(--mist))}
-.acara .blobs{background:radial-gradient(42% 26% at 12% 38%,rgba(142,169,193,.5),rgba(142,169,193,0) 70%),radial-gradient(36% 24% at 88% 62%,rgba(160,186,210,.55),rgba(160,186,210,0) 70%),radial-gradient(30% 20% at 50% 92%,rgba(142,169,193,.35),rgba(142,169,193,0) 70%)}
+.acara .blobs{background:radial-gradient(42% 26% at 12% 38%,rgba(142,169,193,.5),rgba(142,169,193,0) 70%),radial-gradient(36% 24% at 88% 62%,rgba(160,186,210,.55),rgba(160,186,210,0) 70%),radial-gradient(30% 20% at 50% 84%,rgba(142,169,193,.35),rgba(142,169,193,0) 70%)}
 .date-big{font:400 var(--fs-lead)/1.4 var(--f-d);color:var(--ink);letter-spacing:.04em;margin-bottom:26px}
 .count{display:flex;justify-content:center;gap:clamp(10px,3vw,18px);margin:0 auto 18px}
 .c{width:clamp(70px,19vw,92px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.95);box-shadow:0 16px 34px -24px rgba(39,48,58,.5)}
@@ -364,7 +368,7 @@ fieldset.f{border:0;margin:0;padding:0;min-width:0}
 /* Undangan klien: kiriman sedang menunggu jawaban server. */
 .form[aria-busy=true] [type=submit]{opacity:.6;cursor:progress}
 .err{margin:0;color:#9b3b3b;font-size:var(--fs-small)}
-.note{margin:0;text-align:center;font-size:var(--fs-meta);color:var(--slate-2)}
+.note{margin:0;text-align:center;text-wrap:balance;font-size:var(--fs-meta);color:var(--slate-2)}
 /* Konfirmasi kehadiran ditutup setelah hari acara (undangan klien): catatan tampil, isian yang nonaktif diredupkan. */
 .closed-note{margin-top:18px;outline:none}
 .form.closed{opacity:.5}
@@ -820,7 +824,12 @@ function fitLine(el) {
   if (skala < 1) s.fontSize = `${Math.floor(parseFloat(cs.fontSize) * Math.max(skala, 0.6) * 10) / 10}px`;
   if (skala < 0.6) { s.whiteSpace = "normal"; s.flexWrap = "wrap"; }
 }
-const fitNames = () => $$(".g-names, .close-names, .gift .val").forEach(fitLine);
+const fitNames = () => {
+  $$(".g-names, .close-names, .gift .val").forEach(fitLine);
+  // Nomor di semua kartu hadiah memakai ukuran yang sama, yaitu yang terkecil.
+  const no = $$(".gift .val:not(.addr)"), kecil = Math.min(...no.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+  for (const el of no) el.style.fontSize = `${kecil}px`;
+};
 fitNames();
 document.fonts?.ready.then(fitNames);
 addEventListener("resize", fitNames);
