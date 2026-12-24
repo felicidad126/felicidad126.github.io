@@ -390,7 +390,10 @@ fieldset.f{border:0;margin:0;padding:0;min-width:0}
 @media (max-width:899px){.wcount{justify-content:center}}
 .wcount b{font:400 40px/1 var(--f-d);color:var(--deep);display:grid}
 .wcount b span{grid-area:1/1}
-.wcount:focus{outline:none}
+.wcount:focus,.wajak:focus{outline:none}
+/* Undangan klien yang belum punya ucapan: ajakan menggantikan "0 ucapan & doa". */
+.wajak{margin:0;text-align:center;text-wrap:balance;font:400 clamp(23px,2.4vw,32px)/1.4 var(--f-d);color:var(--deep)}
+.wish-grid > div:has(> .wajak:not([hidden])){align-self:center}
 /* Undangan klien: daftar ucapan gagal dimuat dari server. */
 .wfail{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px;font-size:var(--fs-small);color:var(--slate-2)}
 .wlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
@@ -695,6 +698,7 @@ html.lb-open{overflow:hidden}
         </form>
         <div>
           <p class="wcount rv" tabindex="-1"><b id="wCount"><span>0</span></b><span>ucapan &amp; doa</span></p>
+          <p class="wajak rv" id="wAjak" tabindex="-1" hidden>Jadilah yang pertama mengirim doa</p>
           <p class="wfail" id="wFail" hidden><span id="wFailMsg">Ucapan belum bisa dimuat.</span><button class="btn btn-line sm" id="wRetry" type="button" aria-describedby="wFailMsg">Coba lagi</button></p>
           <ol class="wlist" id="wList"></ol>
           <!-- Hanya ucapan yang baru dikirim yang diumumkan ke pembaca layar; daftar di atas tidak ber-aria-live karena dirender ulang seluruhnya. -->
@@ -1269,7 +1273,7 @@ const ago = (t) => {
   for (const [u, n] of [["day", 86400], ["hour", 3600], ["minute", 60]]) if (Math.abs(s) >= n) return rtf.format(Math.round(s / n), u);
   return "baru saja";
 };
-let shown = 5;
+let shown = 5, wishFailed = false, wishSiap = false; // wishSiap: daftar dari server sudah pernah termuat
 function renderWishes(fresh) {
   const all = ACARA.aktif ? ACARA.ucapan : [...store.get("wishes", []), ...SEED];
   $("#wList").replaceChildren(...all.slice(0, shown).map((w, i) => {
@@ -1285,6 +1289,9 @@ function renderWishes(fresh) {
     return li;
   }));
   swap($("#wCount"), String(ACARA.aktif ? ACARA.jumlahUcapan : all.length));
+  const kosong = wishSiap && !ACARA.jumlahUcapan;
+  $("#wAjak").hidden = !kosong;
+  $(".wcount").hidden = wishFailed || kosong;
   $("#wMore").hidden = all.length <= shown && !(ACARA.aktif && ACARA.adaLagi);
 }
 $("#wMore").addEventListener("click", async () => {
@@ -1334,22 +1341,21 @@ $("#wishForm").addEventListener("submit", async (e) => {
 });
 // Undangan klien: daftar ucapan dimuat dari server. Bila gagal, jumlah ucapan diganti pesan dan tombol "Coba lagi",
 // bukan "0 ucapan" yang menyesatkan; tanpa toast, karena saat itu sampul biasanya masih tertutup.
-let wishFailed = false, wishLoad = null;
+let wishLoad = null;
 function loadWishes() {
   return wishLoad ??= (async () => {
     const retry = $("#wRetry"), fokus = document.activeElement === retry;
     retry.disabled = true;
     retry.textContent = "Memuat…";
-    try { await ACARA.muatUcapan(); wishFailed = false; }
+    try { await ACARA.muatUcapan(); wishFailed = false; wishSiap = true; }
     catch { wishFailed = true; }
     retry.disabled = false;
     retry.textContent = "Coba lagi";
-    $(".wcount").hidden = wishFailed;
     $("#wFail").hidden = !wishFailed;
     renderWishes();
     // Tombol yang tadi difokus sempat nonaktif sehingga fokusnya hilang: pindahkan ke jumlah ucapan bila berhasil, atau
     // kembali ke tombol bila gagal lagi.
-    if (fokus && document.activeElement === document.body) (wishFailed ? retry : $(".wcount")).focus();
+    if (fokus && document.activeElement === document.body) (wishFailed ? retry : $("#wAjak").hidden ? $(".wcount") : $("#wAjak")).focus();
     wishLoad = null;
   })();
 }
