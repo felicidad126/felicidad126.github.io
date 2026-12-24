@@ -829,7 +829,7 @@ function fitCover() {
   const tight = () => two ? need() > top.clientHeight : $(".cv-ph").clientHeight < innerHeight * 0.36;
   for (let n = 0; n < 40 && fs > 26 && tight(); n++) { fs *= 0.95; mast.style.fontSize = `${fs}px`; }
 }
-const fitAll = () => { fitCover(); 
+const fitAll = () => { fitCover();
   // Nomor rekening di semua kartu memakai ukuran yang sama, yaitu yang terkecil.
   const no = $$(".a-n:not(.addr)"); no.forEach((el) => fitLine(el, 0.6));
   const kecil = Math.min(...no.map((el) => parseFloat(getComputedStyle(el).fontSize)));
