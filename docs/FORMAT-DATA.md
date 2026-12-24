@@ -50,7 +50,7 @@ webp/<file>.webp    WebP
 webp/<file>-480.webp  WebP 480 px (sampul dan foto mempelai)
 ```
 
-`focus` (opsional) menjadi `object-position`, selalu dua persen dipisah satu spasi (`"50% 30%"`). Tanpa `focus`, posisi bawaan tema yang dipakai. Tanpa `alt`, dibuat otomatis ("Foto Laras dan Bima 3").
+`focus` (opsional) menjadi `object-position`, selalu dua persen dipisah satu spasi (`"50% 30%"`). Tanpa `focus`, posisi bawaan tema yang dipakai. Di sampul Biru Kabut pada layar lebar, fokus yang lebih rendah dari tengah (di atas 50%) juga menggeser foto naik, supaya wajah tidak tertutup nama. Tanpa `alt`, dibuat otomatis ("Foto Laras dan Bima 3").
 
 ### Turunan
 
