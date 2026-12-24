@@ -120,6 +120,7 @@ img{display:block;max-width:100%}
 main:focus{outline:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 h1,h2,h3,p,figure,blockquote{margin:0}
+p{text-wrap:pretty}
 .wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
 .kick{font:600 12px/1.35 var(--f-t);letter-spacing:.24em;text-transform:uppercase;color:var(--cob)}
 .hd{text-align:center;display:grid;justify-items:center;gap:10px;margin-bottom:clamp(30px,5vw,52px)}
@@ -230,7 +231,7 @@ html.motion .rv.in,html.calm .rv.in,html.motion .menu.rv.in,html.motion .grid .r
 .g-date .sep{display:none}
 .g-photo{position:relative;flex:1 1 auto;min-height:118px;width:min(100%,400px);display:flex}
 .frame{position:relative;flex:1;padding:var(--fp,20px);border-radius:16px;background:var(--tile) 0 0/calc(var(--fp,20px) * 2) calc(var(--fp,20px) * 2),var(--wash);box-shadow:0 22px 40px -22px rgba(22,40,90,.55)}
-.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;border-radius:4px;box-shadow:0 0 0 3px var(--white),0 0 0 4.5px var(--cob)}
+.frame img{width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 0 0 3px var(--white),0 0 0 4.5px var(--cob)}.frame img[src^="../foto/"]{object-position:50% 62%}
 .g-photo .lemon{position:absolute;z-index:2;width:clamp(124px,38vw,200px)}
 .g-photo .lemon.a{top:clamp(-40px,-4.4svh,-24px);left:clamp(-40px,-7vw,-16px)}
 .g-photo .lemon.b{top:clamp(-40px,-4.4svh,-24px);right:clamp(-40px,-7vw,-16px);transform:scaleX(-1);width:clamp(104px,30vw,170px)}
@@ -289,7 +290,11 @@ html.motion .plate.in .rim,html.motion .plate.in img{transform:none;opacity:1}
 .role{font:600 12px/1.3 var(--f-t);letter-spacing:.24em;text-transform:uppercase;color:var(--cob)}
 .nick{font:400 clamp(46px,10vw,64px)/1 var(--f-s);color:var(--cob);margin-top:2px}
 .person h3{font:400 clamp(24px,4.4vw,30px)/1.2 var(--f-d)}
-.par{color:var(--ink-2);font-size:15px}
+.par{color:var(--ink-2);font-size:15px;text-wrap:balance}
+.nw{display:inline-block}
+/* "& Ibu …" selalu mulai baris baru, supaya kedua mempelai sama susunannya. */
+.par .nw + .nw{display:block}
+@media (max-width:599px){.fam .nw + .nw{display:block}}
 .ig{display:inline-flex;align-items:center;gap:8px;font:500 14px/1 var(--f-t);color:var(--cob);padding:9px 14px;border-radius:999px;background:var(--sky)}
 .ig svg{width:16px;height:16px}
 .amp-big{font:italic 400 clamp(64px,10vw,110px)/1 var(--f-d);color:var(--coral);user-select:none}
@@ -408,7 +413,7 @@ select.inp{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
 /* Undangan klien: kiriman sedang menunggu jawaban server. */
 .form[aria-busy=true] [type=submit]{opacity:.6;cursor:progress}
 .err{color:var(--err);font-size:14px;font-weight:500}
-.note{font-size:12px;color:var(--ink-2);text-align:center}
+.note{font-size:12px;color:var(--ink-2);text-align:center;text-wrap:balance}
 /* Konfirmasi kehadiran ditutup setelah hari acara (undangan klien): catatan tampil, isian yang nonaktif diredupkan. */
 .tk-closed{padding:22px clamp(18px,5vw,30px) 0}
 .tk-closed:focus{outline:0}
@@ -426,7 +431,9 @@ select.inp{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
 .wcount{font:600 12px/1.3 var(--f-t);letter-spacing:.24em;text-transform:uppercase;color:var(--cob)}
 .wcount b{font:400 30px/1 var(--f-d);letter-spacing:0;margin-right:6px;display:inline-grid}
 .wcount b span{grid-area:1/1}
-.wcount:focus{outline:0}
+.wcount:focus,.ajak:focus{outline:0}
+.ajak{max-width:13em;margin-inline:auto;text-align:center;text-wrap:balance;font:400 clamp(24px,2.6vw,34px)/1.35 var(--f-d);color:var(--cob)}
+.wlist:has(> .ajak:not([hidden])){align-self:center}
 /* Undangan klien: daftar ucapan gagal dimuat dari server. */
 .wfail{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:14px;color:var(--ink-2)}
 #wList{list-style:none;margin:0;padding:0;display:grid;gap:14px}
@@ -444,10 +451,10 @@ select.inp{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
 .kasih{background:var(--paper)}
 .kasih .lead{margin:0 auto clamp(28px,4vw,40px);text-align:center}
 .gifts{list-style:none;margin:0 auto;padding:0;display:grid;gap:18px;max-width:1040px}
-.gift{position:relative;display:grid;justify-items:center;gap:6px;text-align:center;background:var(--white);border-radius:18px;padding:34px 22px 26px;overflow:hidden;box-shadow:0 22px 36px -26px rgba(22,40,90,.55),inset 0 0 0 1px var(--line)}
+.gift{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:6px;text-align:center;background:var(--white);border-radius:18px;padding:34px 22px 26px;overflow:hidden;box-shadow:0 22px 36px -26px rgba(22,40,90,.55),inset 0 0 0 1px var(--line)}
 .gift::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,var(--cob) 0 14px,var(--white) 14px 28px)}
 .gift .kick{color:var(--ink-2)}
-.gift .val{font:400 clamp(24px,5vw,30px)/1.2 var(--f-d);color:var(--cob);letter-spacing:.02em;white-space:nowrap}
+.gift .val{max-width:100%;font:400 clamp(24px,5vw,30px)/1.2 var(--f-d);color:var(--cob);letter-spacing:.02em;white-space:nowrap}
 .gift .val.addr{white-space:normal;text-wrap:balance;font-size:20px;line-height:1.35}
 .gift .nm{font-size:14px;color:var(--ink-2);margin-bottom:10px}
 
@@ -455,7 +462,14 @@ select.inp{appearance:none;background:var(--field) url("data:image/svg+xml,%3Csv
 .close{position:relative;background:linear-gradient(180deg,#f9e2a8 0%,#f6cf86 46%,#f1b77b 100%);text-align:center;overflow:hidden}
 .cl-photo{position:relative;height:clamp(300px,62svh,640px)}
 .cl-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+/* Layar lebar memotong foto tegak menjadi pita: ambil bagian atasnya, tempat wajah. */
 .cl-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(249,226,168,0) 50%,#f9e2a8 100%),linear-gradient(180deg,rgba(255,190,90,.12),rgba(255,190,90,0) 40%)}
+/* Layar lebar memotong foto tegak menjadi pita: ambil bagian atasnya (tempat wajah), dan gradasinya mulai lebih rendah. */
+@media (min-width:900px){
+  .cl-photo{height:clamp(420px,74svh,780px)}
+  .cl-photo img:not([src^="../foto/"]){object-position:50% 28%}
+  .cl-photo::after{background:linear-gradient(180deg,rgba(249,226,168,0) 74%,#f9e2a8 100%)}
+}
 .cl-in{position:relative;display:grid;justify-items:center;gap:16px;padding:10px 0 clamp(50px,8vw,80px)}
 .cl-in .lemon{width:min(280px,72vw)}
 .cl-in p{max-width:32em;color:var(--ink)}
@@ -589,7 +603,7 @@ html.lb-open{overflow:hidden}
           <p class="role rv">Mempelai Wanita</p>
           <p class="nick rv" style="--d:.08" aria-hidden="true" data-isi="bride.name">Laras</p>
           <h3 class="rv" style="--d:.14" data-isi="bride.fullName">Larasati Pramesti</h3>
-          <p class="par rv" style="--d:.2" data-isi="bride.parents">Putri dari Bapak Wiryo Hadi &amp; Ibu Sekar Arum</p>
+          <p class="par rv" style="--d:.2" data-isi-tampil="bride.family" data-isi="{bride.child} dari">Putri dari <span class="nw" data-isi-tampil="bride.father" data-isi="bride.father">Bapak Wiryo Hadi</span> <span class="nw" data-isi-tampil="bride.mother" data-isi="bride.mother"><span data-isi-tampil="bride.father">&amp; </span>Ibu Sekar Arum</span></p>
           <!-- handle Instagram contoh: teks biasa, bukan link (akun sungguhan diisi saat dipakai klien) -->
           <p class="ig rv" data-isi-tampil="bride.instagram" style="--d:.26"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg><span data-isi="bride.instagramHandle"><span class="sr">Instagram </span>@laras.contoh</span></p>
         </article>
@@ -599,7 +613,7 @@ html.lb-open{overflow:hidden}
           <p class="role rv">Mempelai Pria</p>
           <p class="nick rv" style="--d:.08" aria-hidden="true" data-isi="groom.name">Bima</p>
           <h3 class="rv" style="--d:.14" data-isi="groom.fullName">Bima Arya Nugraha</h3>
-          <p class="par rv" style="--d:.2" data-isi="groom.parents">Putra dari Bapak Arif Hidayat &amp; Ibu Siti Aminah</p>
+          <p class="par rv" style="--d:.2" data-isi-tampil="groom.family" data-isi="{groom.child} dari">Putra dari <span class="nw" data-isi-tampil="groom.father" data-isi="groom.father">Bapak Arif Hidayat</span> <span class="nw" data-isi-tampil="groom.mother" data-isi="groom.mother"><span data-isi-tampil="groom.father">&amp; </span>Ibu Siti Aminah</span></p>
           <p class="ig rv" data-isi-tampil="groom.instagram" style="--d:.26"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg><span data-isi="groom.instagramHandle"><span class="sr">Instagram </span>@bima.contoh</span></p>
         </article>
       </div>
@@ -751,6 +765,7 @@ html.lb-open{overflow:hidden}
         </form>
         <div class="wlist rv" style="--d:.12">
           <p class="wcount" tabindex="-1"><b id="wCount"></b>ucapan masuk</p>
+          <p class="ajak" id="wAjak" tabindex="-1" hidden>Jadilah yang pertama mengirim doa</p>
           <p class="wfail" id="wFail" hidden><span id="wFailMsg">Ucapan belum bisa dimuat.</span><button class="btn btn-line sm" type="button" id="wRetry" aria-describedby="wFailMsg">Coba lagi</button></p>
           <ul id="wList"></ul>
           <!-- Hanya ucapan yang baru dikirim yang diumumkan ke pembaca layar; daftar di atas tidak ber-aria-live karena dirender ulang seluruhnya. -->
@@ -774,14 +789,14 @@ html.lb-open{overflow:hidden}
   </section>
 
   <section class="close" aria-labelledby="h-close">
-    <figure class="cl-photo"><picture><source type="image/webp" data-isi-foto="gallery.5 | cover" srcset="../foto/webp/galeri-6.webp"><img data-isi-foto="gallery.5 | cover" src="../foto/galeri-6.jpg" alt="Laras dan Bima berjalan berdua di sawah terasering saat matahari terbenam" loading="lazy"></picture></figure>
+    <figure class="cl-photo"><picture><source type="image/webp" data-isi-foto="gallery.5 | cover" srcset="../foto/webp/galeri-6.webp 560w, ../foto/hd/galeri-6.jpg 1600w" sizes="100vw"><img data-isi-foto="gallery.5 | cover" src="../foto/galeri-6.jpg" srcset="../foto/galeri-6.jpg 560w, ../foto/hd/galeri-6.jpg 1600w" sizes="100vw" alt="Laras dan Bima berjalan berdua di sawah terasering saat matahari terbenam" loading="lazy"></picture></figure>
     <div class="cl-in wrap">
       <div class="lemon" data-lemon="divider" aria-hidden="true"></div>
       <p class="rv">Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
       <p class="wass rv" style="--d:.1" data-isi-salam="penutup">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
       <p class="kick rv" style="--d:.15">Kami yang Berbahagia</p>
       <h2 class="cl-names rv" id="h-close" style="--d:.2"><span data-isi="bride.name">Laras</span> <span class="amp">&amp;</span> <span data-isi="groom.name">Bima</span></h2>
-      <p class="fam rv" style="--d:.28"><span data-isi-tampil="bride.family" data-isi="bride.family">Keluarga Bapak Wiryo Hadi &amp; Ibu Sekar Arum<br></span><span data-isi-tampil="groom.family" data-isi="groom.family">Keluarga Bapak Arif Hidayat &amp; Ibu Siti Aminah</span></p>
+      <p class="fam rv" style="--d:.28"><span data-isi-tampil="bride.family">Keluarga <span class="nw" data-isi-tampil="bride.father" data-isi="bride.father">Bapak Wiryo Hadi</span> <span class="nw" data-isi-tampil="bride.mother" data-isi="bride.mother"><span data-isi-tampil="bride.father">&amp; </span>Ibu Sekar Arum</span><br></span><span data-isi-tampil="groom.family">Keluarga <span class="nw" data-isi-tampil="groom.father" data-isi="groom.father">Bapak Arif Hidayat</span> <span class="nw" data-isi-tampil="groom.mother" data-isi="groom.mother"><span data-isi-tampil="groom.father">&amp; </span>Ibu Siti Aminah</span></span></p>
     </div>
     <div class="waves" aria-hidden="true">
       <svg class="w2" viewBox="0 0 1600 80" preserveAspectRatio="none"><path d="M0 34Q100 14 200 34T400 34T600 34T800 34T1000 34T1200 34T1400 34T1600 34V80H0Z" fill="#4a78cc" opacity=".7"/></svg>
@@ -1385,6 +1400,7 @@ const ago = (t) => {
   return "baru saja";
 };
 let shown = 5;
+let wishFailed = false, wishLoad = null, wishSiap = !ACARA.aktif;
 function renderWishes(fresh) {
   const all = ACARA.aktif ? ACARA.ucapan : [...store.get("wishes", []), ...SEED];
   $("#wList").replaceChildren(...all.slice(0, shown).map((w, i) => {
@@ -1400,6 +1416,9 @@ function renderWishes(fresh) {
     return li;
   }));
   swap($("#wCount"), String(ACARA.aktif ? ACARA.jumlahUcapan : all.length));
+  const kosong = ACARA.aktif && !ACARA.jumlahUcapan;
+  $(".wcount").hidden = wishFailed || (wishSiap && kosong);
+  $("#wAjak").hidden = wishFailed || !wishSiap || !kosong;
   $("#wMore").hidden = all.length <= shown && !(ACARA.aktif && ACARA.adaLagi);
 }
 $("#wMore").addEventListener("click", async () => {
@@ -1449,22 +1468,20 @@ $("#wishForm").addEventListener("submit", async (e) => {
 });
 // Undangan klien: daftar ucapan dimuat dari server. Bila gagal, jumlah ucapan diganti pesan dan tombol "Coba lagi",
 // bukan "0 ucapan" yang menyesatkan; tanpa toast, karena saat itu sampul biasanya masih tertutup.
-let wishFailed = false, wishLoad = null;
 function loadWishes() {
   return wishLoad ??= (async () => {
     const retry = $("#wRetry"), fokus = document.activeElement === retry;
     retry.disabled = true;
     retry.textContent = "Memuat…";
-    try { await ACARA.muatUcapan(); wishFailed = false; }
+    try { await ACARA.muatUcapan(); wishFailed = false; wishSiap = true; }
     catch { wishFailed = true; }
     retry.disabled = false;
     retry.textContent = "Coba lagi";
-    $(".wcount").hidden = wishFailed;
     $("#wFail").hidden = !wishFailed;
     renderWishes();
     // Tombol yang tadi difokus sempat nonaktif sehingga fokusnya hilang: pindahkan ke jumlah ucapan bila berhasil, atau
     // kembali ke tombol bila gagal lagi.
-    if (fokus && document.activeElement === document.body) (wishFailed ? retry : $(".wcount")).focus();
+    if (fokus && document.activeElement === document.body) (wishFailed ? retry : $(".wcount").hidden ? $("#wAjak") : $(".wcount")).focus();
     wishLoad = null;
   })();
 }

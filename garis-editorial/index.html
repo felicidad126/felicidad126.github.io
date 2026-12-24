@@ -45,12 +45,16 @@ html{-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 html,body{margin:0}
+/* Angka setinggi huruf besar: di angka gaya lama Cormorant, "1" terbaca seperti huruf I. !important karena singkatan font mengembalikannya. */
+*{font-variant-numeric:lining-nums!important}
+.cd *,.film-nav .count *,.acct .no{font-variant-numeric:lining-nums tabular-nums!important}
 body{background:var(--deep);color:var(--mist);font:400 var(--fs-body)/1.6 var(--sans);overflow-x:hidden}
 body.locked{overflow:hidden;height:100svh}
 img{display:block;max-width:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 h1,h2,h3,p,figure,blockquote{margin:0}
+p{text-wrap:pretty}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
@@ -96,14 +100,14 @@ main>section>*{position:relative;z-index:1}
 .stack .back{position:absolute;inset:3% -2% -3% 4%;background:var(--paper-2);rotate:4deg;border-radius:3px}
 .polaroid{position:relative;background:var(--paper);padding:14px 14px 0;border-radius:3px;rotate:-3deg;box-shadow:0 24px 50px -24px #000c}
 .polaroid .ph{aspect-ratio:4/5}
-.polaroid .ph img{object-position:50% 80%}
+.polaroid .ph img[src^="../foto/"]{object-position:50% 80%}
 .polaroid{container-type:inline-size}
 .polaroid .cap{font:400 17cqw/1 var(--script);color:var(--ink);padding:5cqw 0 6cqw;white-space:nowrap;text-wrap:balance;text-align:center}
 .tape{position:absolute;left:50%;top:-14px;width:116px;height:30px;margin-left:-58px;background:var(--tape);rotate:-2deg;z-index:2}
 .gate .when{margin-top:28px;font:500 var(--fs-sub)/1.2 var(--serif);color:var(--mist)}
 .gate .where{font:italic 500 var(--fs-label)/1.3 var(--serif);color:var(--peri);margin-top:2px}
 .gate .to{margin-top:20px;font-size:var(--fs-small);color:var(--peri)}
-.gate .guest{font:500 var(--fs-num)/1.2 var(--serif);color:var(--gold);margin:2px 0 22px;max-width:340px;overflow-wrap:anywhere}
+.gate .guest{font:500 var(--fs-num)/1.2 var(--serif);color:var(--gold);margin:2px auto 22px;max-width:340px;overflow-wrap:anywhere}
 @media (max-height:860px){.stack{width:min(250px,62vw)}.gate .lede{margin-bottom:20px}}
 @media (max-height:780px){.stack{width:min(222px,57vw)}}
 @media (max-height:720px){.stack{width:min(200px,54vw)}.gate .lede{margin-bottom:14px}.gate .when{margin-top:18px;font-size:var(--fs-lede)}.gate .guest{margin-bottom:14px}}
@@ -178,7 +182,9 @@ main:focus{outline:none}
 .groom .who{text-align:right}
 .who .role{font:italic 500 var(--fs-label)/1.2 var(--serif);color:var(--peri)}
 .who .name{font-size:var(--fs-hand-l);color:var(--gold);margin:2px 0 8px;overflow-wrap:anywhere}
-.who .full{font:600 var(--fs-small)/1.35 var(--sans);color:var(--mist)}
+.who .full{font:600 var(--fs-small)/1.35 var(--sans);color:var(--mist);text-wrap:balance}
+/* "& Ibu …" selalu mulai baris baru, supaya kedua mempelai sama susunannya. */
+.who .nw + .nw{display:block}
 .who .par{font-size:var(--fs-small);line-height:1.5;color:var(--peri);margin-top:8px}
 /* nama satu kata yang terlalu panjang untuk kolomnya: foto di atas, nama di bawah */
 .person.long{grid-template-columns:minmax(0,1fr);justify-items:center}
@@ -212,7 +218,7 @@ main:focus{outline:none}
 .sheet .ad{font-size:var(--fs-small);line-height:1.5;color:var(--ink-soft);margin:4px auto 0;max-width:290px}
 /* bidang ketuk 44 px: padding atas ditambah, margin dikurangi sebanyak itu (letak teks dan garis bawah tetap) */
 .sheet .link{margin-top:10px;padding-top:14px;color:var(--ink)}
-.sheet .note{font:italic 500 var(--fs-lede)/1.3 var(--serif);color:var(--ink-soft);margin-top:46px}
+.sheet .note{font:italic 500 var(--fs-lede)/1.3 var(--serif);color:var(--ink-soft);margin-top:46px;text-wrap:balance}
 
 /* galeri: film strip yang digeser sendiri, berhenti tepat di tiap foto */
 .gallery{background:var(--deep);padding:110px 0 100px}
@@ -266,9 +272,9 @@ main:focus{outline:none}
 .sel::before{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:2px dotted #8a8fa6;pointer-events:none}
 .sel:focus-within::before{border-bottom:2px solid var(--gold)}
 .sel::after{content:"";position:absolute;right:4px;top:calc(50% - 1px);width:7px;height:7px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);rotate:45deg;translate:0 -70%;pointer-events:none}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 6px}
 .chip input{position:absolute;opacity:0;pointer-events:none}
-.chip span{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;background:var(--paper-2);font:600 var(--fs-small)/1 var(--sans);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:10px 13px;border-radius:999px;background:var(--paper-2);font:600 var(--fs-small)/1 var(--sans);cursor:pointer;transition:background .2s,color .2s,transform .2s}
 .chip span:hover{transform:translateY(-1px)}
 .chip input:checked+span{background:var(--ink);color:var(--paper)}
 .reply textarea.blank{width:100%;resize:none;height:96px;font-size:var(--fs-label);line-height:32px;border:0;background:repeating-linear-gradient(transparent 0 31px,#c9c3b4 31px 32px);padding:0 2px}
@@ -305,6 +311,7 @@ main:focus{outline:none}
 .note-slip .from b{font:400 var(--fs-hand-s)/1 var(--script)}
 .note-slip .from small{font-size:var(--fs-meta);color:var(--ink-soft)}
 .count{text-align:center;font:italic 500 var(--fs-label)/1.3 var(--serif);color:var(--peri);margin-top:22px}
+.count.ajak{margin:0;font-size:var(--fs-lede);text-wrap:balance}
 /* undangan klien: tombol "Coba lagi" (daftar doa gagal dimuat) dan "Muat doa lainnya" bergaya tautan; jumlah doa hanya
    difokus skrip */
 .wishes .link{min-height:44px;border:0;border-bottom:2px solid var(--gold);background:none;cursor:pointer}
@@ -345,7 +352,7 @@ main:focus{outline:none}
 .envelope.open .seal{opacity:0;pointer-events:none;transform:scale(.6)}
 /* Nama panjang jadi dua baris: bertambah ke bawah, tidak naik ke balik segel. */
 .pocket .lbl{position:absolute;left:0;right:0;bottom:22px;top:calc(100% - 22px - 1lh);text-align:center;font:italic 500 var(--fs-label)/1.2 var(--serif);color:var(--ink-soft)}
-.envelope .open-btn{margin-top:24px}
+.envelope .open-btn{display:flex;margin:24px auto 0;width:fit-content}
 .envelope.open .open-btn{display:none}
 
 /* penutup: surat terima kasih, pasangan surat pembuka. Memakai kelas .letter yang sama
@@ -521,7 +528,7 @@ main:focus{outline:none}
           <p class="role rv">Mempelai wanita</p>
           <p class="name script rv" data-isi="bride.name">Laras</p>
           <p class="full rv" data-isi="bride.fullName">Larasati Pramesti</p>
-          <p class="par rv" data-isi="bride.parents">Putri dari Bapak Wiryo Hadi &amp; Ibu Sekar Arum</p>
+          <p class="par rv" data-isi-tampil="bride.family" data-isi="{bride.child} dari">Putri dari <span class="nw" data-isi-tampil="bride.father" data-isi="bride.father">Bapak Wiryo Hadi</span> <span class="nw" data-isi-tampil="bride.mother" data-isi="bride.mother"><span data-isi-tampil="bride.father">&amp;&nbsp;</span>Ibu Sekar Arum</span></p>
         </div>
       </div>
       <span class="amp script rv" id="amp" aria-hidden="true">&amp;</span>
@@ -531,7 +538,7 @@ main:focus{outline:none}
           <p class="role rv">Mempelai pria</p>
           <p class="name script rv" data-isi="groom.name">Bima</p>
           <p class="full rv" data-isi="groom.fullName">Bima Arya Nugraha</p>
-          <p class="par rv" data-isi="groom.parents">Putra dari Bapak Arif Hidayat &amp; Ibu Siti Aminah</p>
+          <p class="par rv" data-isi-tampil="groom.family" data-isi="{groom.child} dari">Putra dari <span class="nw" data-isi-tampil="groom.father" data-isi="groom.father">Bapak Arif Hidayat</span> <span class="nw" data-isi-tampil="groom.mother" data-isi="groom.mother"><span data-isi-tampil="groom.father">&amp;&nbsp;</span>Ibu Siti Aminah</span></p>
         </div>
       </div>
     </section>
@@ -1205,6 +1212,7 @@ function renderWishes() {
 // menggantikan jumlah doa, juga setelah balasan terkirim. Tombolnya tetap elemen yang sama selama dicoba lagi.
 function renderCount(n) {
   const wc = $("#wCount");
+  wc.classList.toggle("ajak", wishLoad === "siap" && !n);
   // Undangan klien: daftar memuat 50 doa terbaru; selama server masih punya halaman berikutnya, "Muat doa lainnya" tampil.
   $(".wishes .more").hidden = !(wishLoad === "siap" && ACARA.adaLagi);
   if (wishLoad === "gagal" || wishLoad === "ulang") {
@@ -1212,7 +1220,7 @@ function renderCount(n) {
     const b = $("#wRetry", wc);
     b.disabled = wishLoad === "ulang";
     b.textContent = b.disabled ? "Memuat…" : "Coba lagi";
-  } else wc.textContent = wishLoad === "memuat" ? "Memuat doa…" : `${n} doa sudah masuk · doa Anda bisa dikirim lewat kartu balasan`;
+  } else wc.textContent = wishLoad === "memuat" ? "Memuat doa…" : n ? `${n} doa sudah masuk · doa Anda bisa dikirim lewat kartu balasan` : "Jadilah yang pertama mengirim doa lewat kartu balasan";
 }
 // fokus: tombol "Coba lagi" sedang difokus. Fokus lalu pindah ke jumlah doa (berhasil) atau ke tombolnya lagi (gagal),
 // supaya tidak jatuh ke <body>.

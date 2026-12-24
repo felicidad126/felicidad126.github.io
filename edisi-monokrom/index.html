@@ -67,12 +67,17 @@ main:focus,.done:focus,.wcount:focus,.note:focus{outline:none}
 .center{text-align:center}
 .sec{position:relative;padding:clamp(88px,11vw,156px) 0}
 .kick{margin:0 0 18px;font:500 11px/1.5 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--grey)}
-.title{margin:0;font:400 clamp(42px,7.6vw,104px)/1.02 var(--serif);letter-spacing:-.012em;color:var(--ink);overflow-wrap:break-word}
+.title{margin:0;font:400 clamp(42px,7.6vw,104px)/1.02 var(--serif);letter-spacing:-.012em;color:var(--ink);overflow-wrap:break-word;text-wrap:balance}
 .title em,.pname em,.names em,.pull em{font-style:italic}
 .stand{max-width:560px;margin:22px 0 0;font:italic 400 clamp(18px,2.1vw,24px)/1.5 var(--serif);color:var(--ink-2)}
 .center .stand{margin-inline:auto}
 .sec-h{margin-bottom:clamp(48px,7vw,96px)}
-.note{margin:14px 0 0;font:400 12px/1.5 var(--sans);color:var(--grey)}
+p{text-wrap:pretty}
+.nw{display:inline-block}
+/* "& Ibu …" selalu mulai baris baru, supaya kedua mempelai sama susunannya. */
+.parents .nw + .nw{display:block}
+@media (max-width:599px){.fam .nw + .nw{display:block}}
+.note{margin:14px 0 0;font:400 12px/1.5 var(--sans);color:var(--grey);text-wrap:balance}
 
 /* ---------- Tombol ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 30px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .35s ease,color .35s ease}
@@ -127,7 +132,7 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 .mast .amp{font-style:italic;padding:0 .04em}
 .cv-ph{position:relative;margin:0;overflow:hidden;min-height:0;background:var(--paper-3)}
 .cv-ph .kb,.cv-ph .dr{position:absolute;inset:0}
-.cv-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 61%;filter:var(--silver)}
+.cv-ph img{width:100%;height:100%;object-fit:cover;filter:var(--silver)}.cv-ph img[src^="../foto/"]{object-position:50% 61%}
 .cv-bot{display:grid;justify-items:center;gap:clamp(3px,.7svh,8px);padding:clamp(14px,2.4svh,26px) var(--gut) max(clamp(16px,3.2svh,32px),env(safe-area-inset-bottom));text-align:center}
 .cv-date{margin:0;font:italic 400 clamp(16px,min(4.4vw,2.5svh),20px)/1.35 var(--serif);color:var(--ink)}
 .cv-to{margin:clamp(4px,1.1svh,12px) 0 0;font:400 12px/1.45 var(--sans);letter-spacing:.06em;color:var(--grey)}
@@ -195,7 +200,9 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 .tag{position:absolute;left:clamp(14px,3vw,28px);bottom:-18px;margin:0;padding:12px 18px;background:var(--paper);font:500 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .pname{margin:0;font:400 max(clamp(36px,11.6vw,44px),min(6.8vw,92px))/.98 var(--serif);letter-spacing:-.015em;color:var(--ink)}
 .pname em{display:block}
-.parents{margin:22px 0 0;font-size:16px;color:var(--ink-2)}
+/* Nama lengkap yang panjang (biasanya dengan gelar): huruf lebih kecil supaya tetap dua baris. */
+.pname.panjang{font-size:max(clamp(29px,9.4vw,38px),min(4.4vw,62px));line-height:1.04}
+.parents{margin:22px 0 0;font-size:16px;color:var(--ink-2);text-wrap:balance}
 .pq{margin:26px 0 0;padding-left:20px;border-left:1px solid var(--ink);font:italic 400 clamp(18px,1.8vw,22px)/1.5 var(--serif);color:var(--ink)}
 .ig{display:flex;align-items:center;gap:10px;margin:24px 0 0;font:500 12px/1 var(--sans);letter-spacing:.14em;color:var(--grey)}
 .ig svg{width:16px;height:16px}
@@ -347,7 +354,7 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 .rsvp-grid{display:grid;gap:0}
 .rsvp-ph{aspect-ratio:4/3}
 .card{position:relative;margin:-56px clamp(8px,4vw,40px) 0;padding:clamp(30px,5vw,56px) clamp(22px,4.4vw,56px);background:var(--card) var(--marble) center/cover no-repeat;box-shadow:0 30px 60px -40px rgba(21,19,17,.45);border:1px solid rgba(21,19,17,.08)}
-.title-s{margin:0;font:400 clamp(36px,5vw,58px)/1.05 var(--serif);color:var(--ink)}
+.title-s{text-wrap:balance;margin:0;font:400 clamp(36px,5vw,58px)/1.05 var(--serif);color:var(--ink)}
 .title-s em{font-style:italic}
 .sub{margin:14px 0 26px;font-size:15px}
 .fld{display:block;margin:0 0 20px;padding:0;border:0}
@@ -383,6 +390,8 @@ textarea.inp{min-height:110px;resize:vertical}
 /* ---------- Ucapan ---------- */
 .wish-grid{display:grid;gap:56px}
 .wcount{margin:0 0 6px;font:500 11px/1.4 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--grey)}
+.wcount.ajak{margin:0;text-align:center;text-wrap:balance;font:italic 400 clamp(24px,2.8vw,38px)/1.35 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink)}
+.wish-grid > div:has(> .ajak){align-self:center}
 #wishRetry{margin:8px 0 24px}
 #wishMore{margin-top:8px}
 .wl{border-top:1px solid var(--line);padding:24px 0}
@@ -395,16 +404,16 @@ textarea.inp{min-height:110px;resize:vertical}
 
 /* ---------- Tanda kasih ---------- */
 .accts{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
-.acct{display:grid;gap:6px;justify-items:center;padding:34px 8px;border-bottom:1px solid var(--line);text-align:center}
+.acct{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;justify-items:center;padding:34px 8px;border-bottom:1px solid var(--line);text-align:center}
 .a-l{margin:0;font:500 11px/1.3 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--grey)}
 .a-n{margin:4px 0 0;font:400 clamp(28px,3.4vw,38px)/1.15 var(--serif);letter-spacing:.02em;color:var(--ink)}
-.a-n:not(.addr){white-space:nowrap}
+.a-n:not(.addr){white-space:nowrap;max-width:100%}
 .a-n.addr{text-wrap:balance}
 .a-n.addr{font-size:clamp(20px,2.2vw,24px);font-style:italic;letter-spacing:0}
 .a-h{margin:0 0 14px;font-size:13px}
 @media (min-width:860px){
-  .accts{grid-auto-flow:column;grid-auto-columns:1fr;border:0}
-  .acct{border:0;padding:20px 28px}
+  .accts{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:0}
+  .acct{border:0;padding:20px 28px;grid-template-rows:auto 1fr auto auto;align-items:center}
   .acct+.acct{border-left:1px solid var(--line)}
 }
 
@@ -484,7 +493,7 @@ textarea.inp{min-height:110px;resize:vertical}
         </div>
         <div class="pt">
           <h3 class="pname split" id="h-bride" data-isi="bride.fullName">Larasati Pramesti</h3>
-          <p class="parents rv" data-isi-tampil="bride.parents" data-isi="bride.parents">Putri dari Bapak Wiryo Hadi &amp; Ibu Sekar Arum</p>
+          <p class="parents rv" data-isi-tampil="bride.family" data-isi="{bride.child} dari">Putri dari <span class="nw" data-isi-tampil="bride.father" data-isi="bride.father">Bapak Wiryo Hadi</span> <span class="nw" data-isi-tampil="bride.mother" data-isi="bride.mother"><span data-isi-tampil="bride.father">&amp; </span>Ibu Sekar Arum</span></p>
           <blockquote class="pq rv" style="--d:.1s" data-isi-tampil="demo">“Saya kira kami hanya sama-sama terlambat. Ternyata kami sedang menuju tempat yang sama.”</blockquote>
           <p class="ig rv" style="--d:.2s" data-isi-tampil="bride.instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span data-isi="bride.instagramHandle"><span class="sr">Instagram </span>@laras.contoh</span></p>
         </div>
@@ -497,7 +506,7 @@ textarea.inp{min-height:110px;resize:vertical}
         </div>
         <div class="pt">
           <h3 class="pname split" id="h-groom" data-isi="groom.fullName">Bima Arya Nugraha</h3>
-          <p class="parents rv" data-isi-tampil="groom.parents" data-isi="groom.parents">Putra dari Bapak Arif Hidayat &amp; Ibu Siti Aminah</p>
+          <p class="parents rv" data-isi-tampil="groom.family" data-isi="{groom.child} dari">Putra dari <span class="nw" data-isi-tampil="groom.father" data-isi="groom.father">Bapak Arif Hidayat</span> <span class="nw" data-isi-tampil="groom.mother" data-isi="groom.mother"><span data-isi-tampil="groom.father">&amp; </span>Ibu Siti Aminah</span></p>
           <blockquote class="pq rv" style="--d:.1s" data-isi-tampil="demo">“Hari itu kursinya tinggal dua. Sejak itu saya tidak pernah ingin duduk di tempat lain.”</blockquote>
           <p class="ig rv" style="--d:.2s" data-isi-tampil="groom.instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span data-isi="groom.instagramHandle"><span class="sr">Instagram </span>@bima.contoh</span></p>
         </div>
@@ -694,7 +703,7 @@ textarea.inp{min-height:110px;resize:vertical}
       <p class="salam2 rv" style="--d:.1s" data-isi-salam="penutup">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
       <p class="kick rv">Kami yang berbahagia</p>
       <h2 class="names split" id="h-close"><span data-isi="bride.name">Laras</span> <em>&amp;</em> <span data-isi="groom.name">Bima</span></h2>
-      <p class="fam rv" style="--d:.2s"><span data-isi-tampil="bride.family" data-isi="bride.family">Keluarga Bapak Wiryo Hadi &amp; Ibu Sekar Arum</span><span data-isi-tampil="groom.family" data-isi="groom.family"><br>Keluarga Bapak Arif Hidayat &amp; Ibu Siti Aminah</span></p>
+      <p class="fam rv" style="--d:.2s"><span data-isi-tampil="bride.family">Keluarga <span class="nw" data-isi-tampil="bride.father" data-isi="bride.father">Bapak Wiryo Hadi</span> <span class="nw" data-isi-tampil="bride.mother" data-isi="bride.mother"><span data-isi-tampil="bride.father">&amp; </span>Ibu Sekar Arum</span></span><span data-isi-tampil="groom.family"><br>Keluarga <span class="nw" data-isi-tampil="groom.father" data-isi="groom.father">Bapak Arif Hidayat</span> <span class="nw" data-isi-tampil="groom.mother" data-isi="groom.mother"><span data-isi-tampil="groom.father">&amp; </span>Ibu Siti Aminah</span></span></p>
     </div>
   </section>
 </main>
@@ -820,7 +829,12 @@ function fitCover() {
   const tight = () => two ? need() > top.clientHeight : $(".cv-ph").clientHeight < innerHeight * 0.36;
   for (let n = 0; n < 40 && fs > 26 && tight(); n++) { fs *= 0.95; mast.style.fontSize = `${fs}px`; }
 }
-const fitAll = () => { fitCover(); $$(".a-n:not(.addr)").forEach((el) => fitLine(el, 0.6)); };
+const fitAll = () => { fitCover(); 
+  // Nomor rekening di semua kartu memakai ukuran yang sama, yaitu yang terkecil.
+  const no = $$(".a-n:not(.addr)"); no.forEach((el) => fitLine(el, 0.6));
+  const kecil = Math.min(...no.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+  for (const el of no) el.style.fontSize = `${kecil}px`;
+};
 fitAll();
 addEventListener("resize", fitAll);
 document.fonts?.ready.then(fitAll);
@@ -949,7 +963,7 @@ function split(el) {
   walk(el);
 }
 // Nama lengkap: kata terakhir miring di baris sendiri. Jam acara: jam mulai besar, sisanya kecil.
-$$(".pname").forEach((h) => { h.innerHTML = h.innerHTML.replace(/ (\S+)$/, " <em>$1</em>"); });
+$$(".pname").forEach((h) => { h.classList.toggle("panjang", h.textContent.trim().length > 20); h.innerHTML = h.innerHTML.replace(/ (\S+)$/, " <em>$1</em>"); });
 $$(".ev-time").forEach((p) => { p.innerHTML = p.innerHTML.replace(/^(\S+) (.*)$/, '<span class="t">$1</span><span class="to">$2</span>'); });
 $$(".split").forEach(split);
 
@@ -1390,7 +1404,9 @@ const ago = (t) => {
 let wishFail = false;
 function renderWishes(fresh) {
   const list = ACARA.aktif ? ACARA.ucapan : [...store.get("wishes", []), ...SAMPLE];
-  $("#wishCount").textContent = wishFail ? "Ucapan belum bisa dimuat." : `${ACARA.aktif ? ACARA.jumlahUcapan : list.length} ucapan`;
+  const jumlah = ACARA.aktif ? ACARA.jumlahUcapan : list.length;
+  $("#wishCount").textContent = wishFail ? "Ucapan belum bisa dimuat." : jumlah ? `${jumlah} ucapan` : "Jadilah yang pertama mengirim doa";
+  $("#wishCount").classList.toggle("ajak", !wishFail && !jumlah);
   $("#wishRetry").hidden = !wishFail;
   $("#wishMore").hidden = wishFail || !ACARA.adaLagi;
   const box = $("#wishList");
@@ -1442,6 +1458,7 @@ $("#wishMore").addEventListener("click", async () => {
 });
 if (ACARA.aktif) {
   $("#wishCount").textContent = "Memuat ucapan…";
+  $("#wishCount").classList.remove("ajak");
   loadWishes();
 }
 // Seperti di form RSVP: pesan galat dan tandanya hilang begitu tamu memperbaiki isiannya.

@@ -173,7 +173,7 @@ main:focus{outline:none}
 .hero>.kicker{position:relative;z-index:1}
 .hero .ph{margin-top:26px;aspect-ratio:4/5}
 .hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#7a332233 0%,transparent 20%,transparent 45%,#7a3322e6 85%,var(--tera) 100%);pointer-events:none}
-.hero .names{position:relative;margin:-84px 0 0;padding:0 20px;font-size:clamp(48px,14vw,66px);line-height:1.04;text-shadow:0 2px 22px #4a1c1166}
+.hero .names{position:relative;margin:-84px 20px 0;font-size:clamp(48px,14vw,66px);line-height:1.04;text-shadow:0 2px 22px #4a1c1166}
 .cue{position:relative;width:1px;height:44px;margin:24px auto 0;background:linear-gradient(var(--ink-line),transparent)}
 .cue svg{position:absolute;left:50%;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;color:var(--ink)}
 /* Bergerak lewat transform (dijalankan compositor). Dulu memakai top, yang memicu layout dan gambar ulang tiap frame
@@ -193,7 +193,10 @@ main:focus{outline:none}
 .side::before{content:"";flex:1;width:1px;background:var(--brown-line)}
 .person h3{font:300 50px/1 var(--serif);margin:22px 0 0;color:var(--brown)}
 .full{margin-top:10px;font:600 11px/1.5 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--tera)}
-.par{margin:10px 0 0;color:var(--brown-2);font-size:14.5px;line-height:1.65}
+.par{margin:10px 0 0;color:var(--brown-2);font-size:14.5px;line-height:1.65;text-wrap:balance}
+p{text-wrap:pretty}
+.nw{display:inline-block}
+@media (max-width:599px){.fam .nw + .nw{display:block}}
 /* handle Instagram contoh: teks biasa, bukan link (akun sungguhan diisi saat dipakai klien) */
 .ig{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-weight:500;font-size:13px;color:var(--tera);text-decoration:none}
 .ig svg{width:16px;height:16px}
@@ -218,7 +221,7 @@ main:focus{outline:none}
 @media (max-width:359px){.dt span{letter-spacing:.12em}.dt b{padding:0 10px;font-size:62px}}
 .time{font-weight:500;font-size:14.5px;letter-spacing:.03em}
 .venue{margin-top:14px;font:400 21px/1.3 var(--serif)}
-.addr{max-width:28ch;margin:6px auto 22px;color:var(--ink-2);font-size:14.5px;line-height:1.6}
+.addr{max-width:28ch;margin:6px auto 22px;color:var(--ink-2);font-size:14.5px;line-height:1.6;text-wrap:balance}
 .actions{margin-top:32px}
 
 /* ---------- galeri ---------- */
@@ -259,7 +262,7 @@ main:focus{outline:none}
 .form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 .reply.closed .form{opacity:.55;pointer-events:none}
 #rsvpClosed:focus{outline:none}
-.note{margin:12px 0 0;text-align:center;font-size:12px;color:var(--brown-2)}
+.note{margin:12px 0 0;text-align:center;text-wrap:balance;font-size:12px;color:var(--brown-2)}
 .err{margin:6px 0 0;font-size:13px;color:var(--err)}
 .thanks{text-align:center;padding:10px 0}
 .thanks h3{margin:0;font:italic 300 36px/1.1 var(--serif);color:var(--tera)}
@@ -268,6 +271,7 @@ main:focus{outline:none}
 /* ---------- ucapan ---------- */
 .wish-form{max-width:400px;margin:28px auto 0;text-align:left}
 .count{margin:38px 0 4px}
+.count.ajak{font:italic 300 26px/1.35 var(--serif);letter-spacing:0;text-transform:none;text-wrap:balance}
 /* daftar ucapan gagal dimuat (undangan klien): tombol "Coba lagi" di bawah pesannya; jumlah ucapan hanya difokus skrip */
 .count .btn{display:flex;width:fit-content;min-height:44px;margin:12px auto 0}
 .count .btn:disabled{opacity:.6;cursor:progress}
@@ -289,7 +293,7 @@ main:focus{outline:none}
 .bank-2{margin-top:18px}
 .giftaddr{max-width:380px;margin:18px auto 0;--fp:32px 24px 28px;--fi:8px;background:var(--grain),var(--tera-2)}
 .giftaddr h3{margin:0;font:italic 300 26px/1.2 var(--serif)}
-.giftaddr p{margin:10px auto 18px;max-width:30ch;color:var(--ink-2);font-size:14.5px;line-height:1.6}
+.giftaddr p{text-wrap:balance;margin:10px auto 18px;max-width:30ch;color:var(--ink-2);font-size:14.5px;line-height:1.6}
 
 /* ---------- penutup ---------- */
 .closing{position:relative;background:var(--grain),var(--bata);color:var(--ink);text-align:center}
@@ -468,7 +472,7 @@ footer a{color:var(--ink)}
   .shell{display:grid;grid-template-columns:minmax(0,1fr) var(--col)}
   .stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:var(--grain),radial-gradient(90% 70% at 50% 30%,var(--tera-glow) 0%,transparent 70%),var(--tera);color:var(--ink);text-align:center}
   .stage .ph{--ph:min(60vh,560px);height:var(--ph);width:calc(var(--ph) * .75);max-width:100%;margin-inline:auto}
-  .stage .names{margin-top:30px;font-size:clamp(48px,4.4vw,72px);line-height:1}
+  .stage .names{max-width:calc(100% - 40px);margin-top:30px;font-size:clamp(48px,4.4vw,72px);line-height:1}
   .stage .kicker{margin-top:16px}
   /* nama sudah tampil di panel kiri: disembunyikan secara visual saja, tetap jadi judul bagi pembaca layar (pola .sr) */
   .hero .names{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -708,7 +712,7 @@ footer a{color:var(--ink)}
         <p class="rv" style="--d:.1s">Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
         <p class="salam rv" style="--d:.15s" data-isi-salam="penutup">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
         <div class="names rv" style="--d:.2s"><span data-isi="bride.name">Laras</span> <i>&amp;</i> <span data-isi="groom.name">Bima</span></div>
-        <div class="fam rv" style="--d:.3s">Kami yang berbahagia,<span data-isi-tampil="bride.family" data-isi="bride.family"><br>Keluarga Bapak Wiryo Hadi &amp; Ibu Sekar Arum</span><span data-isi-tampil="groom.family" data-isi="groom.family"><br>Keluarga Bapak Arif Hidayat &amp; Ibu Siti Aminah</span></div>
+        <div class="fam rv" style="--d:.3s">Kami yang berbahagia,<span data-isi-tampil="bride.family"><br>Keluarga <span class="nw" data-isi-tampil="bride.father" data-isi="bride.father">Bapak Wiryo Hadi</span> <span class="nw" data-isi-tampil="bride.mother" data-isi="bride.mother"><span data-isi-tampil="bride.father">&amp; </span>Ibu Sekar Arum</span></span><span data-isi-tampil="groom.family"><br>Keluarga <span class="nw" data-isi-tampil="groom.father" data-isi="groom.father">Bapak Arif Hidayat</span> <span class="nw" data-isi-tampil="groom.mother" data-isi="groom.mother"><span data-isi-tampil="groom.father">&amp; </span>Ibu Siti Aminah</span></span></div>
       </div>
     </section>
     <footer data-isi-tampil="demo">
@@ -836,6 +840,8 @@ for (const sky of $$("[data-sky]")) {
 }
 
 /* ---------- acara ---------- */
+// "No. 5" dan "Selatan 12000" tidak terpisah baris.
+const rapat = (t) => String(t ?? "").replace(/(\bNo\.(?= ?\d)|\p{L}(?= \d{5}\b)) /gu, "$1\u00a0");
 for (const card of $$("[data-event]")) {
   const ev = EVENT.events[card.dataset.event];
   const f = (k) => $(`[data-f="${k}"]`, card);
@@ -844,7 +850,7 @@ for (const card of $$("[data-event]")) {
   f("my").textContent = fmt(ev.startsAt, ev.timezone, { month: "long", year: "numeric" });
   f("time").textContent = `Pukul ${hm(ev.startsAt, ev.timezone)} – ${ev.endsAt ? hm(ev.endsAt, ev.timezone) : "Selesai"} ${TZ_ABBR[ev.timezone] ?? ""}`;
   f("venue").textContent = ev.venue;
-  f("addr").textContent = ev.address;
+  f("addr").textContent = rapat(ev.address);
   f("map").href = ev.mapsUrl;
 }
 // Google Calendar: dari mulai acara pertama (akad) sampai selesai acara terakhir (resepsi).
@@ -929,7 +935,8 @@ function fitLine(el, ratio = 0.6) {
   const max = parseFloat(getComputedStyle(el).fontSize), min = max * ratio;
   let fs = max;
   while (fs > min && el.scrollWidth > el.clientWidth + 1) el.style.fontSize = `${(fs = Math.max(min, fs - 1))}px`;
-  el.style.whiteSpace = el.scrollWidth > el.clientWidth + 1 ? "normal" : "";
+  // Muat: tetap "nowrap"; tanpa itu selisih kurang dari 1px masih memecah barisnya.
+  if (el.scrollWidth > el.clientWidth + 1) el.style.whiteSpace = "normal";
 }
 // Nama tamu ikut dikecilkan (paling kecil 70%) sebelum turun baris, supaya tombol sampul tetap terlihat di layar pendek.
 const fitNames = () => { $$(".gate .names, .stage .names, .hero .names, .person h3, .closing .names, .bank .no").forEach((el) => fitLine(el)); fitLine($("#guest"), 0.7);
@@ -1255,12 +1262,13 @@ function renderWishes(fresh) {
 // menggantikan jumlah ucapan, juga setelah ucapan terkirim. Tombolnya tetap elemen yang sama selama dicoba lagi.
 function renderCount(n) {
   const wc = $("#wCount");
+  wc.classList.toggle("ajak", wishLoad === "siap" && !n);
   if (wishLoad === "gagal" || wishLoad === "ulang") {
     if (!$("#wRetry", wc)) wc.innerHTML = `Ucapan belum bisa dimuat. <button class="btn btn-brown sm" type="button" id="wRetry"></button>`;
     const b = $("#wRetry", wc);
     b.disabled = wishLoad === "ulang";
     b.textContent = b.disabled ? "Memuat…" : "Coba lagi";
-  } else wc.textContent = wishLoad === "memuat" ? "Memuat ucapan…" : `${n} ucapan`;
+  } else wc.textContent = wishLoad === "memuat" ? "Memuat ucapan…" : n ? `${n} ucapan` : "Jadilah yang pertama mengirim doa";
 }
 // fokus: tombol "Coba lagi" sedang difokus. Fokus lalu pindah ke jumlah ucapan (berhasil) atau ke tombolnya lagi
 // (gagal), supaya tidak jatuh ke <body>.

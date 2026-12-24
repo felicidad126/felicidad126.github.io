@@ -51,8 +51,9 @@
     },
   };
   const LABEL_ACARA = { akad: "Akad Nikah", pemberkatan: "Pemberkatan", resepsi: "Resepsi" };
-  // "No. 5" dan "5 Januari" tidak boleh terpisah baris.
-  const POLA_RAPAT = new RegExp(`(\\bNo\\.(?= \\d)|\\b\\d{1,2}(?= (?:${BULAN.join("|")})\\b)) `, "g");
+  // "No. 5", "5 Januari", gelar ("Wibawa, S.T."), dan kode pos ("Selatan 12000") tidak boleh terpisah baris.
+  const POLA_RAPAT = new RegExp(`(\\bNo\\.(?= \\d)|\\b\\d{1,2}(?= (?:${BULAN.join("|")})\\b)|,(?= [A-Z][A-Za-z]{0,3}\\.)|\\p{L}(?= \\d{5}\\b)) `, "gu");
+  const TENGAH = "50% 50%";
   const POLA_SLUG = /^[a-z0-9]([a-z0-9-]{0,48}[a-z0-9])?$/;
   const POLA_DOMPET = /dompet|dana\b|ovo\b|gopay|shopeepay|linkaja|e-?wallet/i;
   // Foto tema selalu diambil dari folder foto/ dengan tiga versi: <nama>.jpg, hd/<nama>.jpg, webp/<nama>[-480].webp.
@@ -133,6 +134,7 @@
       p.instagramHandle = p.instagram ? `@${p.instagram}` : "";
       p.instagramUrl = p.instagram ? `https://instagram.com/${encodeURIComponent(p.instagram)}` : "";
       p.photo = foto(p.photo, p.fullName, `${k}.photo`);
+      if (p.photo?.focus === TENGAH) delete p.photo.focus; // Lihat langkah 4: potret memakai posisi bawaan tema.
     }
     d.couple = dua(d.bride.name, d.groom.name);
     d.coupleAnd = d.bride.name && d.groom.name ? `${d.bride.name} dan ${d.groom.name}` : d.couple;
@@ -303,7 +305,12 @@
       if (el.tagName === "IMG" && el.getAttribute("alt")) el.setAttribute("alt", f.alt);
       // object-position hanya berlaku untuk <img>; <meta property="og:image"> dan sejenisnya tidak diberi style.
       if (f.focus && el.tagName === "IMG") {
-        const gaya = (el.getAttribute("style") || "").replace(/object-position\s*:[^;]*;?/g, "").trim();
+        const lama = el.getAttribute("style") || "";
+        // Tepat di tengah berarti penggeser di portal belum disentuh: posisi bawaan tema dipakai, kecuali yang lebih rendah
+        // dari tengah (setelan khusus foto contoh; di foto lain bisa memotong kepala).
+        const y = /object-position\s*:\s*\S+\s+(\d+)%/.exec(lama)?.[1];
+        if (f.focus === TENGAH && !(y > 50)) continue;
+        const gaya = lama.replace(/object-position\s*:[^;]*;?/g, "").trim();
         el.setAttribute("style", `${gaya}${gaya && !gaya.endsWith(";") ? ";" : ""}object-position:${f.focus}`);
       }
     }

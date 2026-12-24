@@ -250,7 +250,11 @@ body.opened .deck-wrap{visibility:visible;opacity:1;transition:opacity .5s ease}
 .btn svg{width:16px;height:16px}
 /* Kiriman ke server sedang berjalan (undangan klien): tombol kirim nonaktif bertuliskan "Mengirim…". */
 form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
-.note{margin:10px 0 0;font:italic 13px/1.45 var(--f-serif);color:var(--ink-2)}
+p{text-wrap:pretty}
+.nw{display:inline-block}
+/* "& Ibu …" selalu mulai baris baru, supaya kedua mempelai sama susunannya. */
+.pparents .nw + .nw{display:block}
+.note{margin:10px 0 0;font:italic 13px/1.45 var(--f-serif);color:var(--ink-2);text-wrap:balance}
 /* Salam klien selain Islam dan batas waktu balasan; di demo kosong. */
 .salam{margin:10px 0 0;font:500 17px/1.4 var(--f-serif);color:var(--ink)}
 .salam:empty,.note:empty{display:none}
@@ -264,7 +268,7 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 .lead{margin:12px 0 0;font:italic 15px/1.5 var(--f-serif);color:var(--ink-2);max-width:26ch}
 .names{margin:.2em 0 0;font:400 clamp(40px,14cqw,60px)/1.1 var(--f-script);color:var(--ink);display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.18em}
 .names i{font:italic 400 .5em/1 var(--f-serif);color:var(--gold)}
-.full{margin:8px 0 0;font:11px/1.6 var(--f-cap);letter-spacing:var(--ls-1);text-transform:uppercase;color:var(--ink-2)}
+.full{text-wrap:balance;margin:8px 0 0;font:11px/1.6 var(--f-cap);letter-spacing:var(--ls-1);text-transform:uppercase;color:var(--ink-2)}
 .when{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
 .when span{font:italic 15px/1.3 var(--f-serif);color:var(--ink-2)}
 .when b{font:400 22px/1.2 var(--f-cap);letter-spacing:var(--ls-2);color:var(--ink)}
@@ -325,7 +329,7 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 .ev h3{margin:0;font:400 34px/1.1 var(--f-script);color:var(--ink)}
 .ev .time{margin:4px 0 0;font:13px/1.5 var(--f-cap);letter-spacing:var(--ls-1);color:var(--gold)}
 .ev .venue{margin:4px 0 0;font:500 17px/1.3 var(--f-serif)}
-.ev .addr2{margin:2px 0 0;font:15px/1.45 var(--f-serif);color:var(--ink-2)}
+.ev .addr2{text-wrap:balance;margin:2px 0 0;font:15px/1.45 var(--f-serif);color:var(--ink-2)}
 /* Setinggi 44 px (area sentuh): padding atas 8 px diimbangi margin atas yang 8 px lebih kecil, jadi teks, garis bawah,
    dan tata letaknya sama seperti saat tautan ini 36 px. */
 .link{display:inline-flex;align-items:center;gap:6px;margin-top:-2px;padding-top:8px;min-height:44px;font:13px/1 var(--f-cap);letter-spacing:var(--ls-1);text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid #3b322b66;transition:border-color .2s}
@@ -345,7 +349,7 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 .window::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 2px 3px 5px #3b322b66,inset -1px -1px 0 #ffffffa6;pointer-events:none}
 .amp{font:italic 30px/1 var(--f-serif);color:var(--gold);align-self:center;margin-top:-30px}
 .pname{margin:12px 0 0;font:400 40px/1 var(--f-script);color:var(--ink)}
-.pfull{margin:6px 0 0;font:11px/1.5 var(--f-cap);letter-spacing:var(--ls-1);text-transform:uppercase;color:var(--ink)}
+.pfull{text-wrap:balance;margin:6px 0 0;font:11px/1.5 var(--f-cap);letter-spacing:var(--ls-1);text-transform:uppercase;color:var(--ink)}
 .pparents{margin:6px 0 0;font:italic 15px/1.45 var(--f-serif);color:var(--ink-2)}
 /* Instagram contoh sebagai teks biasa: tautan ke instagram.com bisa membuka akun milik orang lain. */
 .ig{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font:13px/1.4 var(--f-serif);color:var(--ink-2)}
@@ -450,6 +454,7 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
   background:var(--grain),repeating-linear-gradient(-45deg,#ffffff38 0 5px,#0000 5px 10px),linear-gradient(#e6d6b6,#dcc8a2);
   clip-path:polygon(0 0,100% 0,97% 17%,100% 33%,97% 50%,100% 67%,97% 83%,100% 100%,0 100%,3% 83%,0 67%,3% 50%,0 33%,3% 17%);filter:drop-shadow(0 1px 1px #3b322b33)}
 .wcount{margin:10px 0 4px;font:11px/1.4 var(--f-cap);letter-spacing:var(--ls-2);text-transform:uppercase;color:var(--ink-2)}
+.wcount.ajak{margin-top:18px;font:italic 20px/1.4 var(--f-serif);letter-spacing:0;text-transform:none;text-wrap:balance}
 #wishRetry{margin:6px 0 14px}
 .wlist{width:100%;text-align:left}
 .wish{padding:12px 0;border-top:1px solid #9a8a7659}
@@ -469,7 +474,7 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
 .acct span{font:italic 15px/1.4 var(--f-serif);color:var(--ink-2)}
 /* 44 px (area sentuh); padding atas-bawah .acct 2 px lebih tipis, jadi kotak rekening tetap setinggi semula. */
 .copy{min-height:44px;padding:6px 14px;border:1px solid #3b322b80;background:transparent;border-radius:2px;font:11px/1 var(--f-cap);letter-spacing:var(--ls-1);text-transform:uppercase;color:var(--ink);cursor:pointer;transition:background-color .2s,border-color .2s}
-.acct.addr3 b{font:500 17px/1.35 var(--f-serif);letter-spacing:0;white-space:normal}
+.acct.addr3 b{font:500 17px/1.35 var(--f-serif);letter-spacing:0;white-space:normal;text-wrap:balance}
 
 /* 9 · Penutup: kartu catatan dengan tepi bawah kertas buatan tangan (deckle) */
 .c-note .paper{--p1:#fbf8f2;--p2:#f3ece1;padding-bottom:36px;
@@ -786,13 +791,13 @@ form[aria-busy="true"] [type="submit"]{opacity:.6;cursor:progress}
           <div class="pair">
             <figure class="person">
               <div class="window"><picture><source type="image/webp" data-isi-foto="bride.photo" srcset="../foto/webp/mempelai-wanita-480.webp 480w, ../foto/webp/mempelai-wanita.webp 640w" sizes="150px"><img data-isi-foto="bride.photo" src="../foto/mempelai-wanita.jpg" alt="Laras, mempelai wanita" style="object-position:50% 22%" loading="lazy" decoding="async"></picture></div>
-              <figcaption><h3 class="pname" data-isi="bride.name">Laras</h3><p class="pfull" data-isi="bride.fullName">Larasati Pramesti</p><p class="pparents" data-isi-tampil="bride.parents" data-isi="bride.parents">Putri dari Bapak Wiryo Hadi &amp; Ibu Sekar Arum</p>
+              <figcaption><h3 class="pname" data-isi="bride.name">Laras</h3><p class="pfull" data-isi="bride.fullName">Larasati Pramesti</p><p class="pparents" data-isi-tampil="bride.family" data-isi="{bride.child} dari">Putri dari <span class="nw" data-isi-tampil="bride.father" data-isi="bride.father">Bapak Wiryo Hadi</span> <span class="nw" data-isi-tampil="bride.mother" data-isi="bride.mother"><span data-isi-tampil="bride.father">&amp; </span>Ibu Sekar Arum</span></p>
                 <span class="ig" data-isi-tampil="bride.instagram" data-isi="bride.instagramHandle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@laras.contoh</span></figcaption>
             </figure>
             <span class="amp" aria-hidden="true">&amp;</span>
             <figure class="person">
               <div class="window"><picture><source type="image/webp" data-isi-foto="groom.photo" srcset="../foto/webp/mempelai-pria-480.webp 480w, ../foto/webp/mempelai-pria.webp 640w" sizes="150px"><img data-isi-foto="groom.photo" src="../foto/mempelai-pria.jpg" alt="Bima, mempelai pria" style="object-position:50% 25%" loading="lazy" decoding="async"></picture></div>
-              <figcaption><h3 class="pname" data-isi="groom.name">Bima</h3><p class="pfull" data-isi="groom.fullName">Bima Arya Nugraha</p><p class="pparents" data-isi-tampil="groom.parents" data-isi="groom.parents">Putra dari Bapak Arif Hidayat &amp; Ibu Siti Aminah</p>
+              <figcaption><h3 class="pname" data-isi="groom.name">Bima</h3><p class="pfull" data-isi="groom.fullName">Bima Arya Nugraha</p><p class="pparents" data-isi-tampil="groom.family" data-isi="{groom.child} dari">Putra dari <span class="nw" data-isi-tampil="groom.father" data-isi="groom.father">Bapak Arif Hidayat</span> <span class="nw" data-isi-tampil="groom.mother" data-isi="groom.mother"><span data-isi-tampil="groom.father">&amp; </span>Ibu Siti Aminah</span></p>
                 <span class="ig" data-isi-tampil="groom.instagram" data-isi="groom.instagramHandle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@bima.contoh</span></figcaption>
             </figure>
           </div>
@@ -957,6 +962,8 @@ if (SOFT) document.documentElement.classList.add("soft");
 const WIDE = matchMedia("(min-width: 900px)");
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+// "No. 5" dan "Selatan 12000" tidak terpisah baris.
+const rapat = (t) => String(t ?? "").replace(/(\bNo\.(?= ?\d)|\p{L}(?= \d{5}\b)) /gu, "$1\u00a0");
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 const EVENT = JSON.parse($("#data-undangan").textContent);
@@ -1048,7 +1055,7 @@ for (const k of ["akad", "resepsi"]) {
   const ev = EVENT.events[k];
   if (!ev) { $(".ev-sep").remove(); continue; } // satu acara saja
   // Tanggal di tiap acara hanya ditulis bila berbeda dari tanggal di kepala kartu.
-  $(`#ev-${k}`).innerHTML = `<h3>${esc(ev.label)}</h3><p class="time">${ev.dateLong === EVENT.date.long ? "" : `${ev.dateLong}<br>`}${ev.timeRangeZone}</p><p class="venue">${esc(ev.venue)}</p><p class="addr2">${esc(ev.address)}</p><a class="link" href="${esc(ev.mapsUrl)}" target="_blank" rel="noopener">Petunjuk arah ${ICON_OUT}</a>`;
+  $(`#ev-${k}`).innerHTML = `<h3>${esc(ev.label)}</h3><p class="time">${ev.dateLong === EVENT.date.long ? "" : `${ev.dateLong}<br>`}${ev.timeRangeZone}</p><p class="venue">${esc(ev.venue)}</p><p class="addr2">${esc(rapat(ev.address))}</p><a class="link" href="${esc(ev.mapsUrl)}" target="_blank" rel="noopener">Petunjuk arah ${ICON_OUT}</a>`;
 }
 $("#dateLine").textContent = EVENT.date.long;
 {
@@ -1658,8 +1665,9 @@ function renderWishes() {
     ? ACARA.ucapan.map((w) => ({ nama: w.name, pesan: w.msg, ket: stampDate(w.at) }))
     : [...mine.slice().reverse().map((w) => ({ ...w, ket: stampDate(w.waktu) })), ...SAMPLE_WISHES];
   const jumlah = ACARA.aktif ? ACARA.jumlahUcapan : all.length;
-  $("#wcount").textContent = wishFail ? "Ucapan belum bisa dimuat." : `${jumlah} ucapan`;
-  $("#wcountBtn").textContent = wishFail ? "" : `(${jumlah})`;
+  $("#wcount").textContent = wishFail ? "Ucapan belum bisa dimuat." : jumlah ? `${jumlah} ucapan` : "Jadilah yang pertama mengirim doa";
+  $("#wcount").classList.toggle("ajak", !wishFail && !jumlah);
+  $("#wcountBtn").textContent = wishFail || !jumlah ? "" : `(${jumlah})`;
   $("#wishRetry").hidden = !wishFail;
   $("#wlist").innerHTML = all.map((w) => `<div class="wish"><b>${esc(w.nama)}</b><p>${esc(w.pesan)}</p><small>${esc(w.ket)}</small></div>`).join("");
 }
@@ -1721,6 +1729,7 @@ function renderWishes() {
   renderWishes();
   if (ACARA.aktif) {
     $("#wcount").textContent = "Memuat ucapan…";
+    $("#wcount").classList.remove("ajak");
     $("#wcountBtn").textContent = "";
     load();
   }
