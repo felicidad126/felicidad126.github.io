@@ -14,7 +14,7 @@
  *      lebar) tidak punya petak di luar kotak atau sel kosong (kecuali desain temanya memang renggang); undangan paling
  *      sederhana (satu acara, tanpa jam selesai, batas RSVP, kisah, dan hadiah) juga terbuka; orang tua yang tidak lengkap
  *      tidak menyisakan "&"; data yang tidak sah (tautan peta bukan https, titik fokus, nama berkas foto) ditolak.
- *   6. Muat: di HP selebar 360 px, nama mempelai yang panjang dan nomor rekening 18 angka tampil utuh dalam satu baris,
+ *   6. Muat: di HP selebar 360 px dan laptop 1366 x 650, nama mempelai yang panjang dan nomor rekening 18 angka tampil utuh dalam satu baris,
  *      halamannya tidak melebar, dan tombol sampul ada di dalam layar.
  * Hasil isian ditulis ke uji-keluaran/ (diabaikan git). Dengan --foto, tangkapan layar HP dan galeri disimpan ke folder itu.
  * Butuh Playwright (sudah terpasang di lingkungan pengembangan).
@@ -344,35 +344,46 @@ async function ujiTema(browser, base, tema) {
   {
     const data = JSON.parse(JSON.stringify(UJI)), nomor = "821394712847198749";
     data.bride.name = "Kristiana"; data.groom.name = "Alexander"; data.gifts.accounts[0].number = nomor;
-    const page = await browser.newPage({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
-    await page.goto(`${base}/alat/`);
-    await page.addScriptTag({ path: LIB });
-    const html = await page.evaluate(({ html, data, folderTema }) => IsiUndangan.isiHtml(html, data, { folderTema }), { html: asli, data, folderTema: `/${tema}/` });
+    const pengisi = await browser.newPage();
+    await pengisi.goto(`${base}/alat/`);
+    await pengisi.addScriptTag({ path: LIB });
+    const html = await pengisi.evaluate(({ html, data, folderTema }) => IsiUndangan.isiHtml(html, data, { folderTema }), { html: asli, data, folderTema: `/${tema}/` });
+    await pengisi.close();
     fs.mkdirSync(path.join(REPO, "uji-keluaran", `${tema}-panjang`), { recursive: true });
     fs.writeFileSync(path.join(REPO, "uji-keluaran", `${tema}-panjang`, "index.html"), html);
+    // HP kecil dan laptop berlayar pendek.
+    await Promise.all([[360, 740], [1366, 650]].map(async ([lebar, tinggi]) => {
+    const hp = lebar < 700;
+    const page = await browser.newPage({ viewport: { width: lebar, height: tinggi }, isMobile: hp, hasTouch: hp, reducedMotion: "reduce" });
     await page.goto(`${base}/uji-keluaran/${tema}-panjang/`, { waitUntil: "load" });
     await page.waitForTimeout(1200);
-    const periksa = () => page.evaluate((nomor) => {
+    const periksa = () => page.evaluate(({ nomor, lebar }) => {
       const salah = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      if (innerWidth > 360) salah.push(`halaman melebar menjadi ${innerWidth} px`);
+      const isi = Math.max(innerWidth, document.documentElement.scrollWidth);
+      if (isi > lebar) salah.push(`halaman melebar menjadi ${isi} px`);
       while (w.nextNode()) {
         const n = w.currentNode, t = n.nodeValue.trim(), angka = t.replace(/\s/g, "") === nomor;
         if (!(angka || t === "Kristiana" || t === "Alexander") || n.parentElement.closest("script,.sr") || !n.parentElement.checkVisibility({ visibilityProperty: true })) continue;
+        // Judul yang hanya untuk pembaca layar (kotak 1px) tidak ikut diperiksa.
+        if ([n.parentElement, n.parentElement.closest("h1,h2,h3")].some((e) => e && e.offsetWidth === 1)) continue;
         const r = document.createRange(); r.selectNodeContents(n);
         const k = [...r.getClientRects()].filter((x) => x.width > 1);
-        if (k.some((x) => x.left < 0 || x.right > 360)) salah.push(`"${t}" keluar layar (${Math.round(k[0].left)} sampai ${Math.round(k[0].right)})`);
+        if (k.some((x) => x.left < 0 || x.right > lebar)) salah.push(`"${t}" keluar layar (${Math.round(k[0].left)} sampai ${Math.round(k[0].right)})`);
         if (angka && k.length > 1) salah.push(`nomor rekening patah menjadi ${k.length} baris`);
+        const kartu = angka && k.length && n.parentElement.closest("li,.gift,.acct,.bank")?.getBoundingClientRect();
+        if (kartu && (k[0].left < kartu.left + 8 || k[0].right > kartu.right - 8)) salah.push("nomor rekening menabrak tepi kartu");
       }
       return salah;
-    }, nomor);
+    }, { nomor, lebar });
     const tombol = page.locator("#openBtn, #open, #openInv, #seal, button:has-text('Buka Undangan')").first();
     const salah = await periksa(), kotak = await tombol.boundingBox();
-    if (kotak && kotak.y + kotak.height > 740) salah.push("tombol sampul di luar layar");
+    if (kotak && kotak.y + kotak.height > tinggi) salah.push("tombol sampul di luar layar");
     await tombol.click({ timeout: 5000 }).catch(() => salah.push("tombol sampul tidak bisa diketuk"));
     await page.waitForTimeout(2500);
     salah.push(...await periksa());
-    gagal.push(...new Set(salah.map((s) => `muat: ${s}`)));
+    gagal.push(...new Set(salah.map((s) => `muat, lebar ${lebar}: ${s}`)));
     await page.close();
+    }));
   }
   return { gagal, catatan };
 }
