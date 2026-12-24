@@ -1040,7 +1040,12 @@ function fitLine(el, ratio = 0.6) {
   el.style.whiteSpace = el.scrollWidth > el.clientWidth + 1 ? "normal" : "nowrap";
 }
 const NAMES = ".gate .names, .stage-txt .names, .hero .names, .person h3, .closing .names, .polaroid .cap, .bank .no";
-const fitNames = () => $$(NAMES).forEach((el) => fitLine(el));
+const fitNames = () => {
+  $$(NAMES).forEach((el) => fitLine(el));
+  // Nomor di semua kartu memakai ukuran yang sama, yaitu yang terkecil.
+  const no = $$(".bank .no"), kecil = Math.min(...no.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+  for (const el of no) el.style.fontSize = `${kecil}px`;
+};
 fitNames();
 document.fonts?.ready.then(fitNames);
 let fitRaf = 0;

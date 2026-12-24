@@ -981,6 +981,9 @@ function fitLine(el, ratio = 0.6) {
 // Nama mempelai yang tetap tidak muat di kolomnya: foto dan nama ditumpuk supaya kata tidak terpotong.
 function fitNames() {
   $$(".polaroid .cap, .acct .no").forEach((el) => fitLine(el));
+  // Nomor di semua kartu memakai ukuran yang sama, yaitu yang terkecil.
+  const no = $$(".acct .no"), kecil = Math.min(...no.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+  for (const el of no) el.style.fontSize = `${kecil}px`;
   for (const el of $$(".who .name")) {
     const person = el.closest(".person");
     person.classList.remove("long");
