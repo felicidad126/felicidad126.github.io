@@ -3,11 +3,13 @@
  * Uji pengikat data sebuah tema.
  *
  *   node alat/uji-tema.cjs biru-kabut [tema lain...] [--foto <folder>]
+ *   node alat/uji-tema.cjs semua          setiap folder yang halamannya punya blok data-undangan (dipakai GitHub Actions)
  *
  * Untuk setiap tema:
  *   1. Demo: halaman tema terbuka tanpa galat, dan blok data-undangan sama dengan normalisasi(contoh-data.json).
  *   2. Identik: diisi dengan data contoh, teks dan atribut halaman tidak berubah (alt dan aria-label hanya dicatat).
- *   3. Bersih: diisi dengan uji-data.json, tidak tersisa data contoh (Laras, Denpasar, ...) di luar skrip.
+ *   3. Bersih: diisi dengan uji-data.json, tidak tersisa data contoh (Laras, Denpasar, ...) di luar skrip, dan hasilnya
+ *      sama bila diisi di Node dengan jsdom, seperti cara portal menerbitkan undangan klien.
  *   4. Tampil: hasil isian terbuka tanpa galat, sampul bisa dibuka, nama dan tanggal baru tampil, foto termuat, dan
  *      sesudah sampul dibuka ada tepat satu h1 berisi nama mempelai baru.
  *   5. Batas: galeri 0 sampai 6 foto tetap bisa terbit dan terbuka tanpa galat, dan susunan galerinya (di HP dan layar
@@ -17,7 +19,7 @@
  *   6. Muat: di HP selebar 360 px dan laptop 1366 x 650, nama mempelai yang panjang dan nomor rekening 18 angka tampil utuh dalam satu baris,
  *      halamannya tidak melebar, dan tombol sampul ada di dalam layar.
  * Hasil isian ditulis ke uji-keluaran/ (diabaikan git). Dengan --foto, tangkapan layar HP dan galeri disimpan ke folder itu.
- * Butuh Playwright (sudah terpasang di lingkungan pengembangan).
+ * Butuh Playwright dan jsdom: npm ci --prefix alat. Tanpa jsdom, perbandingan dengan portal dilewati (di CI: gagal).
  */
 "use strict";
 const http = require("http");
@@ -38,13 +40,25 @@ const LARANGAN = [
 ];
 const HARUS_TAMPIL = ["Nadia", "Raka", "Minggu, 14 Februari 2027", "Pemberkatan", "Gereja Uji Coba", "10.00 – 11.30 WIB", "Salam Damai Sejahtera"];
 
+// Portal (alat/isi.cjs di repo invitation-helonoia) mengisi tema di Node dengan jsdom, bukan di browser.
+let JSDOM = null;
+try { ({ JSDOM } = require("jsdom")); } catch (e) { if (process.env.CI) throw e; }
+// Tema diuji beberapa sekaligus: hampir seluruh waktunya jeda menunggu animasi, bukan kerja CPU.
+const SEJAJAR = 5;
+
 const args = process.argv.slice(2);
 const iFoto = args.indexOf("--foto");
 const FOLDER_FOTO = iFoto >= 0 ? path.resolve(args[iFoto + 1]) : null;
 // Tanpa --foto, iFoto = -1; jangan sampai argumen pertama (indeks 0) ikut dibuang sebagai folder foto.
-const TEMA = args.filter((a, i) => !a.startsWith("--") && (iFoto < 0 || i !== iFoto + 1));
+let TEMA = args.filter((a, i) => !a.startsWith("--") && (iFoto < 0 || i !== iFoto + 1));
+if (TEMA.length === 1 && TEMA[0] === "semua") {
+  TEMA = fs.readdirSync(REPO).filter((f) => {
+    const h = path.join(REPO, f, "index.html");
+    return fs.existsSync(h) && fs.readFileSync(h, "utf8").includes('id="data-undangan"');
+  });
+}
 if (!TEMA.length) {
-  console.error("Pakai: node alat/uji-tema.cjs <folder-tema> [...] [--foto <folder>]");
+  console.error("Pakai: node alat/uji-tema.cjs <folder-tema> [...] | semua [--foto <folder>]");
   process.exit(2);
 }
 
@@ -148,6 +162,14 @@ async function ujiTema(browser, base, tema) {
     const isi = (opsi) => page.evaluate(({ html, data, opsi }) => IsiUndangan.isiHtml(html, data, opsi), { html: asli, data: UJI, opsi });
     const klien = await isi({ folderTema: `/${tema}/`, acara: "uji-coba", asal: "https://invitation.helonoia.com" });
     const pratinjau = await isi({ folderTema: `/${tema}/`, asal: "https://invitation.helonoia.com" });
+    if (JSDOM) {
+      const portal = I.isiHtml(asli, UJI, { folderTema: `/${tema}/`, acara: "uji-coba", asal: "https://invitation.helonoia.com", parse: (h) => new JSDOM(h).window.document });
+      const sama = await page.evaluate(([a, b]) => {
+        const p = new DOMParser();
+        return p.parseFromString(a, "text/html").isEqualNode(p.parseFromString(b, "text/html"));
+      }, [klien, portal]);
+      if (!sama) gagal.push("bersih: hasil pengisian di portal (jsdom) berbeda dari hasil di browser");
+    } else catatan.push("jsdom belum terpasang; perbandingan dengan portal dilewati");
     await page.close();
     for (const [folder, html] of [[tema, klien], [`${tema}-pratinjau`, pratinjau]]) {
       fs.mkdirSync(path.join(REPO, "uji-keluaran", folder), { recursive: true });
@@ -395,13 +417,17 @@ async function ujiTema(browser, base, tema) {
   const browser = await chromium.launch();
   let total = 0;
   try {
-    for (const tema of TEMA) {
-      const { gagal, catatan } = await ujiTema(browser, base, tema);
-      total += gagal.length;
-      console.log(`\n== ${tema}: ${gagal.length ? `${gagal.length} masalah` : "lulus"}`);
-      for (const g of gagal) console.log(`  ✗ ${g}`);
-      for (const c of catatan) console.log(`  · ${c}`);
-    }
+    const antrean = [...TEMA];
+    await Promise.all(Array.from({ length: SEJAJAR }, async () => {
+      for (let tema; (tema = antrean.shift());) {
+        const { gagal, catatan } = await ujiTema(browser, base, tema);
+        total += gagal.length;
+        console.log(`\n== ${tema}: ${gagal.length ? `${gagal.length} masalah` : "lulus"}`);
+        for (const g of gagal) console.log(`  ✗ ${g}`);
+        for (const c of catatan) console.log(`  · ${c}`);
+      }
+    }));
+    console.log(`\n${TEMA.length} tema diuji, ${total} masalah`);
   } finally {
     await browser.close();
     srv.close();

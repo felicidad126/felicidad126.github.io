@@ -70,9 +70,21 @@ katalog/            gambar sampul tiap tema, og.jpg, dan sampul Kelopak Mimpi ta
 helonoia/           logo dan maskot Helonoia beserta generatornya, noi.webp (Noi untuk halaman 404), dan avatar.png (logo bulat Noi di kepala dan kaki katalog)
 licenses/           lisensi font yang disimpan di repo
 docs/               catatan desain dan review (tidak dipakai situs)
-alat/               pengisi data undangan (disiapkan untuk fitur isi data di portal admin, yang belum dibuat), contoh data, uji tema (lihat docs/FORMAT-DATA.md), ukur kelancaran (ukur-performa.cjs), dan sumber gambar pratinjau tautan (og.html, dibuat dengan buat-og.cjs)
+alat/               pengisi data undangan (disiapkan untuk fitur isi data di portal admin, yang belum dibuat), contoh data, uji tema (lihat docs/FORMAT-DATA.md), uji halaman katalog dan demo (uji-halaman.cjs), ukur kelancaran (ukur-performa.cjs), dan sumber gambar pratinjau tautan (og.html, dibuat dengan buat-og.cjs)
 _headers            aturan cache Cloudflare Pages (cadangan); di VM aturan yang sama dipasang di nginx
 favicon.ico         ikon bawaan untuk halaman tanpa ikon sendiri
+```
+
+## Uji otomatis
+
+Yang masuk ke `main` tayang paling lama 5 menit kemudian, jadi perubahan dikirim lewat pull request dan di-merge setelah cek **Uji katalog** lulus ([`.github/workflows/uji.yml`](.github/workflows/uji.yml), sekitar 3 menit). Cek itu membuka katalog, demo setiap tema, halaman brand, dan 404 (`alat/uji-halaman.cjs`), lalu menguji semua tema dengan data klien (`alat/uji-tema.cjs semua`).
+
+Menjalankannya di komputer sendiri (Node 22 ke atas):
+
+```bash
+npm ci --prefix alat && npx --prefix alat playwright install chromium
+node alat/uji-halaman.cjs
+node alat/uji-tema.cjs semua
 ```
 
 ## Catatan perawatan

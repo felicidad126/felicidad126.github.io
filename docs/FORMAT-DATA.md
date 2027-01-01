@@ -108,14 +108,17 @@ Untuk `islami`, teks salam tema dipakai apa adanya. Untuk salam lain, teksnya di
 ## Menguji
 
 ```bash
+npm ci --prefix alat
 node alat/uji-tema.cjs biru-kabut --foto /tmp/foto-uji
 ```
+
+GitHub Actions menjalankan uji yang sama untuk semua tema di setiap push (`node alat/uji-tema.cjs semua`). Tema baru ikut teruji sendiri begitu halamannya punya blok `data-undangan`.
 
 Uji ini membuka tema di Chromium (Playwright) dan memeriksa enam hal:
 
 1. **Demo:** demo terbuka tanpa galat, dan blok `data-undangan` sama dengan `normalisasi(contoh-data.json)`.
 2. **Identik:** diisi data contoh, teks dan atribut halaman tidak berubah.
-3. **Bersih:** diisi data uji (Nadia & Raka, salam Kristiani, WIB, 2 momen kisah, 1 rekening), tidak tersisa satu pun data contoh di luar skrip, dan setiap `<source>` WebP menunjuk foto yang sama dengan `<img>`-nya.
+3. **Bersih:** diisi data uji (Nadia & Raka, salam Kristiani, WIB, 2 momen kisah, 1 rekening), tidak tersisa satu pun data contoh di luar skrip, dan setiap `<source>` WebP menunjuk foto yang sama dengan `<img>`-nya. Hasilnya juga harus sama bila diisi di Node dengan jsdom, seperti cara portal menerbitkan undangan klien.
 4. **Tampil:** hasilnya terbuka tanpa galat, nama dan tanggal baru terlihat, foto termuat, tautan kalender memakai data baru, contoh ucapan tidak memakai ungkapan islami, dan sesudah sampul dibuka ada tepat satu h1 berisi nama mempelai baru.
 5. **Batas:** galeri 0 sampai 6 foto tetap bisa diterbitkan dan terbuka tanpa galat, dan di lebar 390 dan 1280 setiap sel grid galeri terisi dan setiap petak ada di dalam kotak galeri; tanpa ibu atau tanpa ayah tidak menyisakan "&"; tautan peta `javascript:`, titik fokus berisi CSS lain, dan nama berkas berisi jalur ditolak. Varian tanpa foto galeri sekaligus menguji undangan paling sederhana (satu acara, tanpa jam selesai, batas RSVP, kisah, dan hadiah). Tema yang galerinya sengaja renggang (Kelopak Mimpi) dilewati untuk sel kosong; susunannya diperiksa dengan mata lewat `--foto`.
 6. **Muat:** di HP selebar 360 px, nama mempelai yang panjang dan nomor rekening 18 angka tampil utuh dalam satu baris, halamannya tidak melebar, dan tombol sampul ada di dalam layar.

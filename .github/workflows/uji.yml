@@ -1,0 +1,41 @@
+name: Uji
+
+# Berjalan di setiap push ke branch mana pun, jadi pull request dari branch itu ikut menampilkan hasilnya.
+# Server menyalin main setiap 5 menit, sehingga yang masuk ke main langsung tayang. Cek "Uji katalog" harus lulus dulu.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uji-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  uji:
+    name: Uji katalog
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # Action dipin ke SHA commit, bukan tag, agar tag yang dipindahkan tidak ikut terpakai.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Sama dengan Node di image portal, yang mengisi tema dengan alat/isi-undangan.js.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: alat/package-lock.json
+
+      - name: Pasang Playwright dan jsdom
+        run: npm ci --prefix alat --ignore-scripts --no-audit --no-fund && npx --prefix alat playwright install --with-deps --only-shell chromium
+
+      - name: Katalog, demo, brand, dan 404
+        run: node alat/uji-halaman.cjs
+
+      - name: Semua tema
+        run: node alat/uji-tema.cjs semua

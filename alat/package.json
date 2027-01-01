@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Pustaka untuk uji tema dan halaman (alat/uji-*.cjs). Situsnya sendiri tidak memakai paket apa pun.",
+  "devDependencies": {
+    "jsdom": "31.3.0",
+    "playwright": "1.63.0"
+  }
+}
