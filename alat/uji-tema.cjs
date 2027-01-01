@@ -79,6 +79,14 @@ function server() {
 // Galat yang bukan dari tema: font Google tidak terjangkau dari lingkungan uji, dsb.
 const abaikan = (t) => /fonts\.(googleapis|gstatic)\.com|ERR_NAME_NOT_RESOLVED|ERR_TUNNEL|ERR_PROXY|net::ERR_/.test(t);
 
+const tombolSampul = (page) => page.locator("#openBtn, #open, #openInv, #seal, button:has-text('Buka Undangan')").first();
+const terkunci = () => [...document.querySelectorAll("form")].some((f) => f.closest("[inert]:not([role=tabpanel])"));
+// Sesudah sampul diketuk, isi undangan baru bisa dipakai setelah animasinya selesai. Lamanya mengikuti kecepatan mesin,
+// jadi ditunggu sampai benar-benar terbuka (paling lama 10 detik), bukan sekian milidetik.
+async function tungguTerbuka(page) {
+  return page.waitForFunction(`!(${terkunci})()`, null, { timeout: 10000 }).then(() => true, () => false);
+}
+
 async function bukaHalaman(browser, url) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
   const galat = [];
@@ -198,8 +206,9 @@ async function ujiTema(browser, base, tema) {
     const { page, galat } = await bukaHalaman(browser, `${base}/uji-keluaran/${tema}-pratinjau/`);
     await page.waitForTimeout(600);
     if (FOLDER_FOTO) await page.screenshot({ path: path.join(FOLDER_FOTO, `${tema}-1-sampul.png`) });
-    const tombol = page.locator("#openBtn, #open, #openInv, #seal, button:has-text('Buka Undangan')").first();
+    const tombol = tombolSampul(page);
     if (await tombol.count()) await tombol.click().catch(() => {});
+    if (!(await tungguTerbuka(page))) gagal.push("tampil: undangan tetap terkunci setelah sampul dibuka");
     await page.waitForTimeout(2500);
     // Gulir pelan supaya foto lazy dan animasi muncul.
     const tinggi = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -311,8 +320,9 @@ async function ujiTema(browser, base, tema) {
       fs.mkdirSync(path.join(REPO, "uji-keluaran", folder), { recursive: true });
       fs.writeFileSync(path.join(REPO, "uji-keluaran", folder, "index.html"), hasil.html[n]);
       const { page, galat } = await bukaHalaman(browser, `${base}/uji-keluaran/${folder}/`);
-      const tombol = page.locator("#openBtn, #open, #openInv, #seal, button:has-text('Buka Undangan')").first();
+      const tombol = tombolSampul(page);
       if (await tombol.count()) await tombol.click().catch(() => {});
+      if (!(await tungguTerbuka(page))) gagal.push(`batas, galeri ${n} foto: undangan tetap terkunci setelah sampul dibuka`);
       await page.waitForTimeout(1500);
       const tinggi = await page.evaluate(() => document.documentElement.scrollHeight);
       for (let y = 0; y < tinggi; y += 900) {
@@ -320,7 +330,6 @@ async function ujiTema(browser, base, tema) {
         await page.waitForTimeout(150);
       }
       await page.waitForTimeout(500);
-      if (await page.evaluate(() => [...document.querySelectorAll("form")].some((f) => f.closest("[inert]:not([role=tabpanel])")))) gagal.push(`batas, galeri ${n} foto: undangan tetap terkunci setelah sampul dibuka`);
       const rusak = await page.evaluate(() => Array.from(document.images).filter((im) => im.complete && im.currentSrc && !im.naturalWidth).map((im) => im.currentSrc));
       gagal.push(...rusak.map((s) => `batas, galeri ${n} foto: foto gagal dimuat ${s}`), ...galat.map((g) => `batas, galeri ${n} foto: ${g}`));
       // Susunan galeri di HP dan layar lebar: setiap sel grid terisi petak, dan setiap petak ada di dalam kotak galeri.
@@ -397,10 +406,11 @@ async function ujiTema(browser, base, tema) {
       }
       return salah;
     }, { nomor, lebar });
-    const tombol = page.locator("#openBtn, #open, #openInv, #seal, button:has-text('Buka Undangan')").first();
+    const tombol = tombolSampul(page);
     const salah = await periksa(), kotak = await tombol.boundingBox();
     if (kotak && kotak.y + kotak.height > tinggi) salah.push("tombol sampul di luar layar");
     await tombol.click({ timeout: 5000 }).catch(() => salah.push("tombol sampul tidak bisa diketuk"));
+    if (!(await tungguTerbuka(page))) salah.push("undangan tetap terkunci setelah sampul dibuka");
     await page.waitForTimeout(2500);
     salah.push(...await periksa());
     gagal.push(...new Set(salah.map((s) => `muat, lebar ${lebar}: ${s}`)));
